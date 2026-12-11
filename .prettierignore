@@ -1,0 +1,8 @@
+# Build output is already skipped through .gitignore.
+pnpm-lock.yaml
+
+# Hand-formatted prose; keeps formatting noise out of reviews.
+*.md
+
+# Local-only files
+*.local.json
