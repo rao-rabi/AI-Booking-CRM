@@ -1,1 +1,12 @@
 @import 'tailwindcss';
+
+@theme {
+  /* Only the ledger palette exists: Tailwind's default colours are switched off. */
+  --color-*: initial;
+  --color-paper: #f6f1e7;
+  --color-card: #fffdf8;
+  --color-ink: #1c1a17;
+  --color-pencil: #8a8478;
+  --color-vermilion: #d9442b;
+  --color-rule: #e2dacb;
+}
