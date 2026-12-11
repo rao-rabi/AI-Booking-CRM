@@ -42,3 +42,14 @@ describe('design tokens', () => {
     },
   );
 });
+
+describe('font tokens', () => {
+  test.each([
+    ['font-display', '--font-instrument-serif'],
+    ['font-ui', '--font-inter-tight'],
+    ['font-mono', '--font-jetbrains-mono'],
+    ['font-hand', '--font-caveat'],
+  ])('%s uses the loaded font %s', (utility, variable) => {
+    expect(build([utility])).toContain(`var(${variable})`);
+  });
+});

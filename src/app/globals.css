@@ -10,3 +10,10 @@
   --color-vermilion: #d9442b;
   --color-rule: #e2dacb;
 }
+
+@theme inline {
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-ui: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+}
