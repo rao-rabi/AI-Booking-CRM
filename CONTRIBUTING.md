@@ -76,3 +76,24 @@ Every pull request must pass two GitHub Actions workflows:
 - **PR title:** the title format above.
 
 Actions are pinned to a commit hash. When updating one, change the hash and its version comment together.
+
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) manages versions, tags and `CHANGELOG.md`.
+Never edit those by hand.
+
+1. After a merge to `main`, it opens or updates a release PR if there is something to release.
+2. Review the version and changelog in that PR.
+3. Merge it when ready. This creates the `vX.Y.Z` tag and the GitHub release.
+
+Until 1.0, the version follows the commits:
+
+| Commit | Version change | In changelog |
+|---|---|---|
+| `feat:` | Minor: 0.1.0 to 0.2.0 | Yes |
+| `fix:` | Patch: 0.1.0 to 0.1.1 | Yes |
+| `feat!:` or other breaking change | Minor: 0.1.0 to 0.2.0 | Yes |
+| `chore:`, `docs:`, `test:`, `refactor:` | None | No |
+
+The repository setting "Allow GitHub Actions to create and approve pull requests" must be on.
+GitHub doesn't run checks on PRs opened by Actions, so close and reopen the release PR to start them.
