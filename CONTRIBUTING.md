@@ -64,5 +64,15 @@ Don't skip hooks with `--no-verify`.
 - Branch from `main` as `type/short-description`.
 - Subject: `type: description`, under 72 characters, imperative.
   Types: `feat`, `fix`, `test`, `refactor`, `chore`, `docs`.
+- PR titles follow the same rule. Both are checked by `scripts/check-title.mjs`.
 - One idea per commit; each must pass the checks on its own.
 - Keep PRs under about 400 changed lines and complete the PR template.
+
+## Continuous integration
+
+Every pull request must pass two GitHub Actions workflows:
+
+- **CI:** types, lint, Knip, tests and the production build.
+- **PR title:** the title format above.
+
+Actions are pinned to a commit hash. When updating one, change the hash and its version comment together.
