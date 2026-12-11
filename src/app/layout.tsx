@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB" className={fontVariables}>
-      <body>{children}</body>
+      <body className="bg-paper font-ui text-ink antialiased">{children}</body>
     </html>
   );
 }
