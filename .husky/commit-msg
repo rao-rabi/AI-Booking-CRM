@@ -1,0 +1,16 @@
+subject=$(head -n 1 "$1")
+
+case "$subject" in
+  Merge\ * | Revert\ *) exit 0 ;;
+esac
+
+if ! printf '%s' "$subject" | grep -qE '^(feat|fix|test|refactor|chore|docs)(\([a-z0-9-]+\))?!?: .+'; then
+  echo "Commit subject must look like 'feat: add booking form'." >&2
+  echo "Types: feat, fix, test, refactor, chore, docs" >&2
+  exit 1
+fi
+
+if [ "${#subject}" -ge 72 ]; then
+  echo "Commit subject must be under 72 characters (got ${#subject})." >&2
+  exit 1
+fi
