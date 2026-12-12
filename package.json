@@ -24,6 +24,8 @@
     "db:stop": "supabase stop",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:reset-demo": "tsx scripts/db-seed.ts",
     "prepare": "husky"
   },
   "dependencies": {
@@ -52,6 +54,7 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "supabase": "3.6.0",
     "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }

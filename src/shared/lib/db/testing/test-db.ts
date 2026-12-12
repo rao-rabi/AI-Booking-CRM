@@ -5,7 +5,9 @@ import { createDb, type Tx } from '../client';
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error('TEST_DATABASE_URL is not set. See .env.example.');
 
-const db = createDb(url);
+/** For tests that need real commits, such as concurrent bookings. Clean up afterwards. */
+export const testDb = createDb(url);
+const db = testDb;
 afterAll(() => db.$client.end());
 
 class Rollback extends Error {}

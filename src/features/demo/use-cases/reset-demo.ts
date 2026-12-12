@@ -1,0 +1,68 @@
+import { eq } from 'drizzle-orm';
+
+import type { Db } from '@/shared/lib/db/client';
+import {
+  bookings,
+  customers,
+  members,
+  messages,
+  services,
+  staff,
+  workspaces,
+} from '@/shared/lib/db/schema';
+import { addMinutes } from '@/shared/lib/time/zoned';
+
+import { INBOUND_MESSAGES, SENT_MESSAGES } from '../data/messages';
+import { CUSTOMERS, DEMO_WORKSPACE_ID, PRACTICE, SERVICES, STAFF } from '../data/practice';
+import { planWeek } from './plan-week';
+
+/**
+ * Rebuilds the demo practice from scratch in one transaction, so visitors never
+ * see a half-reset demo. Runs with the server connection: it is a system job.
+ */
+export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ bookings: number }> {
+  const week = planWeek(now);
+
+  await db.transaction(async (tx) => {
+    // Deleting the workspace cascades to everything in it.
+    await tx.delete(workspaces).where(eq(workspaces.id, DEMO_WORKSPACE_ID));
+    await tx.insert(workspaces).values(PRACTICE);
+
+    const workspaceId = DEMO_WORKSPACE_ID;
+    const inWorkspace = <T extends object>(rows: T[]) =>
+      rows.map((row) => ({ ...row, workspaceId }));
+    await tx.insert(members).values({ workspaceId, userId: ownerId, role: 'owner' });
+    await tx.insert(staff).values(inWorkspace(STAFF));
+    await tx.insert(services).values(inWorkspace(SERVICES));
+    await tx.insert(customers).values(inWorkspace(CUSTOMERS));
+    await tx.insert(bookings).values(
+      week.map(({ staffId, customerId, serviceId, startsAt, endsAt, status }) => ({
+        workspaceId,
+        staffId,
+        customerId,
+        serviceId,
+        startsAt,
+        endsAt,
+        status,
+      })),
+    );
+    await tx.insert(messages).values([
+      ...INBOUND_MESSAGES.map(({ minutesAgo, ...message }) => ({
+        ...message,
+        workspaceId,
+        direction: 'inbound' as const,
+        status: 'received' as const,
+        createdAt: addMinutes(now, -minutesAgo),
+      })),
+      ...SENT_MESSAGES.map(({ daysAgo, ...message }) => ({
+        ...message,
+        workspaceId,
+        direction: 'outbound' as const,
+        status: 'sent' as const,
+        createdAt: addMinutes(now, -daysAgo * 24 * 60),
+      })),
+    ]);
+  });
+
+  return { bookings: week.length };
+}

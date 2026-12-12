@@ -6,4 +6,5 @@ export const signInSchema = z.object({
   next: z.string().max(200).optional(),
 });
 
-export type SignInState = { error: string | null };
+/** The email is sent back so the form keeps it after React resets the fields. */
+export type SignInState = { error: string | null; email: string };
