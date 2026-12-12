@@ -1,3 +1,5 @@
+const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
+
 export function createNonce(): string {
   return Buffer.from(crypto.randomUUID()).toString('base64');
 }
@@ -9,6 +11,8 @@ export function createNonce(): string {
 export function buildCsp(nonce: string, isDev: boolean): string {
   return [
     "default-src 'self'",
+    // Cloudflare Turnstile, the bot check on the public booking page, runs in a frame.
+    `frame-src ${TURNSTILE_ORIGIN}`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' 'nonce-${nonce}'`,
     "style-src-attr 'unsafe-inline'",

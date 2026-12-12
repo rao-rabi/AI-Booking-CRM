@@ -1,5 +1,14 @@
 import { sql } from 'drizzle-orm';
-import { check, foreignKey, index, pgEnum, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
+import {
+  check,
+  foreignKey,
+  index,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core';
 
 import { services, staff } from './catalogue';
 import { createdAt, id } from './columns';
@@ -29,6 +38,8 @@ export const bookings = pgTable(
     startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
     endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
     status: bookingStatus('status').notNull().default('pending'),
+    // SHA-256 of the emailed confirmation token; the token itself is never stored.
+    confirmTokenHash: text('confirm_token_hash').unique(),
     createdAt: createdAt(),
   },
   (t) => [

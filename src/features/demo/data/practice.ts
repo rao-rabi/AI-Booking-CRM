@@ -10,6 +10,7 @@ const weekdays = (opens: string, closes: string, days: (keyof WeeklyHours)[]): W
 export const PRACTICE = {
   id: DEMO_WORKSPACE_ID,
   name: 'Riverside Dental Practice',
+  slug: 'riverside-dental',
   timezone: 'Europe/London',
   // England's NHS charges from April 2025, as a practice would enter them.
   nhsCharges: { band1: 2740, band2: 7530, band3: 32670, urgent: 2740 },

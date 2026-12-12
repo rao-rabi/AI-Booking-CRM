@@ -17,6 +17,7 @@ export type NewBooking = {
   startsAt: Date;
   endsAt: Date;
   status: BookingStatus;
+  confirmTokenHash?: string;
 };
 
 export type BookingResult =
