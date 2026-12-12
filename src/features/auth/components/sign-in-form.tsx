@@ -5,7 +5,7 @@ import { useActionState } from 'react';
 import { signInAction } from '../api/sign-in-action';
 import type { SignInState } from '../data/sign-in-schema';
 
-const initialState: SignInState = { error: null };
+const initialState: SignInState = { error: null, email: '' };
 
 const inputClass =
   'w-full border-b border-rule bg-transparent py-2 text-ink outline-none placeholder:text-pencil focus:border-ink';
@@ -23,6 +23,8 @@ export function SignInForm({ next, notice }: { next?: string; notice?: string })
           className={inputClass}
           type="email"
           name="email"
+          defaultValue={state.email}
+          key={state.email}
           autoComplete="email"
           required
           maxLength={254}

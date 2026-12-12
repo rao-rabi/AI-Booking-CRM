@@ -21,7 +21,9 @@ const MESSAGES = {
 
 export async function signInAction(_state: SignInState, form: FormData): Promise<SignInState> {
   const parsed = signInSchema.safeParse(Object.fromEntries(form));
-  if (!parsed.success) return { error: 'Enter a valid email and your password.' };
+  const typedEmail = String(form.get('email') ?? '').slice(0, 254);
+  if (!parsed.success)
+    return { error: 'Enter a valid email and your password.', email: typedEmail };
   const { email, password, next } = parsed.data;
 
   const salt = serverEnv().IP_HASH_SALT;
@@ -49,6 +51,6 @@ export async function signInAction(_state: SignInState, form: FormData): Promise
     },
   );
 
-  if (!result.ok) return { error: MESSAGES[result.reason] };
+  if (!result.ok) return { error: MESSAGES[result.reason], email };
   redirect(safeRedirectPath(next));
 }
