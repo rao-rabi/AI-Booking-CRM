@@ -7,8 +7,8 @@ import { Label } from '@/shared/components/ui/label';
 import { saveDetailsAction } from '../api/patient-actions';
 import type { PatientDetails } from '../data/patient-repo';
 import { formatNhsNumber } from '../data/nhs-number';
-import { useSave } from '../hooks/use-save';
-import { FormStatus } from './form-status';
+import { useSave } from '@/shared/hooks/use-save';
+import { FormStatus } from '@/shared/components/form-status';
 import { PATIENT_TYPE_LABELS } from './patient-type-badge';
 import { SELECT_CLASS } from './select-class';
 

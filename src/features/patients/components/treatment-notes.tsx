@@ -10,8 +10,8 @@ import { ukDate } from '@/shared/lib/time/format';
 
 import { addTreatmentAction } from '../api/patient-actions';
 import type { Clinician, Treatment } from '../data/chart-repo';
-import { useSave } from '../hooks/use-save';
-import { FormStatus } from './form-status';
+import { useSave } from '@/shared/hooks/use-save';
+import { FormStatus } from '@/shared/components/form-status';
 import { SELECT_CLASS } from './select-class';
 
 type Props = { patientId: string; treatments: Treatment[]; clinicians: Clinician[]; today: string };
