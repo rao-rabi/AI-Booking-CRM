@@ -17,8 +17,8 @@ import {
   needsTreatment,
   palmer,
 } from '../data/tooth-chart';
-import { useSave } from '../hooks/use-save';
-import { FormStatus } from './form-status';
+import { useSave } from '@/shared/hooks/use-save';
+import { FormStatus } from '@/shared/components/form-status';
 import { SELECT_CLASS } from './select-class';
 
 type Props = { patientId: string; entries: ChartEntry[] };

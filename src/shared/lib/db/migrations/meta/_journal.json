@@ -64,6 +64,20 @@
       "when": 1797095098435,
       "tag": "0008_tooth_chart_security",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797098148210,
+      "tag": "0009_team_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797098151479,
+      "tag": "0010_owners_manage_practice",
+      "breakpoints": true
     }
   ]
 }

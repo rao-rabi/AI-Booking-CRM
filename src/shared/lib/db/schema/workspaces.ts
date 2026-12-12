@@ -8,6 +8,9 @@ import { createdAt, id, type WeeklyHours } from './columns';
 export const ACCENTS = ['teal', 'blue', 'indigo', 'rose', 'amber', 'slate'] as const;
 export type Accent = (typeof ACCENTS)[number];
 
+/** NHS patient charges in pence. They change every April and differ by nation. */
+export type NhsCharges = { band1: number; band2: number; band3: number; urgent: number };
+
 export const workspaces = pgTable(
   'workspaces',
   {
@@ -16,6 +19,7 @@ export const workspaces = pgTable(
     timezone: text('timezone').notNull().default('Europe/London'),
     openingHours: jsonb('opening_hours').$type<WeeklyHours>().notNull(),
     accent: text('accent').$type<Accent>().notNull().default('teal'),
+    nhsCharges: jsonb('nhs_charges').$type<NhsCharges>(),
     createdAt: createdAt(),
   },
   () => [

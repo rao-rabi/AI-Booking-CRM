@@ -11,6 +11,8 @@ export const PRACTICE = {
   id: DEMO_WORKSPACE_ID,
   name: 'Riverside Dental Practice',
   timezone: 'Europe/London',
+  // England's NHS charges from April 2025, as a practice would enter them.
+  nhsCharges: { band1: 2740, band2: 7530, band3: 32670, urgent: 2740 },
   openingHours: {
     ...weekdays('08:30', '17:30', ['mon', 'tue', 'wed', 'thu', 'fri']),
     sat: [{ opens: '09:00', closes: '13:00' }],
@@ -23,12 +25,16 @@ export const STAFF = [
     id: id(101),
     name: 'Dr Hughes',
     colour: '#257de0',
+    role: 'dentist' as const,
+    gdcNumber: '81234',
     workingHours: weekdays('08:30', '17:30', ['mon', 'tue', 'wed', 'thu', 'fri']),
   },
   {
     id: id(102),
     name: 'Dr Patel',
     colour: '#f47230',
+    role: 'dentist' as const,
+    gdcNumber: '79456',
     workingHours: {
       ...weekdays('09:00', '17:30', ['tue', 'wed', 'thu', 'fri']),
       sat: [{ opens: '09:00', closes: '13:00' }],
@@ -37,6 +43,8 @@ export const STAFF = [
   {
     id: id(103),
     name: 'Hygienist Chloe',
+    role: 'hygienist' as const,
+    gdcNumber: '254871',
     colour: '#00b894',
     workingHours: weekdays('08:30', '16:00', ['mon', 'tue', 'wed', 'thu']),
   },

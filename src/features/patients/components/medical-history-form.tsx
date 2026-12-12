@@ -6,8 +6,8 @@ import { Textarea } from '@/shared/components/ui/textarea';
 
 import { saveMedicalHistoryAction } from '../api/patient-actions';
 import type { MedicalProfile } from '../data/medical-repo';
-import { useSave } from '../hooks/use-save';
-import { FormStatus } from './form-status';
+import { useSave } from '@/shared/hooks/use-save';
+import { FormStatus } from '@/shared/components/form-status';
 
 const FIELDS = [
   {

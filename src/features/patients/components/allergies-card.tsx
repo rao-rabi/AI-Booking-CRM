@@ -10,8 +10,8 @@ import { Label } from '@/shared/components/ui/label';
 
 import { addAllergyAction, removeAllergyAction } from '../api/patient-actions';
 import type { Allergy, Severity } from '../data/medical-repo';
-import { useSave } from '../hooks/use-save';
-import { FormStatus } from './form-status';
+import { useSave } from '@/shared/hooks/use-save';
+import { FormStatus } from '@/shared/components/form-status';
 import { SELECT_CLASS } from './select-class';
 
 const SEVERITY: Record<Severity, 'muted' | 'warning' | 'danger'> = {
