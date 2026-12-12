@@ -18,18 +18,19 @@ function NavLink({ item, badges, onNavigate }: LinkProps) {
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
+      title={item.label}
       className={cn(
-        'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-highlight',
+        'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-highlight collapsed:justify-center collapsed:px-0',
         active
           ? 'bg-sidebar-active text-white before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-highlight'
           : 'text-sidebar-foreground hover:bg-sidebar-active/60 hover:text-white',
       )}
     >
       <item.icon className="size-4.5" aria-hidden="true" />
-      <span className="flex-1">{item.label}</span>
+      <span className="flex-1 collapsed:sr-only">{item.label}</span>
       {badge > 0 ? (
         <span
-          className="min-w-6 rounded-md bg-ai px-1.5 py-0.5 text-center text-xs font-semibold text-white"
+          className="min-w-6 rounded-md bg-ai px-1.5 py-0.5 text-center text-xs font-semibold text-white collapsed:absolute collapsed:top-0.5 collapsed:right-1 collapsed:min-w-4 collapsed:px-1 collapsed:py-0 collapsed:text-[0.625rem]"
           aria-label={`${badge} waiting`}
         >
           {badge}
@@ -44,7 +45,7 @@ export function SidebarNav({ badges, onNavigate }: { badges: NavBadges; onNaviga
     <nav aria-label="Main" className="flex flex-1 flex-col gap-7 overflow-y-auto">
       {NAV_SECTIONS.map((section) => (
         <div key={section.title} className="flex flex-col gap-0.5">
-          <p className="px-3 pb-2 text-[0.6875rem] font-semibold tracking-[0.12em] text-sidebar-muted uppercase">
+          <p className="px-3 pb-2 text-[0.6875rem] font-semibold tracking-[0.12em] text-sidebar-muted uppercase collapsed:sr-only">
             {section.title}
           </p>
           {section.items.map((item) => (
