@@ -25,29 +25,26 @@ import { createBookingAction } from '../api/booking-actions';
 import type { BookingOptions } from '../data/booking-options';
 import type { DaySchedule } from '../data/day-schedule';
 import { useBookingMutation } from '../hooks/use-booking-mutation';
-import { useNow } from '../hooks/use-now';
-import { suggestTimes } from '../use-cases/suggest-times';
 import { FormError } from './form-error';
 import { PatientPicker } from './patient-picker';
 import { SlotFields, type SlotValue } from './slot-fields';
 
 type Props = {
   schedule: DaySchedule;
+  today: string;
   options: BookingOptions;
   initialSlot: SlotValue;
   onClose: () => void;
 };
 
 /** Mounted fresh for each new booking, so the request key is new every time. */
-export function NewBookingDialog({ schedule, options, initialSlot, onClose }: Props) {
+export function NewBookingDialog({ schedule, today, options, initialSlot, onClose }: Props) {
   const [customerId, setCustomerId] = useState('');
   const [serviceId, setServiceId] = useState(options.services[0]?.id ?? '');
   const [slot, setSlot] = useState(initialSlot);
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const { pending, error, run } = useBookingMutation();
-  const now = useNow();
   const service = options.services.find((s) => s.id === serviceId);
-  const suggestions = service ? suggestTimes(schedule, { ...slot, service, now }) : [];
   const ready = customerId && serviceId && slot.staffId && slot.date && slot.time;
 
   function submit(event: React.FormEvent) {
@@ -73,7 +70,14 @@ export function NewBookingDialog({ schedule, options, initialSlot, onClose }: Pr
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="service">Treatment</Label>
-            <Select value={serviceId} onValueChange={setServiceId}>
+            <Select
+              value={serviceId}
+              onValueChange={(id) => {
+                setServiceId(id);
+                // A longer treatment may no longer fit the chosen time.
+                setSlot((current) => ({ ...current, time: '' }));
+              }}
+            >
               <SelectTrigger id="service" className="w-full">
                 <SelectValue placeholder="Choose a treatment" />
               </SelectTrigger>
@@ -87,10 +91,11 @@ export function NewBookingDialog({ schedule, options, initialSlot, onClose }: Pr
             </Select>
           </div>
           <SlotFields
-            staff={schedule.staff}
+            schedule={schedule}
+            today={today}
+            service={service}
             value={slot}
             onChange={setSlot}
-            suggestions={suggestions}
           />
           <FormError message={error} />
           <DialogFooter>

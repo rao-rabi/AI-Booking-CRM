@@ -30,3 +30,30 @@ export function snappedMinute(
   const moved = originalMin + Math.round(deltaY / PX_PER_MIN / STEP_MIN) * STEP_MIN;
   return Math.min(Math.max(moved, window.startMin), window.endMin - STEP_MIN);
 }
+
+/** Minute ranges the practice is open on a date, from its weekly hours. */
+export function openMinutes(openingHours: WeeklyHours, date: string) {
+  return (openingHours[weekdayOf(date)] ?? []).map((s) => ({
+    startMin: toMinutes(s.opens),
+    endMin: toMinutes(s.closes),
+  }));
+}
+
+/** The grid hours for several days: earliest opening to latest closing across them. */
+export function rangeWindow(openingHours: WeeklyHours, dates: string[]) {
+  const windows = dates.map((date) => dayWindow(openingHours, date));
+  if (windows.length === 0) return FALLBACK;
+  return {
+    startMin: Math.min(...windows.map((w) => w.startMin)),
+    endMin: Math.max(...windows.map((w) => w.endMin)),
+  };
+}
+
+/** "Dr Hughes" -> "DH", for the clinician badge on week cards. */
+export const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((word) => word[0] ?? '')
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();

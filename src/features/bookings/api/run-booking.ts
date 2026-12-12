@@ -16,7 +16,8 @@ type Failure = Extract<BookingResult, { ok: false }>['reason'];
 const MESSAGES: Record<Failure, string> = {
   not_found: 'That appointment, patient or clinician could not be found. Refresh and try again.',
   in_past: 'That time has already passed. Choose a later time.',
-  outside_hours: "That time is outside the clinician's working hours.",
+  outside_hours:
+    "That time is outside the clinician's working hours. Choose one of the times shown.",
   clash: 'That time overlaps another appointment. Choose a different slot.',
   not_changeable: "Completed, missed or cancelled appointments can't be changed.",
   in_progress: 'This appointment is already being saved. Please wait a moment.',

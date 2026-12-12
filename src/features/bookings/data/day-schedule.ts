@@ -23,18 +23,21 @@ export type DayBooking = {
 };
 
 export type DaySchedule = {
+  /** The first day loaded; `days` consecutive days follow from it. */
   date: string;
+  days: number;
   timeZone: string;
   openingHours: WeeklyHours;
   staff: DayStaff[];
   bookings: DayBooking[];
 };
 
-/** One calendar day in the practice's timezone: clinicians and their live appointments. */
+/** Calendar days in the practice's timezone: clinicians and their live appointments. */
 export async function loadDaySchedule(
   tx: Tx,
   workspaceId: string,
   date: string,
+  days = 1,
 ): Promise<DaySchedule | null> {
   const [workspace] = await tx
     .select({ timeZone: workspaces.timezone, openingHours: workspaces.openingHours })
@@ -43,7 +46,7 @@ export async function loadDaySchedule(
   if (!workspace) return null;
 
   const dayStart = zonedTime(date, '00:00', workspace.timeZone);
-  const dayEnd = zonedTime(addDays(date, 1), '00:00', workspace.timeZone);
+  const dayEnd = zonedTime(addDays(date, days), '00:00', workspace.timeZone);
   const [team, day] = await Promise.all([
     tx
       .select({
@@ -82,5 +85,5 @@ export async function loadDaySchedule(
       .orderBy(asc(bookings.startsAt)),
   ]);
 
-  return { date, ...workspace, staff: team, bookings: day };
+  return { date, days, ...workspace, staff: team, bookings: day };
 }
