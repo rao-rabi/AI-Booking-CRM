@@ -34,8 +34,10 @@ If I am wrong, stop me and say so. Don't just agree.
 - Supabase Postgres + Auth, Row Level Security on every table
 - Drizzle ORM, SQL migrations in `src/shared/lib/db/migrations`
 - Zod for all validation (forms, actions, route handlers, AI outputs)
-- Anthropic API (Claude), server-side only, tool calling with strict schemas
-  - parsing/extraction: `claude-haiku-5-5`; drafting and command bar: `claude-sonnet-5-5`
+- OpenAI API, server-side only, function calling validated with Zod; one small model
+  (`AI_MODEL`, default `gpt-4.1-mini`). Keep token use low: short prompts, short ids,
+  a small output cap, call only on a person's click, reuse a stored proposal, and write
+  replies from templates rather than with the model.
 - Upstash Redis (rate limiting), Cloudflare Turnstile (bot check on public booking)
 - Resend (email), dnd-kit (drag and drop)
 - Vitest (unit), Playwright (e2e), Sentry (errors)

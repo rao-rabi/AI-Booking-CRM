@@ -1,0 +1,96 @@
+import { z } from 'zod';
+
+/**
+ * A small, cheap model is enough: the model only classifies one short message into a fixed
+ * shape. Times, prices and replies are computed in code, so they cost no tokens.
+ */
+const DEFAULT_MODEL = 'gpt-4.1-mini';
+
+export type ModelCall = {
+  system: string;
+  prompt: string;
+  /** The single function the model must answer through; its arguments are the answer. */
+  tool: { name: string; description: string; schema: Record<string, unknown> };
+  maxTokens: number;
+};
+export type ModelAnswer = {
+  model: string;
+  input: unknown;
+  inputTokens: number;
+  outputTokens: number;
+};
+
+export class AiUnavailable extends Error {}
+
+const responseSchema = z.object({
+  choices: z.array(
+    z.object({
+      message: z.object({
+        tool_calls: z
+          .array(z.object({ function: z.object({ name: z.string(), arguments: z.string() }) }))
+          .optional(),
+      }),
+    }),
+  ),
+  usage: z.object({ prompt_tokens: z.number(), completion_tokens: z.number() }),
+});
+
+const TIMEOUT_MS = 20_000;
+
+function parseArguments(text: string | undefined): unknown {
+  if (text === undefined) return undefined;
+  try {
+    return JSON.parse(text);
+  } catch {
+    // Malformed output is treated like any other invalid answer: the caller shows the manual path.
+    return undefined;
+  }
+}
+
+/**
+ * One server-side call that must answer through one function, so the reply is structured
+ * data rather than free text. The caller still validates the answer: this only fetches it.
+ */
+export async function callModel(
+  call: ModelCall,
+  apiKey = process.env.AI_API_KEY,
+  model = process.env.AI_MODEL || DEFAULT_MODEL,
+): Promise<ModelAnswer> {
+  if (!apiKey) throw new AiUnavailable('AI_API_KEY is not set.');
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model,
+      temperature: 0,
+      max_completion_tokens: call.maxTokens,
+      messages: [
+        { role: 'system', content: call.system },
+        { role: 'user', content: call.prompt },
+      ],
+      tools: [
+        {
+          type: 'function',
+          function: {
+            name: call.tool.name,
+            description: call.tool.description,
+            parameters: call.tool.schema,
+          },
+        },
+      ],
+      tool_choice: { type: 'function', function: { name: call.tool.name } },
+    }),
+  });
+  if (!response.ok) throw new AiUnavailable(`The AI service answered ${response.status}.`);
+  const body = responseSchema.parse(await response.json());
+  const answer = body.choices[0]?.message.tool_calls?.find(
+    (toolCall) => toolCall.function.name === call.tool.name,
+  );
+  return {
+    model,
+    input: parseArguments(answer?.function.arguments),
+    inputTokens: body.usage.prompt_tokens,
+    outputTokens: body.usage.completion_tokens,
+  };
+}
