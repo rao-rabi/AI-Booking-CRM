@@ -19,6 +19,7 @@ const bookAnswer = {
   clinician: null,
   date: '2026-12-15',
   timeOfDay: 'afternoon',
+  notBefore: '15:00',
   summary: 'Wants a check-up on Tuesday afternoon.',
 };
 
@@ -50,6 +51,7 @@ describe('proposeFromMessage', () => {
       staffId: null,
       fromDate: '2026-12-15',
       timeOfDay: 'afternoon',
+      notBefore: '15:00',
     });
     expect(d.log).toHaveBeenCalledWith(
       expect.objectContaining({ decision: 'pending', inputTokens: 90 }),
