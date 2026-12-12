@@ -1,13 +1,14 @@
-import { UserRound } from 'lucide-react';
+import { getPatients, PatientList } from '@/features/patients';
+import { requireMember } from '@/shared/lib/security/require-member';
+import { getWorkspaceSummary } from '@/shared/lib/workspace/summary';
 
-import { EmptyState } from '@/shared/components/empty-state';
+type Props = { searchParams: Promise<{ q?: string | string[]; page?: string | string[] }> };
 
-export default function PatientsPage() {
-  return (
-    <EmptyState
-      icon={UserRound}
-      title="Patients"
-      description="Patient records, medical history and the tooth chart arrive in the next release."
-    />
-  );
+export default async function PatientsPage({ searchParams }: Props) {
+  const member = await requireMember();
+  const [{ timeZone }, list] = await Promise.all([
+    getWorkspaceSummary(member),
+    getPatients(await searchParams),
+  ]);
+  return <PatientList {...list} timeZone={timeZone} />;
 }

@@ -5,3 +5,4 @@ export * from './customers';
 export * from './idempotency';
 export * from './messages';
 export * from './workspaces';
+export * from './medical';

@@ -2,8 +2,10 @@ import { eq } from 'drizzle-orm';
 
 import type { Db } from '@/shared/lib/db/client';
 import {
+  allergies,
   bookings,
   customers,
+  medicalProfiles,
   members,
   messages,
   services,
@@ -12,6 +14,7 @@ import {
 } from '@/shared/lib/db/schema';
 import { addMinutes } from '@/shared/lib/time/zoned';
 
+import { ALLERGIES, MEDICAL_PROFILES, PATIENT_DETAILS } from '../data/medical';
 import { INBOUND_MESSAGES, SENT_MESSAGES } from '../data/messages';
 import { CUSTOMERS, DEMO_WORKSPACE_ID, PRACTICE, SERVICES, STAFF } from '../data/practice';
 import { planHistory, planWeek } from './plan-week';
@@ -36,12 +39,15 @@ export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ b
     await tx.insert(services).values(inWorkspace(SERVICES));
     await tx.insert(customers).values(
       inWorkspace(
-        CUSTOMERS.map(({ joinedDaysAgo, ...patient }) => ({
+        CUSTOMERS.map(({ joinedDaysAgo, ...patient }, i) => ({
           ...patient,
+          ...PATIENT_DETAILS[i],
           createdAt: addMinutes(now, -joinedDaysAgo * 24 * 60),
         })),
       ),
     );
+    await tx.insert(medicalProfiles).values(inWorkspace(MEDICAL_PROFILES));
+    await tx.insert(allergies).values(inWorkspace(ALLERGIES));
     await tx.insert(bookings).values(
       week.map(({ staffId, customerId, serviceId, startsAt, endsAt, status }) => ({
         workspaceId,
