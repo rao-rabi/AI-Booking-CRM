@@ -1,0 +1,19 @@
+import type { BookingPageData } from '../api/get-booking-page';
+import { BookingFlow } from './booking-flow';
+import { Hero } from './hero';
+
+/** The practice's public booking page: hero, then the booking card overlapping it. */
+export function BookingPage(data: BookingPageData) {
+  return (
+    <div className="min-h-dvh bg-background pb-16">
+      <Hero practice={data.practice} />
+      <main className="px-3 sm:px-6">
+        <BookingFlow {...data} />
+      </main>
+      <footer className="mx-auto mt-10 max-w-6xl px-5 text-center text-xs text-muted-foreground">
+        {data.practice.name} · Booking by Dentora · Appointment messages only; reply STOP to opt out
+        of anything else.
+      </footer>
+    </div>
+  );
+}

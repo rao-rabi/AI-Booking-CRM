@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react';
 
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
+import { Molly } from '@/shared/components/molly/molly';
 import { useSave } from '@/shared/hooks/use-save';
 
 import { markHandledAction } from '../api/decision-actions';
@@ -36,6 +37,12 @@ export function ManualPanel({ messageId }: { messageId: string }) {
           Mark as handled
         </Button>
       </div>
+      {pending ? (
+        <p className="flex animate-fade-up items-center gap-3 rounded-xl bg-ai-soft/60 p-3 text-sm">
+          <Molly pose="think" className="size-14 shrink-0" />
+          Molly is reading the message. Times are checked against the diary, not guessed.
+        </p>
+      ) : null}
       <FormStatus error={error} saved={false} />
     </section>
   );

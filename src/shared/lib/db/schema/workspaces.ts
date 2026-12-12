@@ -16,13 +16,16 @@ export const workspaces = pgTable(
   {
     id: id(),
     name: text('name').notNull(),
+    // The public booking page lives at /book/<slug>. Empty means the practice has no public page.
+    slug: text('slug').unique(),
     timezone: text('timezone').notNull().default('Europe/London'),
     openingHours: jsonb('opening_hours').$type<WeeklyHours>().notNull(),
     accent: text('accent').$type<Accent>().notNull().default('teal'),
     nhsCharges: jsonb('nhs_charges').$type<NhsCharges>(),
     createdAt: createdAt(),
   },
-  () => [
+  (t) => [
+    check('workspaces_slug_format', sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
     check(
       'workspaces_accent_preset',
       sql.raw(`accent in (${ACCENTS.map((a) => `'${a}'`).join(', ')})`),

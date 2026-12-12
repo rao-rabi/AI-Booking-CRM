@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { createFakeBookingRepo } from '../testing/fake-booking-repo';
-import { createBooking, type CreateBookingInput } from './create-booking';
+import { createBooking, type CreateBookingInput, createPublicBooking } from './create-booking';
 
 // Monday 1 June 2026, in BST: 09:00 local is 08:00Z.
 const NOW = new Date('2026-06-01T06:00:00Z');
@@ -81,5 +81,24 @@ describe('createBooking', () => {
     });
 
     expect(await createBooking(fake.repo, input(), NOW)).toEqual({ ok: false, reason: 'clash' });
+  });
+});
+
+describe('createPublicBooking', () => {
+  test('holds the slot as pending with the token hash, and still refuses a clash', async () => {
+    const pending = await createPublicBooking(
+      fake.repo,
+      { ...input(), confirmTokenHash: 'hash' },
+      NOW,
+    );
+
+    expect(pending.ok).toBe(true);
+    expect(fake.bookings[0]).toMatchObject({ status: 'pending', confirmTokenHash: 'hash' });
+    expect(
+      await createPublicBooking(fake.repo, { ...input(), confirmTokenHash: 'other' }, NOW),
+    ).toEqual({
+      ok: false,
+      reason: 'clash',
+    });
   });
 });

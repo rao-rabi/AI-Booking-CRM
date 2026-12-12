@@ -8,7 +8,7 @@ import { addMinutes } from '@/shared/lib/time/zoned';
 import { BookingClashError, type BookingRepo, type BookingResult } from './booking-repo';
 import { loadSchedule } from './load-schedule';
 
-const PENDING_HOLD_MIN = 15;
+export const PENDING_HOLD_MIN = 15;
 const KEY_LIFETIME_MIN = 24 * 60;
 
 /** Runs a write in a savepoint, so a rejected clash leaves the transaction usable. */

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { compile } from 'tailwindcss';
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -11,10 +12,12 @@ let build: (classes: string[]) => string;
 beforeAll(async () => {
   const css = await readFile(new URL('./globals.css', import.meta.url), 'utf8');
   const compiler = await compile(css, {
+    base: dirname(fileURLToPath(import.meta.url)),
     loadStylesheet: async (id, base) => {
-      const path = require.resolve(id === 'tailwindcss' ? 'tailwindcss/index.css' : id, {
-        paths: [base],
-      });
+      // Our own files are imported by relative path; packages are resolved from node_modules.
+      const path = id.startsWith('.')
+        ? resolve(base, id)
+        : require.resolve(id === 'tailwindcss' ? 'tailwindcss/index.css' : id, { paths: [base] });
       return { path, base: dirname(path), content: await readFile(path, 'utf8') };
     },
   });
