@@ -84,3 +84,26 @@ export const ALLERGIES = [
     severity: 'mild' as const,
   },
 ];
+
+export const CHART_ENTRIES = [
+  { customerId: patient(0), tooth: 16, condition: 'filled' as const, note: 'MO composite' },
+  { customerId: patient(0), tooth: 36, condition: 'crown' as const, note: '' },
+  { customerId: patient(0), tooth: 47, condition: 'caries' as const, note: 'Distal, monitor' },
+  { customerId: patient(0), tooth: 18, condition: 'missing' as const, note: '' },
+  { customerId: patient(2), tooth: 26, condition: 'root_canal' as const, note: '' },
+  { customerId: patient(2), tooth: 11, condition: 'extract' as const, note: 'Fractured root' },
+];
+
+export const TREATMENTS = [
+  {
+    customerId: patient(0),
+    treatedOn: '2026-10-14',
+    description: 'UR6 MO composite filling under local anaesthetic.',
+  },
+  { customerId: patient(0), treatedOn: '2026-06-02', description: 'LL6 porcelain crown fitted.' },
+  {
+    customerId: patient(2),
+    treatedOn: '2026-11-03',
+    description: 'UL6 root canal treatment completed. Review in 6 months.',
+  },
+];

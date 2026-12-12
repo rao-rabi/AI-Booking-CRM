@@ -13,6 +13,8 @@ const RECORDS: Record<string, string> = {
   medical_record: 'the record',
   medical_profiles: 'medical history',
   allergies: 'an allergy',
+  tooth_chart_entries: 'the tooth chart',
+  treatment_records: 'a treatment note',
 };
 
 type Props = { entries: AccessEntry[]; viewerId: string; timeZone: string };

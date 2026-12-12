@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { normaliseNhsNumber } from './nhs-number';
+import { CONDITIONS, isAdultTooth } from './tooth-chart';
 
 const patientId = z.uuid();
 const text = (max: number) => z.string().trim().max(max);
@@ -43,3 +44,21 @@ export const allergySchema = z.object({
 });
 
 export const removeAllergySchema = z.object({ patientId, allergyId: z.uuid() });
+
+export const chartEntrySchema = z.object({
+  patientId,
+  tooth: z.coerce.number().refine(isAdultTooth, { message: 'Choose a tooth on the chart.' }),
+  condition: z.enum(CONDITIONS),
+  note: text(200),
+});
+
+export const treatmentSchema = z.object({
+  patientId,
+  treatedOn: z
+    .string()
+    .refine((v) => ISO_DATE.test(v) && v <= new Date().toISOString().slice(0, 10), {
+      message: 'Enter the date of the treatment, today or earlier.',
+    }),
+  staffId: z.union([z.uuid(), z.literal('')]).transform((v) => v || null),
+  description: text(2000).min(1, 'Describe the treatment given.'),
+});

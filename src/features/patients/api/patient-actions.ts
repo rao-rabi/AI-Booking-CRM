@@ -1,12 +1,15 @@
 'use server';
 
+import { addChartEntry, addTreatment } from '../data/chart-repo';
 import { addAllergy, removeAllergy, saveProfile } from '../data/medical-repo';
 import { saveDetails } from '../data/patient-repo';
 import {
   allergySchema,
+  chartEntrySchema,
   detailsSchema,
   profileSchema,
   removeAllergySchema,
+  treatmentSchema,
 } from '../data/patient-schemas';
 import { runPatientAction } from './run-patient-action';
 
@@ -35,4 +38,18 @@ export async function removeAllergyAction(raw: unknown) {
   return runPatientAction(removeAllergySchema, raw, ({ tx, workspaceId, input }) =>
     removeAllergy(tx, workspaceId, input.patientId, input.allergyId),
   );
+}
+
+export async function addChartEntryAction(raw: unknown) {
+  return runPatientAction(chartEntrySchema, raw, ({ tx, workspaceId, input }) => {
+    const { patientId, ...entry } = input;
+    return addChartEntry(tx, workspaceId, patientId, entry);
+  });
+}
+
+export async function addTreatmentAction(raw: unknown) {
+  return runPatientAction(treatmentSchema, raw, ({ tx, workspaceId, input }) => {
+    const { patientId, ...treatment } = input;
+    return addTreatment(tx, workspaceId, patientId, treatment);
+  });
 }
