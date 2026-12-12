@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 
 import { fontVariables } from './fonts';
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
   description: 'A booking CRM for appointment-based businesses',
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Render per request so every page gets a fresh CSP nonce.
+  await connection();
+
   return (
     <html lang="en-GB" className={fontVariables}>
       <body className="bg-paper font-ui text-ink antialiased">{children}</body>
