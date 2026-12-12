@@ -4,7 +4,7 @@ import { addMinutes, weekdayOf, zonedTime } from '@/shared/lib/time/zoned';
 const SLOT_STEP_MIN = 15;
 
 type Interval = { startsAt: Date; endsAt: Date };
-type BusyBooking = Interval & { staffId: string; bufferMin: number };
+export type BusyBooking = Interval & { staffId: string; bufferMin: number };
 type StaffHours = { id: string; workingHours: WeeklyHours };
 export type ServiceLength = { durationMin: number; bufferMin: number };
 
