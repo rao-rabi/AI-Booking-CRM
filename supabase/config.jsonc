@@ -1,0 +1,20 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "stub",
+  "db": {
+    "port": 54322,
+    "major_version": 17,
+    // Drizzle owns migrations (src/shared/lib/db/migrations); demo data comes from pnpm db:seed.
+    "migrations": { "enabled": false },
+    "seed": { "enabled": false },
+  },
+  "auth": {
+    "site_url": "http://localhost:3000",
+    "enable_refresh_token_rotation": true,
+  },
+  // Services the app does not use.
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+}
