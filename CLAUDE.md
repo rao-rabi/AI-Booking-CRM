@@ -133,27 +133,32 @@ security_events, idempotency_keys.
   under UK GDPR: members of the practice only, every read and change logged, and never sent to the
   AI unless the feature needs it.
 
-## Design: modern clinic software
-Clean and calm, in the style of the best dental SaaS: white cards on a light grey background,
-one blue accent, soft borders, rounded corners, generous spacing.
-- Layout: left sidebar (Dashboard; Clinic: Reservations, Patients, Treatments, Staff;
-  Communication: AI Inbox; Settings) and a top bar with page title, patient search, a "+" create
-  menu and the user menu. On small screens the sidebar becomes a slide-out menu.
+## Design: Dentora's own identity
+Calm and clinical, with an identity of its own: a dark teal sidebar, white cards on a cool
+light background, one teal accent, soft borders, generous spacing. Reference designs are for
+inspiration only: never copy another product's layout, naming, colours or illustrations.
+- Layout: dark left sidebar (Front desk: Overview, Schedule, Patients, AI Inbox; Practice:
+  Services, Team; Settings; the practice name at the foot) and a top bar with page title,
+  patient search, a "+" create menu and the user menu.
+- Mobile first: every screen works from 360 px wide. The sidebar becomes a slide-out menu,
+  tables become stacked cards, dialogs go full width, tap targets are at least 40 px.
 - Screens use cards, tables, tabs and dialogs from `src/shared/components/ui` (shadcn/ui).
 - Status badges: success green (confirmed, done), warning amber (pending), destructive red.
 - AI suggestions are violet (`ai` token) with an "AI suggested" badge and Accept / Discard.
   Nothing the AI proposes looks confirmed until a person accepts it.
-- Sign-in: split screen, brand panel with product highlights beside the form.
+- Sign-in: form on the left, dark brand panel on the right showing the message-to-proposal flow.
 
 | token | value | use |
 |---|---|---|
-| background | #F5F7FB | page |
-| card | #FFFFFF | cards, sidebar, top bar |
-| foreground | #0F172A | text |
-| muted-foreground | #64748B | secondary text |
-| primary | #4361EE | main actions, active nav |
-| accent | #EEF2FF | active and hover backgrounds |
-| border | #E2E8F0 | borders, dividers |
+| background | #F4F7F7 | page |
+| card | #FFFFFF | cards, top bar |
+| foreground | #0D1B1E | text |
+| muted-foreground | #5B6B70 | secondary text |
+| primary | #0D7A73 | main actions, focus ring |
+| accent | #E3F3F1 | hover and selected backgrounds |
+| border | #DDE6E6 | borders, dividers |
+| sidebar / sidebar-active | #0E2B2C / #18413F | sidebar and brand panel |
+| brand-highlight | #5EEAD4 | active nav marker, logo, highlights on dark |
 | success / warning / destructive | #16A34A / #D97706 / #E5484D | statuses (with `-soft` backgrounds) |
 | ai | #7C3AED | AI suggestions only |
 Font: Inter. Tailwind's default colours are switched off; add a token instead of a raw colour.

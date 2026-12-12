@@ -18,20 +18,28 @@ export default async function SignInPage({ searchParams }: Props) {
   const { next, error } = await searchParams;
 
   return (
-    <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      <BrandPanel />
-      <section className="flex items-center justify-center bg-card px-6 py-12">
-        <div className="w-full max-w-sm">
-          <Logo className="mb-10 lg:hidden" />
-          <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
-          <p className="mt-1.5 mb-8 text-sm text-muted-foreground">Sign in to your practice.</p>
-          <SignInForm next={next} notice={error ? NOTICES[error] : undefined} />
-          <p className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="size-4 text-success" aria-hidden="true" />
-            Protected by rate limiting and encrypted sessions
-          </p>
+    <main className="grid min-h-dvh bg-card lg:grid-cols-[1fr_1.15fr]">
+      <section className="flex flex-col">
+        <header className="bg-sidebar px-6 py-5 lg:hidden">
+          <Logo light />
+          <p className="mt-3 text-sm text-sidebar-foreground">Your front desk, running itself.</p>
+        </header>
+        <div className="flex flex-1 items-center justify-center px-6 py-10 sm:py-16">
+          <div className="w-full max-w-sm">
+            <Logo className="mb-12 hidden lg:inline-flex" />
+            <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
+            <p className="mt-2 mb-8 text-sm text-muted-foreground">
+              Welcome back. Pick up where your team left off.
+            </p>
+            <SignInForm next={next} notice={error ? NOTICES[error] : undefined} />
+            <p className="mt-8 flex items-center gap-2 text-xs text-muted-foreground">
+              <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden="true" />
+              Protected by rate limiting and encrypted sessions
+            </p>
+          </div>
         </div>
       </section>
+      <BrandPanel />
     </main>
   );
 }

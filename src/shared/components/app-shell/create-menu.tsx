@@ -15,13 +15,13 @@ export function CreateMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="icon" className="rounded-full" aria-label="Create">
+        <Button size="icon" aria-label="Create">
           <Plus />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem asChild>
-          <Link href="/reservations?new=1">
+          <Link href="/schedule?new=1">
             <CalendarPlus /> New appointment
           </Link>
         </DropdownMenuItem>

@@ -1,30 +1,32 @@
 import {
-  CalendarDays,
-  Inbox,
-  LayoutDashboard,
+  CalendarClock,
+  Gauge,
   type LucideIcon,
+  MessagesSquare,
   Settings,
-  Stethoscope,
+  Sparkle,
   UserRound,
-  Users,
+  UsersRound,
 } from 'lucide-react';
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; badgeKey?: 'inbox' };
 
-export const NAV_SECTIONS: { title?: string; items: NavItem[] }[] = [
-  { items: [{ href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard }] },
+export const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
   {
-    title: 'Clinic',
+    title: 'Front desk',
     items: [
-      { href: '/reservations', label: 'Reservations', icon: CalendarDays },
+      { href: '/dashboard', label: 'Overview', icon: Gauge },
+      { href: '/schedule', label: 'Schedule', icon: CalendarClock },
       { href: '/patients', label: 'Patients', icon: UserRound },
-      { href: '/treatments', label: 'Treatments', icon: Stethoscope },
-      { href: '/staff', label: 'Staff', icon: Users },
+      { href: '/inbox', label: 'AI Inbox', icon: MessagesSquare, badgeKey: 'inbox' },
     ],
   },
   {
-    title: 'Communication',
-    items: [{ href: '/inbox', label: 'AI Inbox', icon: Inbox, badgeKey: 'inbox' }],
+    title: 'Practice',
+    items: [
+      { href: '/services', label: 'Services', icon: Sparkle },
+      { href: '/team', label: 'Team', icon: UsersRound },
+    ],
   },
 ];
 

@@ -8,15 +8,9 @@ import { FOOTER_ITEMS, NAV_SECTIONS, type NavItem } from './nav-items';
 
 export type NavBadges = { inbox: number };
 
-function NavLink({
-  item,
-  badges,
-  onNavigate,
-}: {
-  item: NavItem;
-  badges: NavBadges;
-  onNavigate?: () => void;
-}) {
+type LinkProps = { item: NavItem; badges: NavBadges; onNavigate?: () => void };
+
+function NavLink({ item, badges, onNavigate }: LinkProps) {
   const active = usePathname().startsWith(item.href);
   const badge = item.badgeKey ? badges[item.badgeKey] : 0;
   return (
@@ -25,16 +19,19 @@ function NavLink({
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+        'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-highlight',
         active
-          ? 'bg-accent text-accent-foreground'
-          : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+          ? 'bg-sidebar-active text-white before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-highlight'
+          : 'text-sidebar-foreground hover:bg-sidebar-active/60 hover:text-white',
       )}
     >
       <item.icon className="size-4.5" aria-hidden="true" />
       <span className="flex-1">{item.label}</span>
       {badge > 0 ? (
-        <span className="rounded-full bg-ai px-2 py-0.5 text-xs font-semibold text-white">
+        <span
+          className="min-w-6 rounded-md bg-ai px-1.5 py-0.5 text-center text-xs font-semibold text-white"
+          aria-label={`${badge} waiting`}
+        >
           {badge}
         </span>
       ) : null}
@@ -44,20 +41,18 @@ function NavLink({
 
 export function SidebarNav({ badges, onNavigate }: { badges: NavBadges; onNavigate?: () => void }) {
   return (
-    <nav aria-label="Main" className="flex flex-1 flex-col gap-6 overflow-y-auto">
-      {NAV_SECTIONS.map((section, index) => (
-        <div key={section.title ?? index} className="flex flex-col gap-1">
-          {section.title ? (
-            <p className="px-3 pb-1 text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              {section.title}
-            </p>
-          ) : null}
+    <nav aria-label="Main" className="flex flex-1 flex-col gap-7 overflow-y-auto">
+      {NAV_SECTIONS.map((section) => (
+        <div key={section.title} className="flex flex-col gap-0.5">
+          <p className="px-3 pb-2 text-[0.6875rem] font-semibold tracking-[0.12em] text-sidebar-muted uppercase">
+            {section.title}
+          </p>
           {section.items.map((item) => (
             <NavLink key={item.href} item={item} badges={badges} onNavigate={onNavigate} />
           ))}
         </div>
       ))}
-      <div className="mt-auto flex flex-col gap-1 border-t pt-4">
+      <div className="mt-auto flex flex-col gap-0.5">
         {FOOTER_ITEMS.map((item) => (
           <NavLink key={item.href} item={item} badges={badges} onNavigate={onNavigate} />
         ))}

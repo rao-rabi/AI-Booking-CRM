@@ -23,12 +23,13 @@ beforeAll(async () => {
 
 describe('theme', () => {
   test.each([
-    ['bg-primary', '#4361ee'],
-    ['bg-background', '#f5f7fb'],
-    ['text-muted-foreground', '#64748b'],
+    ['bg-primary', '#0d7a73'],
+    ['bg-background', '#f4f7f7'],
+    ['text-muted-foreground', '#5b6b70'],
     ['bg-success-soft', '#e7f6ec'],
     ['text-ai', '#7c3aed'],
-    ['border-border', '#e2e8f0'],
+    ['border-border', '#dde6e6'],
+    ['bg-sidebar', '#0e2b2c'],
   ])('%s uses %s', (utility, hex) => {
     const css = build([utility]);
     expect(css).toContain(`.${utility}`);
