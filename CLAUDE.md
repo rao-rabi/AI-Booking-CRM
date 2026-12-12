@@ -126,12 +126,33 @@ Limiting by IP alone is not enough: attackers rotate IPs. Limit on the target to
 
 ## Data model
 workspaces, members, staff, services, customers, bookings, messages, ai_events,
-security_events, idempotency_keys.
+security_events, idempotency_keys; medical records: medical_profiles, allergies,
+tooth_chart_entries, treatment_records, record_access_log (append-only).
 - Money is integer pence. Times are `timestamptz`, shown in the workspace timezone.
 - Customers unique per workspace on phone and on email.
 - Patient medical data (history, allergies, tooth chart, treatment notes) is special-category data
   under UK GDPR: members of the practice only, every read and change logged, and never sent to the
   AI unless the feature needs it.
+
+## UK market (the primary market: design every feature for UK practices first)
+- **Language and formats:** British English in all copy (colour, cancelled, organise).
+  Dates `12 Dec 2026` / `12/12/2026`, 24-hour times, `Europe/London`, money in £ from integer pence,
+  phone numbers stored in E.164 and entered as UK numbers (`07…` or `+44`), UK postcodes.
+- **Words UK practices use:** patients, appointments, clinicians, hygienist, recall (routine
+  check-up reminder), FTA (failed to attend) for no-shows, treatment plan, medical history.
+- **NHS and private:** practices are often mixed. A patient is NHS, private or on a plan; NHS
+  treatment is charged by band (Band 1, 2, 3, urgent) or exempt. Band charges change every year and
+  differ by nation, so they are workspace settings, never hardcoded. NHS claim forms (FP17) are out of scope.
+- **Tooth notation:** UK clinicians read Palmer notation (UR6, LL3). Store FDI numbers, display Palmer.
+- **NHS number:** optional, 10 digits, validated with the modulus 11 check digit.
+- **Regulation:** UK GDPR and the Data Protection Act 2018; health data is special category.
+  Clinicians carry a GDC registration number. Records are kept per the NHS England Records
+  Management Code (adults: 11 years after last treatment; children: until age 25 or 11 years,
+  whichever is longer), so patient records are archived, never hard-deleted.
+- **Hosting:** data stays in the UK or EU (Supabase London region in production).
+- **Messages:** appointment reminders are service messages; anything promotional needs recorded
+  consent (PECR). Every patient message offers a way to opt out of non-essential contact.
+- **Accessibility:** WCAG 2.2 AA (the Equality Act applies to patient-facing pages).
 
 ## Design: Dentora's own identity
 Calm and clinical, with an identity of its own: a dark teal sidebar, white cards on a cool
