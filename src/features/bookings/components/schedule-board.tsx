@@ -1,115 +1,121 @@
 'use client';
 
-import { DndContext, type DragEndEvent, MouseSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { useOptimistic, useRef, useState } from 'react';
+import { DndContext } from '@dnd-kit/core';
+import { cn } from 'cn';
+import { useState } from 'react';
 
-import { clockTime, minuteOfDay } from '@/shared/lib/time/zoned';
+import { addDays, weekdayOf } from '@/shared/lib/time/zoned';
 
-import { moveBookingAction } from '../api/booking-actions';
-import type { DayView } from '../api/get-day-view';
+import type { ScheduleView } from '../api/get-schedule-view';
 import type { DayBooking } from '../data/day-schedule';
-import { useBookingMutation } from '../hooks/use-booking-mutation';
+import { useScheduleDrag } from '../hooks/use-schedule-drag';
 import { BookingDetailsDialog } from './booking-details-dialog';
-import { ClinicianTabs } from './clinician-tabs';
-import { DayColumn } from './day-column';
-import { DayToolbar } from './day-toolbar';
+import { ClinicianFilter } from './clinician-filter';
+import { DayGrid } from './day-grid';
 import { FormError } from './form-error';
-import { dayWindow, snappedMinute } from './grid-geometry';
+import { dayWindow, rangeWindow } from './grid-geometry';
 import { NewBookingDialog } from './new-booking-dialog';
+import { ScheduleToolbar } from './schedule-toolbar';
 import type { SlotValue } from './slot-fields';
-import { TimeAxis } from './time-axis';
+import { WeekAgenda } from './week-agenda';
+import { WeekGrid } from './week-grid';
 
-type Props = { view: DayView; staffParam?: string; openNew: boolean };
+type Props = { view: ScheduleView; staff?: string; openNew: boolean };
 type Open = { kind: 'new'; slot: SlotValue } | { kind: 'details'; booking: DayBooking } | null;
-type Move = { id: string; staffId: string; minute: number };
 
-export function ScheduleBoard({ view, staffParam, openNew }: Props) {
-  const { schedule, options, today } = view;
-  const window = dayWindow(schedule.openingHours, schedule.date);
-  const selectedId =
-    schedule.staff.find((s) => s.id === staffParam)?.id ?? schedule.staff[0]?.id ?? '';
-  const newSlot = (staffId = selectedId, time = '') => ({ staffId, date: schedule.date, time });
-  const [open, setOpen] = useState<Open>(openNew ? { kind: 'new', slot: newSlot() } : null);
-  const [moves, addMove] = useOptimistic<Move[], Move>([], (state, move) => [...state, move]);
-  const { error, run } = useBookingMutation();
-  // A drag ends with a click on the card; this stops it opening the dialog.
-  const justDragged = useRef(false);
-  const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }));
-
-  const placed = schedule.bookings.map((booking) => {
-    const move = moves.findLast((m) => m.id === booking.id);
-    return { booking, staffId: move?.staffId ?? booking.staffId, minute: move?.minute };
+export function ScheduleBoard({ view, staff, openNew }: Props) {
+  const { mode, focus, schedule, options, today } = view;
+  const loaded = Array.from({ length: schedule.days }, (_, i) => addDays(schedule.date, i));
+  const openDays = loaded.filter((d) => (schedule.openingHours[weekdayOf(d)] ?? []).length > 0);
+  const dates = mode === 'day' ? [focus] : openDays.length > 0 ? openDays : loaded.slice(0, 5);
+  const selected = schedule.staff.find((s) => s.id === staff)?.id;
+  const firstStaff = selected ?? schedule.staff[0]?.id ?? '';
+  const window =
+    mode === 'day'
+      ? dayWindow(schedule.openingHours, focus)
+      : rangeWindow(schedule.openingHours, dates);
+  const drag = useScheduleDrag({
+    bookings: schedule.bookings,
+    timeZone: schedule.timeZone,
+    window,
   });
-  const movedMinutes = Object.fromEntries(
-    placed.flatMap((p) => (p.minute === undefined ? [] : [[p.booking.id, p.minute]])),
-  );
-  const counts = Object.fromEntries(
-    schedule.staff.map((s) => [s.id, placed.filter((p) => p.staffId === s.id).length]),
+  const [open, setOpen] = useState<Open>(
+    openNew ? { kind: 'new', slot: { staffId: firstStaff, date: focus, time: '' } } : null,
   );
 
-  function onDragEnd({ active, over, delta }: DragEndEvent) {
-    const booking = schedule.bookings.find((b) => b.id === active.id);
-    if (!booking || !over) return;
-    justDragged.current = true;
-    setTimeout(() => (justDragged.current = false), 0);
-    const minute = snappedMinute(minuteOfDay(booking.startsAt, schedule.timeZone), delta.y, window);
-    const staffId = String(over.id);
-    if (staffId === booking.staffId && minute === minuteOfDay(booking.startsAt, schedule.timeZone))
-      return;
-    run(async () => {
-      addMove({ id: booking.id, staffId, minute });
-      return moveBookingAction({
-        bookingId: booking.id,
-        staffId,
-        date: schedule.date,
-        time: clockTime(minute),
-      });
-    });
-  }
+  const visible = drag.shown.filter((b) => !selected || b.staffId === selected);
+  const counts = Object.fromEntries(
+    schedule.staff.map((s) => [s.id, drag.shown.filter((b) => b.staffId === s.id).length]),
+  );
+  const pick = (slot: SlotValue) => setOpen({ kind: 'new', slot });
+  const details = (booking: DayBooking) =>
+    !drag.wasDragging() && setOpen({ kind: 'details', booking });
 
   return (
     <div className="flex flex-col gap-4">
-      <DayToolbar
-        date={schedule.date}
+      <ScheduleToolbar
+        mode={mode}
+        focus={focus}
+        dates={dates}
         today={today}
-        staffParam={staffParam}
-        onNew={() => setOpen({ kind: 'new', slot: newSlot() })}
+        staff={selected}
+        onNew={() => pick({ staffId: firstStaff, date: focus < today ? today : focus, time: '' })}
       />
-      <ClinicianTabs
+      <ClinicianFilter
+        mode={mode}
+        focus={focus}
         staff={schedule.staff}
-        selectedId={selectedId}
-        date={schedule.date}
+        selected={selected}
         counts={counts}
       />
-      <FormError message={error} />
-      <div className="max-h-[calc(100dvh-14rem)] overflow-auto rounded-xl border bg-card">
-        <DndContext sensors={sensors} onDragEnd={onDragEnd}>
-          <div className="flex min-w-full">
-            <TimeAxis window={window} />
-            {schedule.staff.map((member) => (
-              <DayColumn
-                key={member.id}
-                member={member}
-                bookings={placed.filter((p) => p.staffId === member.id).map((p) => p.booking)}
-                moved={movedMinutes}
-                window={window}
-                timeZone={schedule.timeZone}
-                hiddenOnPhone={member.id !== selectedId}
-                showNow={schedule.date === today}
-                onOpenBooking={(booking) =>
-                  !justDragged.current && setOpen({ kind: 'details', booking })
-                }
-                onPickSlot={(staffId, time) =>
-                  setOpen({ kind: 'new', slot: newSlot(staffId, time) })
-                }
-              />
-            ))}
-          </div>
+      <FormError message={drag.error} />
+      {mode === 'week' ? (
+        <WeekAgenda
+          schedule={schedule}
+          dates={dates}
+          focus={focus}
+          today={today}
+          staff={selected}
+          bookings={visible}
+          onOpen={details}
+          onAdd={(date) => pick({ staffId: firstStaff, date, time: '' })}
+        />
+      ) : null}
+      <div
+        className={cn(
+          'max-h-[calc(100dvh-15rem)] overflow-auto rounded-xl border bg-card shadow-xs',
+          mode === 'week' && 'hidden md:block',
+        )}
+      >
+        <DndContext sensors={drag.sensors} onDragEnd={drag.onDragEnd}>
+          {mode === 'week' ? (
+            <WeekGrid
+              schedule={schedule}
+              dates={dates}
+              bookings={visible}
+              today={today}
+              defaultStaffId={firstStaff}
+              onOpen={details}
+              onPick={pick}
+            />
+          ) : (
+            <DayGrid
+              schedule={schedule}
+              date={focus}
+              staff={selected ? schedule.staff.filter((s) => s.id === selected) : schedule.staff}
+              phoneStaffId={firstStaff}
+              bookings={visible}
+              isToday={focus === today}
+              onOpen={details}
+              onPick={pick}
+            />
+          )}
         </DndContext>
       </div>
       {open?.kind === 'new' ? (
         <NewBookingDialog
           schedule={schedule}
+          today={today}
           options={options}
           initialSlot={open.slot}
           onClose={() => setOpen(null)}
@@ -119,6 +125,7 @@ export function ScheduleBoard({ view, staffParam, openNew }: Props) {
         <BookingDetailsDialog
           booking={open.booking}
           schedule={schedule}
+          today={today}
           options={options}
           onClose={() => setOpen(null)}
         />

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
+import { getNonce } from 'get-nonce';
 import { Select as SelectPrimitive } from 'radix-ui';
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
@@ -65,7 +66,9 @@ function SelectContent({
         {...props}
       >
         <SelectScrollUpButton />
+        {/* The viewport injects a <style> tag; the nonce lets our CSP allow it (see StyleNonce). */}
         <SelectPrimitive.Viewport
+          nonce={getNonce()}
           className={cn(
             'p-1',
             position === 'popper' &&

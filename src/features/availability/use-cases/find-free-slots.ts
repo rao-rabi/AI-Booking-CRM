@@ -20,7 +20,7 @@ export type Slot = Interval & { staffId: string };
 const overlaps = (a: Interval, b: Interval) => a.startsAt < b.endsAt && b.startsAt < a.endsAt;
 
 /** When a staff member can see patients on a date: their hours inside the practice's hours. */
-function workingWindows(schedule: Schedule, staff: StaffHours, date: string): Interval[] {
+export function workingWindows(schedule: Schedule, staff: StaffHours, date: string): Interval[] {
   const day = weekdayOf(date);
   const at = (time: string) => zonedTime(date, time, schedule.timeZone);
   const windows: Interval[] = [];
@@ -35,7 +35,7 @@ function workingWindows(schedule: Schedule, staff: StaffHours, date: string): In
 }
 
 /** A booking holds its time plus the service's clean-up buffer after it. */
-function isClear(schedule: Schedule, slot: Slot, service: ServiceLength): boolean {
+export function isClear(schedule: Schedule, slot: Slot, service: ServiceLength): boolean {
   const held = { startsAt: slot.startsAt, endsAt: addMinutes(slot.endsAt, service.bufferMin) };
   return !schedule.bookings.some(
     (booking) =>

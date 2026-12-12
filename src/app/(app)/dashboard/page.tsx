@@ -1,4 +1,4 @@
-import { DayOverview, getDayView, summariseDay } from '@/features/bookings';
+import { DayOverview, getScheduleView, summariseDay } from '@/features/bookings';
 import { requireMember } from '@/shared/lib/security/require-member';
 import { getWorkspaceSummary } from '@/shared/lib/workspace/summary';
 
@@ -8,7 +8,7 @@ const greeting = (hour: number) =>
 export default async function DashboardPage() {
   const member = await requireMember();
   const workspace = await getWorkspaceSummary(member);
-  const { schedule } = await getDayView();
+  const { schedule } = await getScheduleView('day');
   const now = new Date();
   const hour = Number(
     new Intl.DateTimeFormat('en-GB', {
