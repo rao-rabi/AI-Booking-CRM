@@ -1,0 +1,109 @@
+'use client';
+
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
+
+import { Button } from '@/shared/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/shared/components/ui/dialog';
+import { Label } from '@/shared/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shared/components/ui/select';
+
+import { createBookingAction } from '../api/booking-actions';
+import type { BookingOptions } from '../data/booking-options';
+import type { DaySchedule } from '../data/day-schedule';
+import { useBookingMutation } from '../hooks/use-booking-mutation';
+import { useNow } from '../hooks/use-now';
+import { suggestTimes } from '../use-cases/suggest-times';
+import { FormError } from './form-error';
+import { PatientPicker } from './patient-picker';
+import { SlotFields, type SlotValue } from './slot-fields';
+
+type Props = {
+  schedule: DaySchedule;
+  options: BookingOptions;
+  initialSlot: SlotValue;
+  onClose: () => void;
+};
+
+/** Mounted fresh for each new booking, so the request key is new every time. */
+export function NewBookingDialog({ schedule, options, initialSlot, onClose }: Props) {
+  const [customerId, setCustomerId] = useState('');
+  const [serviceId, setServiceId] = useState(options.services[0]?.id ?? '');
+  const [slot, setSlot] = useState(initialSlot);
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
+  const { pending, error, run } = useBookingMutation();
+  const now = useNow();
+  const service = options.services.find((s) => s.id === serviceId);
+  const suggestions = service ? suggestTimes(schedule, { ...slot, service, now }) : [];
+  const ready = customerId && serviceId && slot.staffId && slot.date && slot.time;
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    run(() => createBookingAction({ customerId, serviceId, ...slot, idempotencyKey }), onClose);
+  }
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>New appointment</DialogTitle>
+          <DialogDescription>Free times are checked again when you save.</DialogDescription>
+        </DialogHeader>
+        <form onSubmit={submit} className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="patient">Patient</Label>
+            <PatientPicker
+              patients={options.patients}
+              value={customerId}
+              onChange={setCustomerId}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="service">Treatment</Label>
+            <Select value={serviceId} onValueChange={setServiceId}>
+              <SelectTrigger id="service" className="w-full">
+                <SelectValue placeholder="Choose a treatment" />
+              </SelectTrigger>
+              <SelectContent>
+                {options.services.map((s) => (
+                  <SelectItem key={s.id} value={s.id}>
+                    {s.name} · {s.durationMin} min
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <SlotFields
+            staff={schedule.staff}
+            value={slot}
+            onChange={setSlot}
+            suggestions={suggestions}
+          />
+          <FormError message={error} />
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={!ready || pending}>
+              {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
+              Book appointment
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}

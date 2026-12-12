@@ -54,3 +54,22 @@ export function addDays(date: string, days: number): string {
 export function addMinutes(at: Date, minutes: number): Date {
   return new Date(at.getTime() + minutes * MINUTE);
 }
+
+/** Minutes since local midnight of an instant in the practice's timezone. */
+export function minuteOfDay(at: Date, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hourCycle: 'h23',
+    hour: 'numeric',
+    minute: 'numeric',
+  }).formatToParts(at);
+  const part = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return part('hour') * 60 + part('minute');
+}
+
+/** "09:05" from 545. */
+export function clockTime(minuteOfDayValue: number): string {
+  const hours = Math.floor(minuteOfDayValue / 60);
+  const minutes = minuteOfDayValue % 60;
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+}
