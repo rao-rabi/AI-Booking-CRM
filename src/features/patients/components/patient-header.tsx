@@ -1,0 +1,50 @@
+import { AlertTriangle, Mail, Phone } from 'lucide-react';
+
+import type { Allergy } from '../data/medical-repo';
+import type { PatientDetails } from '../data/patient-repo';
+import { formatUkPhone } from '../data/uk-phone';
+import { PatientTypeBadge } from './patient-type-badge';
+
+/** Who the patient is, with allergies called out before anything else. */
+export function PatientHeader({
+  patient,
+  allergies,
+}: {
+  patient: PatientDetails;
+  allergies: Allergy[];
+}) {
+  return (
+    <section className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="text-2xl font-bold tracking-tight">{patient.name}</h2>
+        <PatientTypeBadge type={patient.patientType} />
+      </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+        {patient.phone ? (
+          <span className="flex items-center gap-1.5">
+            <Phone className="size-4" aria-hidden="true" />
+            {formatUkPhone(patient.phone)}
+          </span>
+        ) : null}
+        {patient.email ? (
+          <span className="flex items-center gap-1.5">
+            <Mail className="size-4" aria-hidden="true" />
+            {patient.email}
+          </span>
+        ) : null}
+      </div>
+      {allergies.length > 0 ? (
+        <p
+          role="note"
+          className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive-soft px-3 py-2 text-sm"
+        >
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+          <span>
+            <span className="font-semibold">Allergies: </span>
+            {allergies.map((a) => `${a.substance} (${a.severity})`).join(', ')}
+          </span>
+        </p>
+      ) : null}
+    </section>
+  );
+}

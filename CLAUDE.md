@@ -67,7 +67,7 @@ src/
     types/
 tests/e2e/                   Playwright; unit tests sit next to the file they test (*.test.ts)
 ```
-Features: bookings, availability, customers, inbox, messages, command-bar, demo, insights, settings.
+Features: bookings, availability, patients, inbox, messages, command-bar, demo, insights, settings.
 - Import another feature only through its `index.ts`. Never deep-import its internals.
 - Move code to `shared/` only when a second feature actually uses it.
 - `app/` contains no business logic.
