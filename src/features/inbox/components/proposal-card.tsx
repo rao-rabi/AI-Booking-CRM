@@ -67,6 +67,11 @@ export function ProposalCard({ messageId, eventId, proposal, canReply }: Props) 
           Discard
         </Button>
       </div>
+      <p className="text-xs text-muted-foreground">
+        {booking
+          ? 'Accept books this appointment and saves the reply. Discard keeps the message for you to handle.'
+          : 'Accept saves the reply and closes the message. Discard keeps it for you to handle.'}
+      </p>
       <FormStatus error={error} saved={false} />
     </section>
   );
