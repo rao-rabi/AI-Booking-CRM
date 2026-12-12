@@ -16,6 +16,7 @@ type Request = {
   staffId: string | null;
   fromDate: string | null;
   timeOfDay: TimeOfDay;
+  notBefore: string | null;
 };
 
 /** Read-only: the earliest free time matching a request, read as the signed-in member. */

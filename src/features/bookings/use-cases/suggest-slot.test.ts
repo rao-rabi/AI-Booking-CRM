@@ -53,4 +53,16 @@ describe('suggestSlot', () => {
       suggestSlot(schedule, { service, staffId: 'hughes', timeOfDay: 'afternoon', now: EARLY }),
     ).toBeNull();
   });
+
+  test('honours an earliest time such as "after 3"', () => {
+    expect(
+      suggestSlot(schedule, {
+        service,
+        staffId: null,
+        timeOfDay: 'afternoon',
+        notBefore: '15:00',
+        now: EARLY,
+      }),
+    ).toEqual({ staffId: 'patel', date: '2026-06-01', time: '15:00' });
+  });
 });

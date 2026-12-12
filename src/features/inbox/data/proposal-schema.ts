@@ -13,6 +13,11 @@ export const modelAnswerSchema = z.object({
   clinician: z.string().max(4).nullable(),
   date: z.iso.date().nullable(),
   timeOfDay: z.enum(['morning', 'afternoon', 'any']),
+  // "after 3" becomes "15:00", so the search can honour it.
+  notBefore: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+    .nullable(),
   summary: z.string().max(200),
 });
 

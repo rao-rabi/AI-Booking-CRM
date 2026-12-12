@@ -25,12 +25,19 @@ describe('callModel', () => {
     );
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(callModel(call, 'test-key', 'small-model')).resolves.toEqual({
+    await expect(
+      callModel(call, {
+        apiKey: 'test-key',
+        model: 'small-model',
+        baseUrl: 'https://ai.example/v1/',
+      }),
+    ).resolves.toEqual({
       model: 'small-model',
       input: { intent: 'book' },
       inputTokens: 120,
       outputTokens: 30,
     });
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://ai.example/v1/chat/completions');
     const sent = JSON.parse(String(fetchMock.mock.calls[0]?.[1].body));
     expect(sent.tool_choice).toEqual({ type: 'function', function: { name: 'record' } });
     expect(sent.max_completion_tokens).toBe(150);
@@ -42,14 +49,16 @@ describe('callModel', () => {
       vi.fn(async () => reply('{not json')),
     );
 
-    await expect(callModel(call, 'test-key')).resolves.toMatchObject({ input: undefined });
+    await expect(callModel(call, { apiKey: 'test-key' })).resolves.toMatchObject({
+      input: undefined,
+    });
   });
 
   it('is unavailable without a key, and never calls out', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(callModel(call, '')).rejects.toBeInstanceOf(AiUnavailable);
+    await expect(callModel(call, { apiKey: '' })).rejects.toBeInstanceOf(AiUnavailable);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -59,6 +68,6 @@ describe('callModel', () => {
       vi.fn(async () => new Response('busy', { status: 429 })),
     );
 
-    await expect(callModel(call, 'test-key')).rejects.toBeInstanceOf(AiUnavailable);
+    await expect(callModel(call, { apiKey: 'test-key' })).rejects.toBeInstanceOf(AiUnavailable);
   });
 });

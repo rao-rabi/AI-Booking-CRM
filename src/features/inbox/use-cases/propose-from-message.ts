@@ -12,6 +12,7 @@ type SlotRequest = {
   staffId: string | null;
   fromDate: string | null;
   timeOfDay: 'morning' | 'afternoon' | 'any';
+  notBefore: string | null;
 };
 type AiLog = {
   model: string;
@@ -47,6 +48,7 @@ async function bookingFor(
     staffId: clinician?.id ?? null,
     fromDate: answer.date,
     timeOfDay: answer.timeOfDay,
+    notBefore: answer.notBefore,
   });
   const staff = slot && [...refs.clinicians.values()].find((item) => item.id === slot.staffId);
   if (!slot || !staff) return null;
