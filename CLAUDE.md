@@ -1,7 +1,8 @@
-# Stub: AI booking CRM (demo)
+# Dentora: the AI front desk for dental practices
 
-A booking CRM for appointment-based service businesses, seeded as a small UK dental practice.
-Purpose: show an experienced reviewer a clean, secure, AI-assisted build. Every branch, PR and commit
+A CRM for dental practices, built to be sold: appointments, patients and their medical records,
+staff, and messages, with AI doing the busywork. The demo is seeded as a small UK practice.
+Purpose: a clean, secure, AI-assisted product that holds up to an experienced reviewer. Every branch, PR and commit
 will be reviewed, so quality and a clear history matter more than speed.
 
 ## Persona
@@ -27,8 +28,9 @@ If I am wrong, stop me and say so. Don't just agree.
 - Log every AI call to `ai_events` (feature, input, output, model, tokens, decision).
 
 ## Stack (ask before adding any dependency not listed here)
-- Next.js 15 App Router, TypeScript `strict`, server actions
-- Tailwind CSS using ONLY the design tokens below
+- Next.js 16 App Router, TypeScript `strict`, server components and server actions
+- Tailwind CSS using ONLY the theme tokens below
+- shadcn/ui (Radix via `radix-ui`, `cn`, `class-variance-authority`), `lucide-react` icons
 - Supabase Postgres + Auth, Row Level Security on every table
 - Drizzle ORM, SQL migrations in `src/shared/lib/db/migrations`
 - Zod for all validation (forms, actions, route handlers, AI outputs)
@@ -72,6 +74,7 @@ Features: bookings, availability, customers, inbox, messages, command-bar, demo.
 
 ## Code rules
 - **Max 150 lines per file.** Split (components, hooks, modules) before passing it.
+  Exception: vendored shadcn/ui files in `src/shared/components/ui`, kept close to upstream.
 - One job per function. If its description needs "and", split it.
 - Readable over clever. Comment only the WHY, never the what.
 - No dead code, unused imports or variables, `console.log`, or commented-out code.
@@ -107,7 +110,7 @@ Limiting by IP alone is not enough: attackers rotate IPs. Limit on the target to
 2. **Public booking abuse:** Turnstile + honeypot; limit per phone and per email (3/day);
    new public bookings are `pending` for 15 min until confirmed by email link;
    max 2 pending bookings per phone/email.
-3. **Distributed floods:** global per-route limits in `middleware.ts`; body size limit 16 KB.
+3. **Distributed floods:** global per-route limits in `src/proxy.ts`; body size limit 16 KB.
 4. **AI cost abuse:** per-workspace daily AI budget, per-user limits, input length cap.
 5. **Webhooks:** HMAC signature + timestamp within 5 min + single-use nonce (replay protection).
 6. **Duplicates:** idempotency key per booking request + Postgres exclusion constraint on
@@ -126,26 +129,35 @@ workspaces, members, staff, services, customers, bookings, messages, ai_events,
 security_events, idempotency_keys.
 - Money is integer pence. Times are `timestamptz`, shown in the workspace timezone.
 - Customers unique per workspace on phone and on email.
+- Patient medical data (history, allergies, tooth chart, treatment notes) is special-category data
+  under UK GDPR: members of the practice only, every read and change logged, and never sent to the
+  AI unless the feature needs it.
 
-## Design: "the front-desk ledger"
-Not a SaaS dashboard: no sidebar, no stat cards, no gradients, no glassmorphism, no pastel badges.
-- Top bar: three text tabs (Today, People, Inbox) + Ctrl K command bar. The day IS the screen.
-- Day Ribbon: time runs left to right like a ruler, one row per staff member, 15-minute snapping.
-- Bookings are ticket stubs: perforated left edge, monospace time, serif customer name; past stubs faded.
-- Gaps show their length ("45 min free"). A vermilion "now" line moves through the day.
-- AI suggestions are "pencilled": Caveat font, dashed outline, pencil colour, Accept / Discard.
-  Accepting "inks" the stub.
+## Design: modern clinic software
+Clean and calm, in the style of the best dental SaaS: white cards on a light grey background,
+one blue accent, soft borders, rounded corners, generous spacing.
+- Layout: left sidebar (Dashboard; Clinic: Reservations, Patients, Treatments, Staff;
+  Communication: AI Inbox; Settings) and a top bar with page title, patient search, a "+" create
+  menu and the user menu. On small screens the sidebar becomes a slide-out menu.
+- Screens use cards, tables, tabs and dialogs from `src/shared/components/ui` (shadcn/ui).
+- Status badges: success green (confirmed, done), warning amber (pending), destructive red.
+- AI suggestions are violet (`ai` token) with an "AI suggested" badge and Accept / Discard.
+  Nothing the AI proposes looks confirmed until a person accepts it.
+- Sign-in: split screen, brand panel with product highlights beside the form.
 
-| token | value |
-|---|---|
-| paper | #F6F1E7 |
-| card | #FFFDF8 |
-| ink | #1C1A17 |
-| pencil | #8A8478 |
-| vermilion | #D9442B |
-| rule | #E2DACB |
-Fonts: Instrument Serif (display), Inter Tight (UI), JetBrains Mono (times, IDs), Caveat (AI only).
-Respect `prefers-reduced-motion`. Everything works by keyboard.
+| token | value | use |
+|---|---|---|
+| background | #F5F7FB | page |
+| card | #FFFFFF | cards, sidebar, top bar |
+| foreground | #0F172A | text |
+| muted-foreground | #64748B | secondary text |
+| primary | #4361EE | main actions, active nav |
+| accent | #EEF2FF | active and hover backgrounds |
+| border | #E2E8F0 | borders, dividers |
+| success / warning / destructive | #16A34A / #D97706 / #E5484D | statuses (with `-soft` backgrounds) |
+| ai | #7C3AED | AI suggestions only |
+Font: Inter. Tailwind's default colours are switched off; add a token instead of a raw colour.
+Respect `prefers-reduced-motion`. Everything works by keyboard. Pages render on the server.
 
 ## UI rules
 - When I give a screenshot or design, list container backgrounds, borders/radii, spacing,
