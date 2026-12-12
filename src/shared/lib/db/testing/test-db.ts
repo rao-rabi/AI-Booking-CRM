@@ -1,8 +1,6 @@
 import { afterAll } from 'vitest';
 
-import { createDb, type Db } from '../client';
-
-type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+import { createDb, type Tx } from '../client';
 
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error('TEST_DATABASE_URL is not set. See .env.example.');

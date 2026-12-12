@@ -1,4 +1,6 @@
-import { customers, services, staff, workspaces } from '../schema';
+import { sql } from 'drizzle-orm';
+
+import { customers, members, services, staff, workspaces } from '../schema';
 import type { Tx } from './test-db';
 
 const weekdays = { mon: [{ opens: '09:00', closes: '17:00' }] };
@@ -36,4 +38,12 @@ export function at(practice: Practice, starts: string, ends: string) {
     startsAt: new Date(`2026-06-01T${starts}:00Z`),
     endsAt: new Date(`2026-06-01T${ends}:00Z`),
   };
+}
+
+/** A signed-up user who belongs to the practice. */
+export async function addMember(tx: Tx, workspaceId: string) {
+  const id = crypto.randomUUID();
+  await tx.execute(sql`insert into auth.users (id, email) values (${id}, ${`${id}@example.com`})`);
+  await tx.insert(members).values({ workspaceId, userId: id, role: 'staff' });
+  return id;
 }
