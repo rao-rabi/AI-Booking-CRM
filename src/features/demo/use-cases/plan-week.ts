@@ -23,18 +23,19 @@ function random(seed: number) {
   };
 }
 
-function mondayOf(date: string): string {
+/** This week's Monday, or next week's at the weekend, so the demo always has days ahead. */
+function demoWeekStart(date: string): string {
   const offset = (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).indexOf(
     weekdayOf(date),
   );
-  return addDays(date, -offset);
+  return addDays(date, offset >= 5 ? 7 - offset : -offset);
 }
 
-/** About 40 bookings across this week, placed with the real availability engine. */
+/** About 40 bookings across the demo week, placed with the real availability engine. */
 export function planWeek(now: Date): PlannedBooking[] {
   const pick = random(42);
   const planned: PlannedBooking[] = [];
-  const monday = mondayOf(localDate(now, PRACTICE.timezone));
+  const monday = demoWeekStart(localDate(now, PRACTICE.timezone));
   const schedule: Schedule = {
     timeZone: PRACTICE.timezone,
     openingHours: PRACTICE.openingHours,
