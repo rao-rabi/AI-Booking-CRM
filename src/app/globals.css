@@ -62,6 +62,16 @@
   }
 }
 
+/* The collapsed desktop sidebar (<html data-sidebar="collapsed">). Phones use the
+   slide-out menu, which never collapses. */
+@custom-variant collapsed {
+  @media (min-width: 64rem) {
+    &:where([data-sidebar='collapsed'] *) {
+      @slot;
+    }
+  }
+}
+
 /* shadcn's dark: variants follow the chosen theme, not only the device. */
 @custom-variant dark {
   &:where([data-theme='dark'], [data-theme='dark'] *) {

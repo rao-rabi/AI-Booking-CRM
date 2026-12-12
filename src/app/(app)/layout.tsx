@@ -2,19 +2,20 @@ import type { ReactNode } from 'react';
 
 import { signOutAction } from '@/features/auth';
 import { Sidebar } from '@/shared/components/app-shell/sidebar';
+import { readSidebarState } from '@/shared/components/app-shell/sidebar-state';
 import { TopBar } from '@/shared/components/app-shell/top-bar';
 import { requireMember } from '@/shared/lib/security/require-member';
 import { getWorkspaceSummary } from '@/shared/lib/workspace/summary';
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const member = await requireMember();
-  const workspace = await getWorkspaceSummary(member);
+  const [workspace, sidebar] = await Promise.all([getWorkspaceSummary(member), readSidebarState()]);
   const badges = { inbox: workspace.waitingMessages };
   const practice = { name: workspace.name, role: member.role };
 
   return (
     <div className="flex min-h-dvh">
-      <Sidebar practice={practice} badges={badges} />
+      <Sidebar practice={practice} badges={badges} state={sidebar} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
           user={{ email: member.email, role: member.role }}
