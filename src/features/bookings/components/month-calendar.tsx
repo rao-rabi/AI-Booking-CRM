@@ -6,10 +6,7 @@ import { useState } from 'react';
 
 import { Button } from '@/shared/components/ui/button';
 import { formatDate } from '@/shared/lib/time/format';
-import { addDays, weekdayOf } from '@/shared/lib/time/zoned';
-
-const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
-const ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+import { monthGrid, WEEKDAY_INITIALS } from '@/shared/lib/time/month-grid';
 
 type Props = {
   selected: string;
@@ -24,13 +21,6 @@ function shiftMonth(month: string, by: number): string {
   const [year = 2000, m = 1] = month.split('-').map(Number);
   const next = new Date(Date.UTC(year, m - 1 + by, 1));
   return next.toISOString().slice(0, 7);
-}
-
-/** Six Monday-first weeks covering the month, as UK calendars show them. */
-function gridDays(month: string): string[] {
-  const first = `${month}-01`;
-  const start = addDays(first, -ORDER.indexOf(weekdayOf(first)));
-  return Array.from({ length: 42 }, (_, i) => addDays(start, i));
 }
 
 export function MonthCalendar({ selected, today, onSelect, isDisabled }: Props) {
@@ -63,12 +53,12 @@ export function MonthCalendar({ selected, today, onSelect, isDisabled }: Props) 
         aria-label={monthLabel(month)}
         className="grid grid-cols-7 gap-1 text-center"
       >
-        {WEEKDAYS.map((day) => (
+        {WEEKDAY_INITIALS.map((day) => (
           <span key={day} role="columnheader" className="text-xs font-medium text-muted-foreground">
             {day}
           </span>
         ))}
-        {gridDays(month).map((date) => {
+        {monthGrid(month).map((date) => {
           const disabled = isDisabled?.(date) ?? false;
           return (
             <button

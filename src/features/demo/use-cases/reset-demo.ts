@@ -14,14 +14,14 @@ import { addMinutes } from '@/shared/lib/time/zoned';
 
 import { INBOUND_MESSAGES, SENT_MESSAGES } from '../data/messages';
 import { CUSTOMERS, DEMO_WORKSPACE_ID, PRACTICE, SERVICES, STAFF } from '../data/practice';
-import { planWeek } from './plan-week';
+import { planHistory, planWeek } from './plan-week';
 
 /**
  * Rebuilds the demo practice from scratch in one transaction, so visitors never
  * see a half-reset demo. Runs with the server connection: it is a system job.
  */
 export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ bookings: number }> {
-  const week = planWeek(now);
+  const week = [...planHistory(now), ...planWeek(now)];
 
   await db.transaction(async (tx) => {
     // Deleting the workspace cascades to everything in it.
@@ -34,7 +34,14 @@ export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ b
     await tx.insert(members).values({ workspaceId, userId: ownerId, role: 'owner' });
     await tx.insert(staff).values(inWorkspace(STAFF));
     await tx.insert(services).values(inWorkspace(SERVICES));
-    await tx.insert(customers).values(inWorkspace(CUSTOMERS));
+    await tx.insert(customers).values(
+      inWorkspace(
+        CUSTOMERS.map(({ joinedDaysAgo, ...patient }) => ({
+          ...patient,
+          createdAt: addMinutes(now, -joinedDaysAgo * 24 * 60),
+        })),
+      ),
+    );
     await tx.insert(bookings).values(
       week.map(({ staffId, customerId, serviceId, startsAt, endsAt, status }) => ({
         workspaceId,

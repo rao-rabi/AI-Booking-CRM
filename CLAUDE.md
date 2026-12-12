@@ -67,7 +67,7 @@ src/
     types/
 tests/e2e/                   Playwright; unit tests sit next to the file they test (*.test.ts)
 ```
-Features: bookings, availability, customers, inbox, messages, command-bar, demo.
+Features: bookings, availability, customers, inbox, messages, command-bar, demo, insights.
 - Import another feature only through its `index.ts`. Never deep-import its internals.
 - Move code to `shared/` only when a second feature actually uses it.
 - `app/` contains no business logic.
@@ -207,7 +207,8 @@ Respect `prefers-reduced-motion`. Everything works by keyboard. Pages render on 
 ## Demo requirements
 - "Try the demo" signs into a sandbox workspace with no sign-up; `pnpm db:reset-demo` restores it nightly.
 - Seed: UK dental practice; staff Dr Hughes, Dr Patel, Hygienist Chloe; 6 services;
-  ~40 bookings this week; 15 customers; a few inbound messages waiting in the Inbox.
+  ~40 bookings this week plus 26 weeks of history for the Overview charts; 40 patients;
+  a few inbound messages waiting in the Inbox.
 - WhatsApp is simulated and labelled "simulated" in the UI. Email is real (Resend).
 
 ## Out of scope

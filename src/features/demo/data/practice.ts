@@ -17,17 +17,18 @@ export const PRACTICE = {
   } satisfies WeeklyHours,
 };
 
+// Clinician colours are the first three slots of a palette validated for colour-blind readers.
 export const STAFF = [
   {
     id: id(101),
     name: 'Dr Hughes',
-    colour: '#0e7490',
+    colour: '#257de0',
     workingHours: weekdays('08:30', '17:30', ['mon', 'tue', 'wed', 'thu', 'fri']),
   },
   {
     id: id(102),
     name: 'Dr Patel',
-    colour: '#c2410c',
+    colour: '#f47230',
     workingHours: {
       ...weekdays('09:00', '17:30', ['tue', 'wed', 'thu', 'fri']),
       sat: [{ opens: '09:00', closes: '13:00' }],
@@ -36,7 +37,7 @@ export const STAFF = [
   {
     id: id(103),
     name: 'Hygienist Chloe',
-    colour: '#be185d',
+    colour: '#00b894',
     workingHours: weekdays('08:30', '16:00', ['mon', 'tue', 'wed', 'thu']),
   },
 ];
@@ -73,12 +74,40 @@ const NAMES = [
   'Priya Sharma',
   'Thomas Wright',
   'Megan Hughes',
+  'Ella Robinson',
+  'Noah Campbell',
+  'Fatima Hussain',
+  'George Thompson',
+  'Isla Morgan',
+  'Arjun Patel',
+  'Lucy Walker',
+  'Ethan Davies',
+  'Zara Ahmed',
+  'Jack Murphy',
+  'Hannah Lewis',
+  'Samuel Adeyemi',
+  'Chloe Roberts',
+  'William Hall',
+  'Amelia Green',
+  'Kwame Mensah',
+  'Ruby Edwards',
+  'Oscar Phillips',
+  'Maya Kaur',
+  'Freddie Cooper',
+  'Niamh Kelly',
+  'Ibrahim Ali',
+  'Poppy Ward',
+  'Rhys Jenkins',
+  'Evie Scott',
 ];
 
 // 07700 900xxx numbers are reserved by Ofcom for drama, so they reach nobody.
+// The first 25 patients registered long ago; the rest joined over the last three months,
+// so "new patients" on the dashboard is a real figure.
 export const CUSTOMERS = NAMES.map((name, i) => ({
   id: id(301 + i),
   name,
+  joinedDaysAgo: i < 25 ? 400 + i * 7 : (40 - i) * 6 + 1,
   phone: `+447700900${String(101 + i).padStart(3, '0')}`,
   email: `${name.toLowerCase().replace(' ', '.')}@example.com`,
 }));
