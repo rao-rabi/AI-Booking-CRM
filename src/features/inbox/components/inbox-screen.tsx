@@ -1,6 +1,4 @@
-import { Inbox } from 'lucide-react';
-
-import { EmptyState } from '@/shared/components/empty-state';
+import { Molly } from '@/shared/components/molly/molly';
 
 import type { InboxView } from '../api/get-inbox';
 import { ChannelBadge } from './channel-badge';
@@ -15,11 +13,14 @@ type Props = InboxView & { timeZone: string };
 export function InboxScreen({ waiting, selected, timeZone }: Props) {
   if (!selected) {
     return (
-      <EmptyState
-        icon={Inbox}
-        title="All caught up"
-        description="New patient messages will appear here, with a suggested next step for you to approve."
-      />
+      <div className="flex flex-col items-center rounded-xl border border-dashed bg-card px-6 py-14 text-center">
+        <Molly pose="sleep" className="size-36" />
+        <h1 className="mt-4 text-lg font-semibold">All caught up</h1>
+        <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+          Molly will wake up when a patient writes in, with a suggested next step for you to
+          approve.
+        </p>
+      </div>
     );
   }
   const { message, suggestion } = selected;

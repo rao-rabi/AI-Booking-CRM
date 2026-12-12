@@ -3,6 +3,7 @@
 import { CalendarCheck, Sparkles } from 'lucide-react';
 
 import { FormStatus } from '@/shared/components/form-status';
+import { Molly } from '@/shared/components/molly/molly';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { useSave } from '@/shared/hooks/use-save';
@@ -21,12 +22,13 @@ export function ProposalCard({ messageId, eventId, proposal, canReply }: Props) 
   return (
     <section
       aria-labelledby="proposal-title"
-      className="flex flex-col gap-4 rounded-xl border border-ai/40 bg-ai-soft/40 p-4 sm:p-5"
+      className="flex animate-fade-up flex-col gap-4 rounded-xl border border-ai/40 bg-ai-soft/40 p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="proposal-title" className="flex items-center gap-2 font-semibold">
+          <Molly pose="point" className="size-12" still />
           <Sparkles className="size-4 text-ai" aria-hidden="true" />
-          Proposed next step
+          Molly suggests
         </h2>
         <Badge variant="ai">AI suggested</Badge>
       </div>

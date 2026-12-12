@@ -168,6 +168,8 @@ inspiration only: never copy another product's layout, naming, colours or illust
 - Screens use cards, tables, tabs and dialogs from `src/shared/components/ui` (shadcn/ui).
 - Status badges: success green (confirmed, done), warning amber (pending), destructive red.
 - AI suggestions are violet (`ai` token) with an "AI suggested" badge and Accept / Discard.
+- Molly, a tooth character (`src/shared/components/molly`), is the face of the AI: she reads,
+  points at suggestions and sleeps when there is nothing to do. Drawn SVG until a pose's image exists.
   Nothing the AI proposes looks confirmed until a person accepts it.
 - Sign-in: form on the left, dark brand panel on the right showing the message-to-proposal flow.
 
@@ -184,7 +186,8 @@ inspiration only: never copy another product's layout, naming, colours or illust
 | brand-highlight | #5EEAD4 | active nav marker, logo, highlights on dark |
 | success / warning / destructive | #16A34A / #D97706 / #E5484D | statuses (with `-soft` backgrounds) |
 | ai | #7C3AED | AI suggestions only |
-Font: Inter. Tailwind's default colours are switched off; add a token instead of a raw colour.
+Font: Inter; Fraunces italic (`font-display`) only for a few accent words in public-page
+headlines. Motion is CSS only (`src/app/motion.css`), transform and opacity. Tailwind's default colours are switched off; add a token instead of a raw colour.
 - **Themes:** light, dark and "match my device", plus comfortable/compact density, are per person
   (cookies). Each token is `light-dark(light, dark)`; `<html data-theme>` sets `color-scheme`, so
   there is no theme script and no flash. Give every new token a dark value.
