@@ -21,13 +21,13 @@ export const STAFF = [
   {
     id: id(101),
     name: 'Dr Hughes',
-    colour: '#1c1a17',
+    colour: '#0e7490',
     workingHours: weekdays('08:30', '17:30', ['mon', 'tue', 'wed', 'thu', 'fri']),
   },
   {
     id: id(102),
     name: 'Dr Patel',
-    colour: '#d9442b',
+    colour: '#c2410c',
     workingHours: {
       ...weekdays('09:00', '17:30', ['tue', 'wed', 'thu', 'fri']),
       sat: [{ opens: '09:00', closes: '13:00' }],
@@ -36,7 +36,7 @@ export const STAFF = [
   {
     id: id(103),
     name: 'Hygienist Chloe',
-    colour: '#8a8478',
+    colour: '#be185d',
     workingHours: weekdays('08:30', '16:00', ['mon', 'tue', 'wed', 'thu']),
   },
 ];

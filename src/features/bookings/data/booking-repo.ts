@@ -1,6 +1,6 @@
 import type { Schedule, ServiceLength } from '@/features/availability';
 
-type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'no_show' | 'cancelled';
+export type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'no_show' | 'cancelled';
 
 export type BookingRecord = {
   id: string;
@@ -24,7 +24,13 @@ export type BookingResult =
   | {
       ok: false;
       reason:
-        'not_found' | 'in_past' | 'outside_hours' | 'clash' | 'not_changeable' | 'in_progress';
+        | 'not_found'
+        | 'in_past'
+        | 'outside_hours'
+        | 'clash'
+        | 'not_changeable'
+        | 'in_progress'
+        | 'not_started';
     };
 
 /** Thrown when Postgres rejects an overlapping booking (exclusion constraint). */

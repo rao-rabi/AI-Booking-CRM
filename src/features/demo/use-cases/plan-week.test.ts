@@ -33,6 +33,14 @@ describe('planWeek', () => {
     }
   });
 
+  test('plans the coming week at the weekend, so the demo always has appointments ahead', () => {
+    const sundayEvening = new Date('2026-06-07T18:00:00Z');
+    const planned = planWeek(sundayEvening);
+
+    expect(planned.every((b) => b.startsAt >= new Date('2026-06-08T00:00:00Z'))).toBe(true);
+    expect(planned.every((b) => b.status === 'confirmed')).toBe(true);
+  });
+
   test('only gives each person services they offer', () => {
     for (const booking of week) {
       expect(SERVICES_BY_STAFF[booking.staffId]).toContain(booking.serviceId);

@@ -1,13 +1,17 @@
-import { CalendarClock } from 'lucide-react';
+import { getDayView, ScheduleBoard } from '@/features/bookings';
 
-import { EmptyState } from '@/shared/components/empty-state';
+type Props = { searchParams: Promise<{ date?: string; staff?: string; new?: string }> };
 
-export default function SchedulePage() {
+export default async function SchedulePage({ searchParams }: Props) {
+  const { date, staff, new: openNew } = await searchParams;
+  const view = await getDayView(date);
   return (
-    <EmptyState
-      icon={CalendarClock}
-      title="Schedule"
-      description="The day view by clinician, with drag to reschedule, arrives in the next release."
+    // The key remounts the board per day, so optimistic moves never leak between days.
+    <ScheduleBoard
+      key={view.schedule.date}
+      view={view}
+      staffParam={staff}
+      openNew={openNew === '1'}
     />
   );
 }

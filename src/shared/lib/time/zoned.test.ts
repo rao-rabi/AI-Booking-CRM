@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'vitest';
 
-import { addDays, addMinutes, localDate, weekdayOf, zonedTime } from './zoned';
+import {
+  addDays,
+  addMinutes,
+  clockTime,
+  localDate,
+  minuteOfDay,
+  weekdayOf,
+  zonedTime,
+} from './zoned';
 
 const LONDON = 'Europe/London';
 
@@ -35,4 +43,18 @@ describe('calendar helpers', () => {
       '2026-06-01T09:30:00.000Z',
     );
   });
+});
+
+describe('minuteOfDay', () => {
+  test('uses British Summer Time in June', () => {
+    expect(minuteOfDay(new Date('2026-06-01T08:30:00Z'), 'Europe/London')).toBe(9 * 60 + 30);
+  });
+
+  test('uses GMT in December', () => {
+    expect(minuteOfDay(new Date('2026-12-01T08:30:00Z'), 'Europe/London')).toBe(8 * 60 + 30);
+  });
+});
+
+test('clockTime pads hours and minutes', () => {
+  expect(clockTime(545)).toBe('09:05');
 });
