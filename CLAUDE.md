@@ -67,7 +67,7 @@ src/
     types/
 tests/e2e/                   Playwright; unit tests sit next to the file they test (*.test.ts)
 ```
-Features: bookings, availability, customers, inbox, messages, command-bar, demo, insights.
+Features: bookings, availability, customers, inbox, messages, command-bar, demo, insights, settings.
 - Import another feature only through its `index.ts`. Never deep-import its internals.
 - Move code to `shared/` only when a second feature actually uses it.
 - `app/` contains no business logic.
@@ -183,6 +183,11 @@ inspiration only: never copy another product's layout, naming, colours or illust
 | success / warning / destructive | #16A34A / #D97706 / #E5484D | statuses (with `-soft` backgrounds) |
 | ai | #7C3AED | AI suggestions only |
 Font: Inter. Tailwind's default colours are switched off; add a token instead of a raw colour.
+- **Themes:** light, dark and "match my device", plus comfortable/compact density, are per person
+  (cookies). Each token is `light-dark(light, dark)`; `<html data-theme>` sets `color-scheme`, so
+  there is no theme script and no flash. Give every new token a dark value.
+- **Accent:** per practice, owner only, one of six contrast-checked presets (`data-accent`,
+  CSS in `globals.css`). Never a free colour picker.
 Respect `prefers-reduced-motion`. Everything works by keyboard. Pages render on the server.
 
 ## UI rules
