@@ -1,41 +1,44 @@
 @import 'tailwindcss';
 
 /* Only these colours exist: Tailwind's default palette is switched off, so every
-   screen stays on-brand. Names follow shadcn/ui so its components work as is. */
+   screen stays on-brand. Names follow shadcn/ui so its components work as is.
+   Each colour is light-dark(light, dark): <html data-theme> sets color-scheme, so dark
+   mode and "match my device" need no script and never flash. Status and AI fills keep
+   one value because they carry white text in both modes. */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-background: #f4f7f7;
-  --color-foreground: #0d1b1e;
-  --color-card: #ffffff;
-  --color-card-foreground: #0d1b1e;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #0d1b1e;
+  --color-background: light-dark(#f4f7f7, #0a1416);
+  --color-foreground: light-dark(#0d1b1e, #e3eded);
+  --color-card: light-dark(#ffffff, #111e20);
+  --color-card-foreground: light-dark(#0d1b1e, #e3eded);
+  --color-popover: light-dark(#ffffff, #142427);
+  --color-popover-foreground: light-dark(#0d1b1e, #e3eded);
 
-  --color-primary: #0d7a73;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #eef3f3;
-  --color-secondary-foreground: #0d1b1e;
-  --color-muted: #eef3f3;
-  --color-muted-foreground: #5b6b70;
-  --color-accent: #e3f3f1;
-  --color-accent-foreground: #08605a;
+  --color-primary: light-dark(#0d7a73, #2dd4bf);
+  --color-primary-foreground: light-dark(#ffffff, #0a1416);
+  --color-secondary: light-dark(#eef3f3, #182a2c);
+  --color-secondary-foreground: light-dark(#0d1b1e, #e3eded);
+  --color-muted: light-dark(#eef3f3, #182a2c);
+  --color-muted-foreground: light-dark(#5b6b70, #93a7aa);
+  --color-accent: light-dark(#e3f3f1, #123533);
+  --color-accent-foreground: light-dark(#08605a, #99f6e4);
 
-  --color-border: #dde6e6;
-  --color-input: #d3dede;
-  --color-ring: #0d7a73;
+  --color-border: light-dark(#dde6e6, #22393b);
+  --color-input: light-dark(#d3dede, #2a4345);
+  --color-ring: var(--color-primary);
 
   --color-destructive: #e5484d;
-  --color-destructive-soft: #fdecec;
+  --color-destructive-soft: light-dark(#fdecec, #3a1719);
   --color-success: #16a34a;
-  --color-success-soft: #e7f6ec;
+  --color-success-soft: light-dark(#e7f6ec, #11301d);
   --color-warning: #d97706;
-  --color-warning-soft: #fdf3e1;
+  --color-warning-soft: light-dark(#fdf3e1, #33260a);
   /* AI suggestions only: anything the AI proposes is violet until a person accepts it. */
   --color-ai: #7c3aed;
-  --color-ai-soft: #f3edfd;
+  --color-ai-soft: light-dark(#f3edfd, #271c45);
 
   /* The sidebar is the one dark surface, so the brand reads at a glance. */
   --color-sidebar: #0e2b2c;
@@ -49,6 +52,79 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;
   --radius-xl: 0.875rem;
+
+  --animate-grow: grow-x 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* shadcn's dark: variants follow the chosen theme, not only the device. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme='system'], [data-theme='system'] *) {
+      @slot;
+    }
+  }
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+[data-theme='system'] {
+  color-scheme: light dark;
+}
+
+/* Compact density tightens every spacing utility on large screens only, so tap
+   targets on phones and tablets stay at least 40px. */
+@media (min-width: 64rem) {
+  [data-density='compact'] {
+    --spacing: 0.21rem;
+  }
+}
+
+/* A practice's accent: contrast-checked presets only (WCAG AA for text and buttons in
+   both modes), never a free colour. Teal repeats the @theme default so a teal
+   preview inside another accent still shows teal. */
+[data-accent='teal'] {
+  --color-primary: light-dark(#0d7a73, #2dd4bf);
+  --color-accent: light-dark(#e3f3f1, #123533);
+  --color-accent-foreground: light-dark(#08605a, #99f6e4);
+}
+[data-accent='blue'] {
+  --color-primary: light-dark(#1d64d8, #60a5fa);
+  --color-accent: light-dark(#e6effc, #15294a);
+  --color-accent-foreground: light-dark(#1a4fa8, #bfdbfe);
+}
+[data-accent='indigo'] {
+  --color-primary: light-dark(#4f46e5, #a5b4fc);
+  --color-accent: light-dark(#ecebfd, #232552);
+  --color-accent-foreground: light-dark(#3b32b8, #e0e7ff);
+}
+[data-accent='rose'] {
+  --color-primary: light-dark(#be123c, #fb7185);
+  --color-accent: light-dark(#fce8ed, #3d1520);
+  --color-accent-foreground: light-dark(#9b1032, #fecdd3);
+}
+[data-accent='amber'] {
+  --color-primary: light-dark(#a8510a, #fbbf24);
+  --color-accent: light-dark(#fcf0e3, #3a2a0a);
+  --color-accent-foreground: light-dark(#7f3d07, #fde68a);
+}
+[data-accent='slate'] {
+  --color-primary: light-dark(#475569, #cbd5e1);
+  --color-accent: light-dark(#eceff3, #243039);
+  --color-accent-foreground: light-dark(#334155, #e2e8f0);
 }
 
 @theme inline {

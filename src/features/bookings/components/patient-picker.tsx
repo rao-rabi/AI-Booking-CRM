@@ -1,31 +1,22 @@
 'use client';
 
 import { cn } from 'cn';
-import { Search } from 'lucide-react';
+import { Loader2, Search } from 'lucide-react';
 import { useId, useState } from 'react';
 
 import { Input } from '@/shared/components/ui/input';
 
-import type { PatientOption } from '../data/booking-options';
+import type { PatientOption } from '../data/patient-search';
+import { usePatientSearch } from '../hooks/use-patient-search';
 
-const MAX_RESULTS = 6;
-const digits = (value: string) => value.replace(/\D/g, '');
+type Props = { value: PatientOption | null; onChange: (patient: PatientOption) => void };
 
-type Props = { patients: PatientOption[]; value: string; onChange: (id: string) => void };
-
-/** Find a patient by name or phone; the list stays short so it works on a phone. */
-export function PatientPicker({ patients, value, onChange }: Props) {
+/** Find a patient by name or phone; results come from the server, a few at a time. */
+export function PatientPicker({ value, onChange }: Props) {
   const [query, setQuery] = useState('');
   const listId = useId();
-  const selected = patients.find((p) => p.id === value);
-  const needle = query.trim().toLowerCase();
-  const matches = patients
-    .filter(
-      (p) =>
-        p.name.toLowerCase().includes(needle) ||
-        (digits(needle).length > 2 && digits(p.phone ?? '').includes(digits(needle))),
-    )
-    .slice(0, MAX_RESULTS);
+  const search = usePatientSearch(query);
+  const patients = search.status === 'ready' ? search.patients : [];
 
   return (
     <div className="flex flex-col gap-2">
@@ -38,21 +29,28 @@ export function PatientPicker({ patients, value, onChange }: Props) {
           id="patient"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={selected ? selected.name : 'Search by name or phone'}
+          placeholder={value ? value.name : 'Search by name or phone'}
           aria-controls={listId}
+          autoComplete="off"
           maxLength={100}
           className="pl-9"
         />
+        {search.status === 'loading' ? (
+          <Loader2
+            aria-label="Searching"
+            className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground"
+          />
+        ) : null}
       </div>
       <ul id={listId} role="listbox" aria-label="Patients" className="flex flex-col gap-1">
-        {matches.map((patient) => (
-          <li key={patient.id} role="option" aria-selected={patient.id === value}>
+        {patients.map((patient) => (
+          <li key={patient.id} role="option" aria-selected={patient.id === value?.id}>
             <button
               type="button"
-              onClick={() => onChange(patient.id)}
+              onClick={() => onChange(patient)}
               className={cn(
                 'flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
-                patient.id === value ? 'border-primary bg-accent' : 'hover:bg-muted',
+                patient.id === value?.id ? 'border-primary bg-accent' : 'hover:bg-muted',
               )}
             >
               <span className="truncate font-medium">{patient.name}</span>
@@ -60,8 +58,13 @@ export function PatientPicker({ patients, value, onChange }: Props) {
             </button>
           </li>
         ))}
-        {matches.length === 0 ? (
+        {search.status === 'ready' && patients.length === 0 ? (
           <li className="px-1 text-sm text-muted-foreground">No patients match “{query}”.</li>
+        ) : null}
+        {search.status === 'failed' ? (
+          <li className="px-1 text-sm text-destructive">
+            Search is unavailable. Please try again.
+          </li>
         ) : null}
       </ul>
     </div>

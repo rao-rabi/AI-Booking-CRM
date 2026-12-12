@@ -2,48 +2,42 @@
 
 import { useDraggable } from '@dnd-kit/core';
 import { cn } from 'cn';
-import { CheckCircle2 } from 'lucide-react';
+import { memo } from 'react';
 
 import { clockTime } from '@/shared/lib/time/zoned';
 
 import type { DayBooking } from '../data/day-schedule';
+import { CardContent } from './card-content';
 import { PX_PER_MIN } from './grid-geometry';
-import type { Lane } from './layout-lanes';
 
 type Props = {
   booking: DayBooking;
   startMin: number;
   topMin: number;
-  lane: Lane;
+  lane: number;
+  lanes: number;
   colour: string;
   clinicianInitials?: string;
-  onOpen: () => void;
+  /** Stable across renders, so unchanged cards skip re-rendering. */
+  onOpen: (booking: DayBooking) => void;
 };
 
 const MOVABLE = new Set(['pending', 'confirmed']);
-const PILL: Partial<Record<DayBooking['status'], { label: string; className: string }>> = {
-  pending: { label: 'Pending', className: 'bg-warning-soft text-warning' },
-  no_show: { label: 'FTA', className: 'bg-destructive-soft text-destructive' },
-};
 
-export function AppointmentCard(props: Props) {
-  const { booking, startMin, topMin, lane, colour, onOpen } = props;
+export const AppointmentCard = memo(function AppointmentCard(props: Props) {
+  const { booking, startMin, topMin, lane, lanes, colour } = props;
   const durationMin = (booking.endsAt.getTime() - booking.startsAt.getTime()) / 60_000;
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: booking.id,
     disabled: !MOVABLE.has(booking.status),
   });
-  // Short or side-by-side cards switch to one line, so nothing is clipped.
-  const short = durationMin < 40;
-  const narrow = lane.lanes >= 2;
-  const pill = PILL[booking.status];
   const range = `${clockTime(startMin)} – ${clockTime(startMin + durationMin)}`;
 
   return (
     <button
       ref={setNodeRef}
       type="button"
-      onClick={onOpen}
+      onClick={() => props.onOpen(booking)}
       {...listeners}
       {...attributes}
       // Dragging is mouse-only; keyboard and touch users move bookings from the details dialog.
@@ -55,56 +49,34 @@ export function AppointmentCard(props: Props) {
       style={{
         top: (startMin - topMin) * PX_PER_MIN + 1,
         height: Math.max(durationMin * PX_PER_MIN - 3, 22),
-        left: `calc(${(lane.lane / lane.lanes) * 100}% + 3px)`,
-        width: `calc(${100 / lane.lanes}% - 6px)`,
-        backgroundColor: `color-mix(in oklab, ${colour} 10%, white)`,
-        borderColor: `color-mix(in oklab, ${colour} 28%, white)`,
+        left: `calc(${(lane / lanes) * 100}% + 3px)`,
+        width: `calc(${100 / lanes}% - 6px)`,
+        backgroundColor: `color-mix(in oklab, ${colour} 10%, var(--color-card))`,
+        borderColor: `color-mix(in oklab, ${colour} 28%, var(--color-card))`,
         borderLeftColor: colour,
         transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
       }}
       className={cn(
-        'group absolute z-10 flex flex-col gap-0.5 overflow-hidden rounded-lg border border-l-[3px] px-2 py-1.5 text-left text-xs transition-[box-shadow,transform] outline-none hover:z-20 hover:shadow-md focus-visible:z-20 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:hover:-translate-y-px',
+        'absolute z-10 flex flex-col gap-0.5 overflow-hidden rounded-lg border border-l-[3px] px-2 py-1.5 text-left text-xs outline-none hover:z-20 hover:shadow-md focus-visible:z-20 focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        // Animating transform would make the card trail behind the pointer while dragging.
+        isDragging
+          ? 'z-30 cursor-grabbing opacity-90 shadow-xl ring-2 ring-primary'
+          : 'transition-shadow',
         booking.status === 'pending' && 'border-dashed',
         (booking.status === 'completed' || booking.status === 'no_show') && 'opacity-75',
-        MOVABLE.has(booking.status) && 'md:cursor-grab',
-        isDragging && 'z-30 cursor-grabbing opacity-90 shadow-xl ring-2 ring-primary',
+        MOVABLE.has(booking.status) && !isDragging && 'md:cursor-grab',
       )}
     >
-      <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-        <span className="font-medium text-muted-foreground tabular-nums">
-          {short || narrow ? clockTime(startMin) : range}
-        </span>
-        {short ? (
-          <span className="min-w-0 truncate font-semibold text-foreground">
-            {booking.patientName}
-          </span>
-        ) : null}
-        {booking.status === 'completed' ? (
-          <CheckCircle2 className="size-3.5 shrink-0 text-success" aria-label="Attended" />
-        ) : null}
-        {pill && !narrow ? (
-          <span className={cn('rounded px-1 text-[0.625rem] font-semibold', pill.className)}>
-            {pill.label}
-          </span>
-        ) : null}
-        {props.clinicianInitials && !narrow ? (
-          <span
-            className="ml-auto grid size-5 shrink-0 place-items-center rounded-full text-[0.5625rem] font-bold text-white"
-            style={{ backgroundColor: colour }}
-            aria-hidden="true"
-          >
-            {props.clinicianInitials}
-          </span>
-        ) : null}
-      </span>
-      {short ? null : (
-        <span className="truncate text-[0.8125rem] font-semibold text-foreground">
-          {booking.patientName}
-        </span>
-      )}
-      {durationMin >= 40 && !narrow ? (
-        <span className="truncate text-muted-foreground">{booking.serviceName}</span>
-      ) : null}
+      <CardContent
+        status={booking.status}
+        patientName={booking.patientName}
+        serviceName={booking.serviceName}
+        startMin={startMin}
+        durationMin={durationMin}
+        narrow={lanes >= 2}
+        colour={colour}
+        initials={props.clinicianInitials}
+      />
     </button>
   );
-}
+});

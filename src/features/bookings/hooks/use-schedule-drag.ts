@@ -1,7 +1,7 @@
 'use client';
 
 import { type DragEndEvent, MouseSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { useOptimistic, useRef } from 'react';
+import { useCallback, useOptimistic, useRef } from 'react';
 
 import { addMinutes, clockTime, minuteOfDay, zonedTime } from '@/shared/lib/time/zoned';
 
@@ -54,5 +54,6 @@ export function useScheduleDrag({ bookings, timeZone, window }: Options) {
     });
   }
 
-  return { sensors, onDragEnd, shown, error, wasDragging: () => dragged.current };
+  const wasDragging = useCallback(() => dragged.current, []);
+  return { sensors, onDragEnd, shown, error, wasDragging };
 }

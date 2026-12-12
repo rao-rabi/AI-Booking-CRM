@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { addMinutes } from '@/shared/lib/time/zoned';
 
 import { SERVICES_BY_STAFF } from '../data/practice';
-import { planWeek } from './plan-week';
+import { planHistory, planWeek } from './plan-week';
 
 const WEDNESDAY_NOON = new Date('2026-06-03T11:00:00Z');
 const week = planWeek(WEDNESDAY_NOON);
@@ -56,5 +56,23 @@ describe('planWeek', () => {
 
   test('is the same every time', () => {
     expect(planWeek(WEDNESDAY_NOON)).toEqual(week);
+  });
+});
+
+describe('planHistory', () => {
+  const history = planHistory(WEDNESDAY_NOON);
+
+  test('covers the twelve weeks before the demo week, all in the past', () => {
+    expect(history.length).toBeGreaterThan(26 * 30);
+    expect(history.every((b) => b.endsAt < new Date('2026-06-01T00:00:00Z'))).toBe(true);
+    expect(history.every((b) => b.startsAt >= new Date('2025-12-01T00:00:00Z'))).toBe(true);
+  });
+
+  test('has realistic outcomes: mostly attended, some FTA and cancellations', () => {
+    const share = (status: string) =>
+      history.filter((b) => b.status === status).length / history.length;
+    expect(share('completed')).toBeGreaterThan(0.8);
+    expect(share('no_show')).toBeGreaterThan(0.02);
+    expect(share('cancelled')).toBeGreaterThan(0.02);
   });
 });

@@ -2,7 +2,7 @@
 
 import { DndContext } from '@dnd-kit/core';
 import { cn } from 'cn';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { addDays, weekdayOf } from '@/shared/lib/time/zoned';
 
@@ -48,8 +48,14 @@ export function ScheduleBoard({ view, staff, openNew }: Props) {
     schedule.staff.map((s) => [s.id, drag.shown.filter((b) => b.staffId === s.id).length]),
   );
   const pick = (slot: SlotValue) => setOpen({ kind: 'new', slot });
-  const details = (booking: DayBooking) =>
-    !drag.wasDragging() && setOpen({ kind: 'details', booking });
+  const { wasDragging } = drag;
+  // Stable, so memoised cards do not re-render when the board does.
+  const details = useCallback(
+    (booking: DayBooking) => {
+      if (!wasDragging()) setOpen({ kind: 'details', booking });
+    },
+    [wasDragging],
+  );
 
   return (
     <div className="flex flex-col gap-4">

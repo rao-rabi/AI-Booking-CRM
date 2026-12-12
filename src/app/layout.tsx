@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 
+import { readAppearance } from '@/features/settings';
 import { PRODUCT_NAME } from '@/shared/components/brand/logo';
 import { StyleNonce } from '@/shared/components/style-nonce';
 
@@ -16,9 +17,16 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Render per request so every page gets a fresh CSP nonce.
   await connection();
+  const { theme, density, accent } = await readAppearance();
 
   return (
-    <html lang="en-GB" className={fontVariables}>
+    <html
+      lang="en-GB"
+      className={fontVariables}
+      data-theme={theme}
+      data-density={density}
+      data-accent={accent}
+    >
       <body className="bg-background font-sans text-foreground antialiased">
         <StyleNonce />
         {children}

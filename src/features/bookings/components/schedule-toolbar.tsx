@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/shared/components/ui/button';
+import { formatDate } from '@/shared/lib/time/format';
 import { addDays } from '@/shared/lib/time/zoned';
 
 import type { ScheduleMode } from '../api/get-schedule-view';
@@ -17,17 +18,12 @@ type Props = {
   onNew: () => void;
 };
 
-const format = (date: string, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(
-    new Date(`${date}T12:00:00Z`),
-  );
-
 function title(mode: ScheduleMode, focus: string, dates: string[]) {
   if (mode === 'day')
-    return format(focus, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return formatDate(focus, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const first = dates[0] ?? focus;
   const last = dates.at(-1) ?? focus;
-  return `${format(first, { day: 'numeric', month: 'short' })} – ${format(last, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  return `${formatDate(first, { day: 'numeric', month: 'short' })} – ${formatDate(last, { day: 'numeric', month: 'short', year: 'numeric' })}`;
 }
 
 export function ScheduleToolbar({ mode, focus, dates, today, staff, onNew }: Props) {

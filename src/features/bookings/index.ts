@@ -2,3 +2,4 @@ export { getScheduleView } from './api/get-schedule-view';
 export { DayOverview } from './components/day-overview';
 export { ScheduleBoard } from './components/schedule-board';
 export { summariseDay } from './use-cases/summarise-day';
+export { searchPatientsForMember } from './api/search-patients';

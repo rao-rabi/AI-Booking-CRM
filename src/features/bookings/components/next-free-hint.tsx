@@ -3,9 +3,9 @@
 import { CalendarSearch, Loader2 } from 'lucide-react';
 
 import { Button } from '@/shared/components/ui/button';
+import { ukDate } from '@/shared/lib/time/format';
 
 import { useNextFree } from '../hooks/use-next-free';
-import { ukDate } from './date-field';
 
 type Props = {
   staffId: string;

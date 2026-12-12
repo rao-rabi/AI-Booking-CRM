@@ -1,0 +1,2 @@
+ALTER TABLE "workspaces" ADD COLUMN "accent" text DEFAULT 'teal' NOT NULL;--> statement-breakpoint
+ALTER TABLE "workspaces" ADD CONSTRAINT "workspaces_accent_preset" CHECK (accent in ('teal', 'blue', 'indigo', 'rose', 'amber', 'slate'));

@@ -22,6 +22,20 @@
       "when": 1797079862958,
       "tag": "0002_row_level_security",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797091488243,
+      "tag": "0003_workspace_accent",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797091489867,
+      "tag": "0004_owners_change_accent",
+      "breakpoints": true
     }
   ]
 }

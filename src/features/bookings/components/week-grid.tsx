@@ -3,6 +3,7 @@
 import { cn } from 'cn';
 import Link from 'next/link';
 
+import { formatDate } from '@/shared/lib/time/format';
 import { localDate, minuteOfDay } from '@/shared/lib/time/zoned';
 
 import type { DayBooking, DaySchedule } from '../data/day-schedule';
@@ -22,12 +23,10 @@ type Props = {
   onPick: (slot: { staffId: string; date: string; time: string }) => void;
 };
 
-const dayHeading = (date: string) => {
-  const at = new Date(`${date}T12:00:00Z`);
-  const part = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(at);
-  return { weekday: part({ weekday: 'short' }), day: part({ day: 'numeric' }) };
-};
+const dayHeading = (date: string) => ({
+  weekday: formatDate(date, { weekday: 'short' }),
+  day: formatDate(date, { day: 'numeric' }),
+});
 
 /** The week at a glance: a column per open day, every clinician's appointments side by side. */
 export function WeekGrid({
@@ -88,10 +87,11 @@ export function WeekGrid({
                     booking={booking}
                     startMin={minuteOfDay(booking.startsAt, tz)}
                     topMin={window.startMin}
-                    lane={lanes.get(booking.id) ?? { lane: 0, lanes: 1 }}
+                    lane={lanes.get(booking.id)?.lane ?? 0}
+                    lanes={lanes.get(booking.id)?.lanes ?? 1}
                     colour={member?.colour ?? 'var(--color-muted-foreground)'}
                     clinicianInitials={member ? initialsOf(member.name) : undefined}
-                    onOpen={() => onOpen(booking)}
+                    onOpen={onOpen}
                   />
                 );
               })}
