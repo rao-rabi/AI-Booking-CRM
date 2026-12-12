@@ -19,10 +19,12 @@ beforeEach(() => vi.clearAllMocks());
 
 describe('requireMember', () => {
   test('returns the membership of a verified user', async () => {
-    getClaims.mockResolvedValue({ data: { claims: { sub: 'user-1' } } });
+    getClaims.mockResolvedValue({
+      data: { claims: { sub: 'user-1', email: 'owner@example.com' } },
+    });
     findMembership.mockResolvedValue(member);
 
-    await expect(requireMember()).resolves.toEqual(member);
+    await expect(requireMember()).resolves.toEqual({ ...member, email: 'owner@example.com' });
   });
 
   test('sends a visitor without a valid session to sign in', async () => {

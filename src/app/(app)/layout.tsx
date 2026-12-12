@@ -1,16 +1,29 @@
 import type { ReactNode } from 'react';
 
 import { signOutAction } from '@/features/auth';
-import { TopBar } from '@/shared/components/top-bar';
+import { Sidebar } from '@/shared/components/app-shell/sidebar';
+import { TopBar } from '@/shared/components/app-shell/top-bar';
 import { requireMember } from '@/shared/lib/security/require-member';
+import { getWorkspaceSummary } from '@/shared/lib/workspace/summary';
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
-  await requireMember();
+  const member = await requireMember();
+  const workspace = await getWorkspaceSummary(member);
+  const badges = { inbox: workspace.waitingMessages };
+  const practice = { name: workspace.name, role: member.role };
 
   return (
-    <>
-      <TopBar signOut={signOutAction} />
-      <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>
-    </>
+    <div className="flex min-h-dvh">
+      <Sidebar practice={practice} badges={badges} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar
+          user={{ email: member.email, role: member.role }}
+          practice={practice}
+          badges={badges}
+          signOut={signOutAction}
+        />
+        <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 md:py-8">{children}</main>
+      </div>
+    </div>
   );
 }

@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 
+import { PRODUCT_NAME } from '@/shared/components/brand/logo';
+import { StyleNonce } from '@/shared/components/style-nonce';
+
 import { fontVariables } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Stub',
-  description: 'A booking CRM for appointment-based businesses',
+  title: PRODUCT_NAME,
+  description: 'The AI front desk for dental practices',
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -16,7 +19,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang="en-GB" className={fontVariables}>
-      <body className="bg-paper font-ui text-ink antialiased">{children}</body>
+      <body className="bg-background font-sans text-foreground antialiased">
+        <StyleNonce />
+        {children}
+      </body>
     </html>
   );
 }

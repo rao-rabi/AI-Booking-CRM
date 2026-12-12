@@ -1,4 +1,4 @@
-const FALLBACK = '/today';
+const FALLBACK = '/dashboard';
 
 /** Only same-site paths, so a crafted ?next= cannot send users to another site. */
 export function safeRedirectPath(next: string | null | undefined): string {

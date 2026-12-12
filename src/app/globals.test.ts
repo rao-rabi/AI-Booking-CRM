@@ -21,35 +21,29 @@ beforeAll(async () => {
   build = (classes) => compiler.build(classes);
 });
 
-describe('design tokens', () => {
+describe('theme', () => {
   test.each([
-    ['bg-paper', '#f6f1e7'],
-    ['bg-card', '#fffdf8'],
-    ['text-ink', '#1c1a17'],
-    ['text-pencil', '#8a8478'],
-    ['border-vermilion', '#d9442b'],
-    ['border-rule', '#e2dacb'],
+    ['bg-primary', '#0d7a73'],
+    ['bg-background', '#f4f7f7'],
+    ['text-muted-foreground', '#5b6b70'],
+    ['bg-success-soft', '#e7f6ec'],
+    ['text-ai', '#7c3aed'],
+    ['border-border', '#dde6e6'],
+    ['bg-sidebar', '#0e2b2c'],
   ])('%s uses %s', (utility, hex) => {
     const css = build([utility]);
     expect(css).toContain(`.${utility}`);
     expect(css).toContain(hex);
   });
 
-  test.each(['bg-white', 'text-black', 'bg-red-500', 'text-slate-900', 'border-gray-200'])(
-    'has no default colour %s',
+  test.each(['bg-red-500', 'text-slate-900', 'border-gray-200', 'bg-blue-600'])(
+    'has no off-brand default colour %s',
     (utility) => {
       expect(build([utility])).not.toContain(`.${utility}`);
     },
   );
-});
 
-describe('font tokens', () => {
-  test.each([
-    ['font-display', '--font-instrument-serif'],
-    ['font-ui', '--font-inter-tight'],
-    ['font-mono', '--font-jetbrains-mono'],
-    ['font-hand', '--font-caveat'],
-  ])('%s uses the loaded font %s', (utility, variable) => {
-    expect(build([utility])).toContain(`var(${variable})`);
+  test('uses the Inter font for body text', () => {
+    expect(build(['font-sans'])).toContain('var(--font-inter)');
   });
 });

@@ -1,8 +1,13 @@
+import { MessagesSquare } from 'lucide-react';
+
+import { EmptyState } from '@/shared/components/empty-state';
+
 export default function InboxPage() {
   return (
-    <section>
-      <h1 className="font-display text-4xl text-ink">Inbox</h1>
-      <p className="mt-2 text-pencil">Incoming messages will appear here.</p>
-    </section>
+    <EmptyState
+      icon={MessagesSquare}
+      title="AI Inbox"
+      description="Incoming messages turned into proposed bookings for you to approve arrive in a later release."
+    />
   );
 }

@@ -28,6 +28,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // shadcn/ui components are vendored as generated: kept close to upstream so updates stay easy.
+    files: ['src/shared/components/ui/**'],
+    rules: { 'max-lines': 'off' },
+  },
   globalIgnores(['.next/**', 'out/**', 'coverage/**', 'next-env.d.ts']),
 ]);
 

@@ -36,9 +36,9 @@ describe('safeRedirectPath', () => {
   });
 
   test.each([undefined, '', 'https://evil.example', '//evil.example', '/\\evil.example'])(
-    'falls back to /today for %j',
+    'falls back to /dashboard for %j',
     (next) => {
-      expect(safeRedirectPath(next)).toBe('/today');
+      expect(safeRedirectPath(next)).toBe('/dashboard');
     },
   );
 });

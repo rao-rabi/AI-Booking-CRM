@@ -1,8 +1,12 @@
+import { ShieldCheck } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { SignInForm } from '@/features/auth';
+import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
 
-export const metadata: Metadata = { title: 'Sign in · Stub' };
+import { BrandPanel } from './brand-panel';
+
+export const metadata: Metadata = { title: `Sign in · ${PRODUCT_NAME}` };
 
 const NOTICES: Record<string, string> = {
   'no-workspace': 'This account is not a member of any practice.',
@@ -14,14 +18,28 @@ export default async function SignInPage({ searchParams }: Props) {
   const { next, error } = await searchParams;
 
   return (
-    <main className="grid min-h-dvh place-items-center px-6">
-      <div className="w-full max-w-sm">
-        <h1 className="font-display text-5xl text-ink">Stub</h1>
-        <p className="mt-2 mb-10 text-pencil">The front desk, kept like a ledger.</p>
-        <div className="rounded-sm border border-rule bg-card p-8">
-          <SignInForm next={next} notice={error ? NOTICES[error] : undefined} />
+    <main className="grid min-h-dvh bg-card lg:grid-cols-[1fr_1.15fr]">
+      <section className="flex flex-col">
+        <header className="bg-sidebar px-6 py-5 lg:hidden">
+          <Logo light />
+          <p className="mt-3 text-sm text-sidebar-foreground">Your front desk, running itself.</p>
+        </header>
+        <div className="flex flex-1 items-center justify-center px-6 py-10 sm:py-16">
+          <div className="w-full max-w-sm">
+            <Logo className="mb-12 hidden lg:inline-flex" />
+            <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
+            <p className="mt-2 mb-8 text-sm text-muted-foreground">
+              Welcome back. Pick up where your team left off.
+            </p>
+            <SignInForm next={next} notice={error ? NOTICES[error] : undefined} />
+            <p className="mt-8 flex items-center gap-2 text-xs text-muted-foreground">
+              <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden="true" />
+              Protected by rate limiting and encrypted sessions
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
+      <BrandPanel />
     </main>
   );
 }
