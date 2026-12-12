@@ -23,6 +23,7 @@ import {
 
 import { createBookingAction } from '../api/booking-actions';
 import type { BookingOptions } from '../data/booking-options';
+import type { PatientOption } from '../data/patient-search';
 import type { DaySchedule } from '../data/day-schedule';
 import { useBookingMutation } from '../hooks/use-booking-mutation';
 import { FormError } from './form-error';
@@ -39,17 +40,20 @@ type Props = {
 
 /** Mounted fresh for each new booking, so the request key is new every time. */
 export function NewBookingDialog({ schedule, today, options, initialSlot, onClose }: Props) {
-  const [customerId, setCustomerId] = useState('');
+  const [patient, setPatient] = useState<PatientOption | null>(null);
   const [serviceId, setServiceId] = useState(options.services[0]?.id ?? '');
   const [slot, setSlot] = useState(initialSlot);
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const { pending, error, run } = useBookingMutation();
   const service = options.services.find((s) => s.id === serviceId);
-  const ready = customerId && serviceId && slot.staffId && slot.date && slot.time;
+  const ready = patient && serviceId && slot.staffId && slot.date && slot.time;
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    run(() => createBookingAction({ customerId, serviceId, ...slot, idempotencyKey }), onClose);
+    run(
+      () => createBookingAction({ customerId: patient?.id, serviceId, ...slot, idempotencyKey }),
+      onClose,
+    );
   }
 
   return (
@@ -62,11 +66,7 @@ export function NewBookingDialog({ schedule, today, options, initialSlot, onClos
         <form onSubmit={submit} className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <Label htmlFor="patient">Patient</Label>
-            <PatientPicker
-              patients={options.patients}
-              value={customerId}
-              onChange={setCustomerId}
-            />
+            <PatientPicker value={patient} onChange={setPatient} />
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="service">Treatment</Label>

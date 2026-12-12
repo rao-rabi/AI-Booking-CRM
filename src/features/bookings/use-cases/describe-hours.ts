@@ -1,12 +1,10 @@
 import { workingWindows } from '@/features/availability';
+import { formatDate } from '@/shared/lib/time/format';
 import { clockTime, minuteOfDay } from '@/shared/lib/time/zoned';
 
 import type { DaySchedule } from '../data/day-schedule';
 
-const weekdayName = (date: string) =>
-  new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' }).format(
-    new Date(`${date}T12:00:00Z`),
-  );
+const weekdayName = (date: string) => formatDate(date, { weekday: 'long' });
 
 /** "Dr Patel works 09:00–13:00 on Saturdays", so people know why a time is not offered. */
 export function describeHours(schedule: DaySchedule, staffId: string, date: string): string {

@@ -3,6 +3,7 @@ import { CalendarPlus } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/shared/components/ui/button';
+import { formatDate } from '@/shared/lib/time/format';
 import { clockTime, localDate, minuteOfDay } from '@/shared/lib/time/zoned';
 
 import type { DayBooking, DaySchedule } from '../data/day-schedule';
@@ -19,11 +20,6 @@ type Props = {
   onOpen: (booking: DayBooking) => void;
   onAdd: (date: string) => void;
 };
-
-const part = (date: string, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(
-    new Date(`${date}T12:00:00Z`),
-  );
 
 /** The week on a phone: a strip of days, then the chosen day as a list of cards. */
 export function WeekAgenda({
@@ -56,9 +52,9 @@ export function WeekAgenda({
               date === today && date !== selected && 'border-primary text-primary',
             )}
           >
-            <span>{part(date, { weekday: 'short' })}</span>
+            <span>{formatDate(date, { weekday: 'short' })}</span>
             <span className="text-base font-bold tabular-nums">
-              {part(date, { day: 'numeric' })}
+              {formatDate(date, { day: 'numeric' })}
             </span>
             <span className="tabular-nums opacity-80">{onDay(date).length}</span>
           </Link>
@@ -91,12 +87,13 @@ export function WeekAgenda({
       </ul>
       {onDay(selected).length === 0 ? (
         <p className="rounded-xl border border-dashed bg-card px-4 py-8 text-center text-sm text-muted-foreground">
-          No appointments on {part(selected, { weekday: 'long', day: 'numeric', month: 'long' })}.
+          No appointments on{' '}
+          {formatDate(selected, { weekday: 'long', day: 'numeric', month: 'long' })}.
         </p>
       ) : null}
       <Button variant="outline" onClick={() => onAdd(selected)}>
         <CalendarPlus aria-hidden="true" /> Add appointment on{' '}
-        {part(selected, { weekday: 'short', day: 'numeric' })}
+        {formatDate(selected, { weekday: 'short', day: 'numeric' })}
       </Button>
     </div>
   );

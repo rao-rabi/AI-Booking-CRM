@@ -80,9 +80,10 @@ export function DayGrid({
                   booking={booking}
                   startMin={minuteOfDay(booking.startsAt, tz)}
                   topMin={window.startMin}
-                  lane={lanes.get(booking.id) ?? { lane: 0, lanes: 1 }}
+                  lane={lanes.get(booking.id)?.lane ?? 0}
+                  lanes={lanes.get(booking.id)?.lanes ?? 1}
                   colour={member.colour}
-                  onOpen={() => onOpen(booking)}
+                  onOpen={onOpen}
                 />
               ))}
             </SlotColumn>

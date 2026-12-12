@@ -1,6 +1,6 @@
 'use client';
 
-import { useDndContext, useDroppable } from '@dnd-kit/core';
+import { useDroppable } from '@dnd-kit/core';
 import { cn } from 'cn';
 import { Plus } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -42,7 +42,6 @@ export function SlotColumn({
     id: `${target.date}|${target.staffId ?? ''}`,
     data: target,
   });
-  const { active } = useDndContext();
   const [hover, setHover] = useState<number | null>(null);
   const top = (minute: number) => (minute - window.startMin) * PX_PER_MIN;
   const isOpen = (minute: number) => open.some((r) => minute >= r.startMin && minute < r.endMin);
@@ -57,7 +56,8 @@ export function SlotColumn({
   return (
     <div
       ref={setNodeRef}
-      onMouseMove={(event) => setHover(minuteAt(event))}
+      // A held button means a drag is under way, so no booking preview.
+      onMouseMove={(event) => setHover(event.buttons ? null : minuteAt(event))}
       onMouseLeave={() => setHover(null)}
       onClick={(event) => {
         const minute = minuteAt(event);
@@ -78,7 +78,7 @@ export function SlotColumn({
           style={{ top: top(range.startMin), height: (range.endMin - range.startMin) * PX_PER_MIN }}
         />
       ))}
-      {hover !== null && !active ? (
+      {hover !== null ? (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-1 z-0 hidden items-start gap-1 rounded-lg border-2 border-dashed border-primary/50 bg-accent/70 px-2 py-1 text-xs font-semibold text-accent-foreground [@media(hover:hover)]:flex"

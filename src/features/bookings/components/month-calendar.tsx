@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/shared/components/ui/button';
+import { formatDate } from '@/shared/lib/time/format';
 import { addDays, weekdayOf } from '@/shared/lib/time/zoned';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -17,10 +18,7 @@ type Props = {
   isDisabled?: (date: string) => boolean;
 };
 
-const monthLabel = (month: string) =>
-  new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(`${month}-15T12:00:00Z`),
-  );
+const monthLabel = (month: string) => formatDate(`${month}-15`, { month: 'long', year: 'numeric' });
 
 function shiftMonth(month: string, by: number): string {
   const [year = 2000, m = 1] = month.split('-').map(Number);

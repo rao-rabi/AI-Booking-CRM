@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog';
+import { ukDate } from '@/shared/lib/time/format';
 import { clockTime, localDate, minuteOfDay } from '@/shared/lib/time/zoned';
 
 import type { BookingOptions } from '../data/booking-options';
@@ -16,7 +17,6 @@ import type { DayBooking, DaySchedule } from '../data/day-schedule';
 import { useNow } from '../hooks/use-now';
 import { BookingActions } from './booking-actions';
 import { BookingStatusBadge } from './booking-status';
-import { ukDate } from './date-field';
 import { MoveBookingForm } from './move-booking-form';
 
 type Props = {

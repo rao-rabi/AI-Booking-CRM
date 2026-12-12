@@ -6,6 +6,8 @@ import { useState } from 'react';
 import { Button } from '@/shared/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/components/ui/popover';
 
+import { ukDate } from '@/shared/lib/time/format';
+
 import { MonthCalendar } from './month-calendar';
 
 type Props = {
@@ -15,18 +17,6 @@ type Props = {
   onChange: (date: string) => void;
   isDisabled: (date: string) => boolean;
 };
-
-/** "Sat 12 Dec 2026", the way UK practices write dates, whatever the browser's language. */
-export const ukDate = (date: string) =>
-  new Intl.DateTimeFormat('en-GB', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-    .format(new Date(`${date}T12:00:00Z`))
-    .replace(',', '');
 
 export function DateField({ id, value, today, onChange, isDisabled }: Props) {
   const [open, setOpen] = useState(false);
