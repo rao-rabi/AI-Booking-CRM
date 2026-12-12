@@ -35,7 +35,8 @@ If I am wrong, stop me and say so. Don't just agree.
 - Drizzle ORM, SQL migrations in `src/shared/lib/db/migrations`
 - Zod for all validation (forms, actions, route handlers, AI outputs)
 - OpenAI API, server-side only, function calling validated with Zod; one small model
-  (`AI_MODEL`, default `gpt-4.1-mini`). Keep token use low: short prompts, short ids,
+  (`AI_MODEL`, default `gpt-4.1-mini`; `AI_BASE_URL` points at another compatible provider,
+  such as a free tier for the demo, never for real patient data). Keep token use low: short prompts, short ids,
   a small output cap, call only on a person's click, reuse a stored proposal, and write
   replies from templates rather than with the model.
 - Upstash Redis (rate limiting), Cloudflare Turnstile (bot check on public booking)

@@ -5,6 +5,9 @@ import { z } from 'zod';
  * shape. Times, prices and replies are computed in code, so they cost no tokens.
  */
 const DEFAULT_MODEL = 'gpt-4.1-mini';
+const DEFAULT_BASE_URL = 'https://api.openai.com/v1';
+
+type Provider = { apiKey?: string; baseUrl?: string; model?: string };
 
 export type ModelCall = {
   system: string;
@@ -51,13 +54,13 @@ function parseArguments(text: string | undefined): unknown {
  * One server-side call that must answer through one function, so the reply is structured
  * data rather than free text. The caller still validates the answer: this only fetches it.
  */
-export async function callModel(
-  call: ModelCall,
-  apiKey = process.env.AI_API_KEY,
-  model = process.env.AI_MODEL || DEFAULT_MODEL,
-): Promise<ModelAnswer> {
+export async function callModel(call: ModelCall, provider: Provider = {}): Promise<ModelAnswer> {
+  const apiKey = provider.apiKey ?? process.env.AI_API_KEY;
+  const model = provider.model || process.env.AI_MODEL || DEFAULT_MODEL;
+  // Any provider that speaks this request format works, such as a free tier for the demo.
+  const baseUrl = provider.baseUrl || process.env.AI_BASE_URL || DEFAULT_BASE_URL;
   if (!apiKey) throw new AiUnavailable('AI_API_KEY is not set.');
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+  const response = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
