@@ -10,9 +10,7 @@ import { formatNhsNumber } from '../data/nhs-number';
 import { useSave } from '../hooks/use-save';
 import { FormStatus } from './form-status';
 import { PATIENT_TYPE_LABELS } from './patient-type-badge';
-
-const SELECT =
-  'h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
+import { SELECT_CLASS } from './select-class';
 
 export function DetailsForm({ patient }: { patient: PatientDetails }) {
   const { pending, error, saved, save } = useSave();
@@ -27,7 +25,7 @@ export function DetailsForm({ patient }: { patient: PatientDetails }) {
           id="patientType"
           name="patientType"
           defaultValue={patient.patientType}
-          className={SELECT}
+          className={SELECT_CLASS}
         >
           {Object.entries(PATIENT_TYPE_LABELS).map(([value, label]) => (
             <option key={value} value={value}>

@@ -4,6 +4,7 @@ import { getDb } from '@/shared/lib/db/db';
 import { withRls } from '@/shared/lib/db/rls';
 import { requireMember } from '@/shared/lib/security/require-member';
 
+import { loadChart } from '../data/chart-repo';
 import { loadMedicalRecord, logView } from '../data/medical-repo';
 import { listPatients, loadPatientDetails } from '../data/patient-repo';
 import { openPatientRecord } from '../use-cases/open-patient-record';
@@ -32,7 +33,13 @@ export async function getPatientRecord(id: string) {
     openPatientRecord({
       loadDetails: () => loadPatientDetails(tx, ws, id),
       logView: () => logView(tx, ws, id, member.userId),
-      loadMedical: () => loadMedicalRecord(tx, ws, id),
+      loadMedical: async () => {
+        const [record, chart] = await Promise.all([
+          loadMedicalRecord(tx, ws, id),
+          loadChart(tx, ws, id),
+        ]);
+        return { ...record, ...chart };
+      },
     }),
   );
   return record && { ...record, viewerId: member.userId };

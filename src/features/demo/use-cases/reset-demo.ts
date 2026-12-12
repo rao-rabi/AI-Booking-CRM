@@ -10,11 +10,19 @@ import {
   messages,
   services,
   staff,
+  toothChartEntries,
+  treatmentRecords,
   workspaces,
 } from '@/shared/lib/db/schema';
 import { addMinutes } from '@/shared/lib/time/zoned';
 
-import { ALLERGIES, MEDICAL_PROFILES, PATIENT_DETAILS } from '../data/medical';
+import {
+  ALLERGIES,
+  CHART_ENTRIES,
+  MEDICAL_PROFILES,
+  PATIENT_DETAILS,
+  TREATMENTS,
+} from '../data/medical';
 import { INBOUND_MESSAGES, SENT_MESSAGES } from '../data/messages';
 import { CUSTOMERS, DEMO_WORKSPACE_ID, PRACTICE, SERVICES, STAFF } from '../data/practice';
 import { planHistory, planWeek } from './plan-week';
@@ -48,6 +56,10 @@ export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ b
     );
     await tx.insert(medicalProfiles).values(inWorkspace(MEDICAL_PROFILES));
     await tx.insert(allergies).values(inWorkspace(ALLERGIES));
+    await tx.insert(toothChartEntries).values(inWorkspace(CHART_ENTRIES));
+    await tx
+      .insert(treatmentRecords)
+      .values(inWorkspace(TREATMENTS.map((t) => ({ ...t, staffId: STAFF[0]!.id }))));
     await tx.insert(bookings).values(
       week.map(({ staffId, customerId, serviceId, startsAt, endsAt, status }) => ({
         workspaceId,

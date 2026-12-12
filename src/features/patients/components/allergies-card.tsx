@@ -12,6 +12,7 @@ import { addAllergyAction, removeAllergyAction } from '../api/patient-actions';
 import type { Allergy, Severity } from '../data/medical-repo';
 import { useSave } from '../hooks/use-save';
 import { FormStatus } from './form-status';
+import { SELECT_CLASS } from './select-class';
 
 const SEVERITY: Record<Severity, 'muted' | 'warning' | 'danger'> = {
   mild: 'muted',
@@ -92,12 +93,7 @@ export function AllergiesCard({
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="severity">Severity</Label>
-          <select
-            id="severity"
-            name="severity"
-            defaultValue="moderate"
-            className="h-10 rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
+          <select id="severity" name="severity" defaultValue="moderate" className={SELECT_CLASS}>
             <option value="mild">Mild</option>
             <option value="moderate">Moderate</option>
             <option value="severe">Severe</option>
