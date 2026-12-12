@@ -12,6 +12,8 @@ export const messageStatus = pgEnum('message_status', [
   'approved',
   'sent',
   'failed',
+  // An inbound message someone has dealt with, so it leaves the AI Inbox.
+  'handled',
 ]);
 
 export const messages = pgTable(
