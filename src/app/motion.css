@@ -8,6 +8,9 @@
   --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-wave: wave 1.6s ease-in-out infinite;
   --animate-twinkle: twinkle 1.8s ease-in-out infinite;
+  --animate-orbit: orbit 7s linear infinite;
+  --animate-glow: glow 5s ease-in-out infinite alternate;
+  --animate-shadow: shadow 5s ease-in-out infinite alternate;
 
   @keyframes fade-up {
     from {
@@ -48,6 +51,24 @@
     50% {
       opacity: 0.3;
       transform: scale(0.7);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes glow {
+    to {
+      opacity: 0.55;
+      transform: scale(1.12);
+    }
+  }
+  /* Paired with float: the shadow shrinks as Molly rises. */
+  @keyframes shadow {
+    to {
+      opacity: 0.35;
+      transform: scaleX(0.75);
     }
   }
 }

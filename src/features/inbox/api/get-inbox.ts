@@ -2,17 +2,28 @@ import { getDb } from '@/shared/lib/db/db';
 import { withRls } from '@/shared/lib/db/rls';
 import { requireMember } from '@/shared/lib/security/require-member';
 
-import { findPendingProposal } from '../data/ai-event-repo';
+import { localDate, zonedTime } from '@/shared/lib/time/zoned';
+
+import { countAiCalls, findPendingProposal } from '../data/ai-event-repo';
 import { listWaiting, loadMessage } from '../data/inbox-repo';
 import { proposalSchema } from '../data/proposal-schema';
+import { aiLimits } from '../use-cases/ai-budget';
 
-/** Waiting messages, and the selected one with any proposal already made for it. */
-export async function getInbox(selectedId: string | undefined) {
+/**
+ * Waiting messages, the selected one with any proposal already made for it, and how many
+ * AI suggestions the practice has left today.
+ */
+export async function getInbox(selectedId: string | undefined, timeZone: string) {
   const member = await requireMember();
+  const startOfDay = zonedTime(localDate(new Date(), timeZone), '00:00', timeZone);
   return withRls(getDb(), member.userId, async (tx) => {
-    const waiting = await listWaiting(tx, member.workspaceId);
+    const [waiting, usedToday] = await Promise.all([
+      listWaiting(tx, member.workspaceId),
+      countAiCalls(tx, member.workspaceId, startOfDay),
+    ]);
+    const aiLeft = Math.max(0, aiLimits().daily - usedToday);
     const id = waiting.some((message) => message.id === selectedId) ? selectedId : waiting[0]?.id;
-    if (!id) return { waiting, selected: null };
+    if (!id) return { waiting, aiLeft, selected: null };
     const [message, event] = await Promise.all([
       loadMessage(tx, member.workspaceId, id),
       findPendingProposal(tx, member.workspaceId, id),
@@ -20,6 +31,7 @@ export async function getInbox(selectedId: string | undefined) {
     const proposal = proposalSchema.safeParse(event?.output);
     return {
       waiting,
+      aiLeft,
       selected: message && {
         message,
         suggestion:
