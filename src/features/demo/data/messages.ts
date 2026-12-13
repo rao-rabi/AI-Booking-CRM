@@ -17,6 +17,12 @@ export const INBOUND_MESSAGES = [
     body: "Hello, I've chipped a front tooth and it's quite sore. Do you have anything tomorrow morning? Tom Bennett, 07700 900199",
   },
   {
+    customerId: customer(7),
+    channel: 'whatsapp' as const,
+    minutesAgo: 60,
+    body: 'My face has swollen up on the left since last night and the pain is really bad. Can anyone see me today please?',
+  },
+  {
     customerId: customer(4),
     channel: 'whatsapp' as const,
     minutesAgo: 95,

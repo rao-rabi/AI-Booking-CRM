@@ -34,7 +34,7 @@ test('builds the demo practice, and rebuilding it gives the same practice', asyn
   expect(await count(bookings)).toBe(first.bookings);
   expect(await count(customers)).toBe(40);
   expect(await count(staff)).toBe(3);
-  expect(await count(messages)).toBe(6);
+  expect(await count(messages)).toBe(7);
   const renamed = await testDb
     .select()
     .from(customers)

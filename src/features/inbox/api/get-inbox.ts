@@ -8,19 +8,21 @@ import { countAiCalls, findPendingProposal } from '../data/ai-event-repo';
 import { listWaiting, loadMessage } from '../data/inbox-repo';
 import { proposalSchema } from '../data/proposal-schema';
 import { aiLimits } from '../use-cases/ai-budget';
+import { detectUrgency, urgentFirst } from '../use-cases/detect-urgency';
 
 /**
- * Waiting messages, the selected one with any proposal already made for it, and how many
+ * Waiting messages, urgent ones first, the selected one with any proposal already made for it, and how many
  * AI suggestions the practice has left today.
  */
 export async function getInbox(selectedId: string | undefined, timeZone: string) {
   const member = await requireMember();
   const startOfDay = zonedTime(localDate(new Date(), timeZone), '00:00', timeZone);
   return withRls(getDb(), member.userId, async (tx) => {
-    const [waiting, usedToday] = await Promise.all([
+    const [received, usedToday] = await Promise.all([
       listWaiting(tx, member.workspaceId),
       countAiCalls(tx, member.workspaceId, startOfDay),
     ]);
+    const waiting = urgentFirst(received);
     const aiLeft = Math.max(0, aiLimits().daily - usedToday);
     const id = waiting.some((message) => message.id === selectedId) ? selectedId : waiting[0]?.id;
     if (!id) return { waiting, aiLeft, selected: null };
@@ -34,6 +36,7 @@ export async function getInbox(selectedId: string | undefined, timeZone: string)
       aiLeft,
       selected: message && {
         message,
+        urgency: detectUrgency(message.body),
         suggestion:
           event && proposal.success ? { eventId: event.id, proposal: proposal.data } : null,
       },

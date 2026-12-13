@@ -6,6 +6,7 @@ import { InboxHero } from './inbox-hero';
 import { MessageList } from './message-list';
 import { ProposalCard } from './proposal-card';
 import { receivedAt } from './received-at';
+import { UrgentBanner } from './urgent-banner';
 
 type Props = InboxView & { timeZone: string; practice: string };
 
@@ -13,7 +14,13 @@ type Props = InboxView & { timeZone: string; practice: string };
 export function InboxScreen({ waiting, aiLeft, selected, timeZone, practice }: Props) {
   return (
     <div className="flex flex-col gap-5">
-      <InboxHero waiting={waiting.length} aiLeft={aiLeft} practice={practice} timeZone={timeZone} />
+      <InboxHero
+        waiting={waiting.length}
+        urgent={waiting.filter((message) => message.urgency).length}
+        aiLeft={aiLeft}
+        practice={practice}
+        timeZone={timeZone}
+      />
       {selected ? (
         <div className="grid gap-4 lg:grid-cols-[20rem_1fr] lg:items-start">
           <MessageList messages={waiting} selectedId={selected.message.id} timeZone={timeZone} />
@@ -32,6 +39,7 @@ export function InboxScreen({ waiting, aiLeft, selected, timeZone, practice }: P
               </div>
               <ChannelBadge channel={selected.message.channel} />
             </header>
+            {selected.urgency ? <UrgentBanner urgency={selected.urgency} /> : null}
             <blockquote className="rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm whitespace-pre-wrap">
               {selected.message.body}
             </blockquote>
