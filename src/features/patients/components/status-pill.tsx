@@ -6,6 +6,7 @@ const PILLS: Record<
   PatientStatus,
   { label: string; variant: 'success' | 'danger' | 'warning' | 'muted' | 'outline' }
 > = {
+  archived: { label: 'Archived', variant: 'muted' },
   booked: { label: 'Booked in', variant: 'success' },
   missed: { label: 'Missed', variant: 'danger' },
   recall: { label: 'Due for recall', variant: 'warning' },

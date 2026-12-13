@@ -3,9 +3,19 @@ import { describe, expect, test } from 'vitest';
 import { patientStatus } from './patient-status';
 
 const seen = new Date('2026-11-02T09:00:00Z');
-const patient = { nextVisit: null, lastVisit: seen, missed: false, dueRecall: false };
+const patient = {
+  nextVisit: null,
+  lastVisit: seen,
+  missed: false,
+  dueRecall: false,
+  archived: false,
+};
 
 describe('patientStatus', () => {
+  test('an archived patient shows as archived, whatever else is true', () => {
+    expect(patientStatus({ ...patient, archived: true, dueRecall: true })).toBe('archived');
+  });
+
   test('a patient with an appointment ahead is booked, even after a missed one', () => {
     const next = new Date('2026-12-20T10:00:00Z');
     expect(patientStatus({ ...patient, nextVisit: next, missed: true })).toBe('booked');

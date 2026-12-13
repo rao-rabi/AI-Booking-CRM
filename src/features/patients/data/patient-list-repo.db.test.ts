@@ -72,7 +72,7 @@ describe('patient lists', () => {
       expect(await names('all')).toEqual(['Ben', 'Kai', 'Mia', 'Rita', 'Sam Test']);
 
       const summary = await loadPatientSummary(tx, p.workspaceId, 'Europe/London');
-      expect(summary.views).toEqual({ all: 5, recall: 1, upcoming: 1, missed: 1 });
+      expect(summary.views).toEqual({ all: 5, recall: 1, upcoming: 1, missed: 1, archived: 0 });
     });
   });
 

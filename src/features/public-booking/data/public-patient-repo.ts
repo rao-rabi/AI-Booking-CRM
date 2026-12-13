@@ -1,4 +1,4 @@
-import { and, count, eq, gt, sql } from 'drizzle-orm';
+import { and, count, eq, gt, isNotNull, sql } from 'drizzle-orm';
 
 import { getDb } from '@/shared/lib/db/db';
 import { bookings, customers } from '@/shared/lib/db/schema';
@@ -26,7 +26,14 @@ async function findExisting(workspaceId: string, details: Details) {
 
 export async function findOrCreatePatient(workspaceId: string, details: Details): Promise<string> {
   const existing = await findExisting(workspaceId, details);
-  if (existing) return existing;
+  if (existing) {
+    // A patient who left and books again is back: only the archive flag changes.
+    await getDb()
+      .update(customers)
+      .set({ archivedAt: null })
+      .where(and(eq(customers.id, existing), isNotNull(customers.archivedAt)));
+    return existing;
+  }
   const [created] = await getDb()
     .insert(customers)
     .values({ workspaceId, ...details })

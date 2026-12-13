@@ -4,14 +4,7 @@ import type { Tx } from '@/shared/lib/db/client';
 import { patientMatches } from '@/shared/lib/db/patient-match';
 import { customers } from '@/shared/lib/db/schema';
 
-import {
-  dueRecallSql,
-  lastVisitSql,
-  missedSql,
-  nextVisitSql,
-  VIEW_FILTERS,
-  type PatientView,
-} from './patient-filters';
+import { lastVisitSql, nextVisitSql, VIEW_FILTERS, type PatientView } from './patient-filters';
 import type { PatientRow } from './patient-repo';
 
 export const PAGE_SIZE = 25;
@@ -62,8 +55,9 @@ export async function listPatients(tx: Tx, workspaceId: string, query: ListQuery
         nextVisit: nextVisitSql.mapWith(toDate),
         allergyCount: sql<number>`(select count(*) from allergies a
           where a.customer_id = ${sql.raw('"customers"."id"')})::int`,
-        dueRecall: sql<boolean>`coalesce(${dueRecallSql}, false)`,
-        missed: sql<boolean>`coalesce(${missedSql}, false)`,
+        dueRecall: sql<boolean>`coalesce(${VIEW_FILTERS.recall}, false)`,
+        missed: sql<boolean>`coalesce(${VIEW_FILTERS.missed}, false)`,
+        archived: sql<boolean>`${VIEW_FILTERS.archived}`,
       })
       .from(customers)
       .where(where)

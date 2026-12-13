@@ -9,7 +9,7 @@ import { TypeMix } from './type-mix';
 
 type Props = { summary: PatientSummary; query: ListQuery };
 
-const HINTS: Record<Exclude<PatientView, 'all'>, string> = {
+const HINTS: Record<Exclude<PatientView, 'all' | 'archived'>, string> = {
   recall: 'Past their recall date',
   upcoming: 'Have an appointment ahead',
   missed: 'Failed to attend, not rebooked',
@@ -22,7 +22,7 @@ export function SummaryCards({ summary, query }: Props) {
     active: query.view === view,
     count: summary.views[view],
   });
-  const hint = (view: Exclude<PatientView, 'all'>) => (
+  const hint = (view: Exclude<PatientView, 'all' | 'archived'>) => (
     <span className="hidden text-xs text-muted-foreground sm:block">{HINTS[view]}</span>
   );
   return (

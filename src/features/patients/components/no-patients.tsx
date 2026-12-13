@@ -11,6 +11,8 @@ const ALL_CLEAR: Record<PatientView, string> = {
   recall: 'Nobody is past their recall date: everyone is booked in or not yet due.',
   upcoming: 'Nobody has an appointment ahead yet.',
   missed: 'No missed appointments waiting to be rebooked.',
+  archived:
+    'No archived patients. Archive a patient from their record when they leave the practice.',
 };
 
 /** An empty list says why it's empty, and how to get back to everyone. */

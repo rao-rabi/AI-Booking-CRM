@@ -1,4 +1,4 @@
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
 import { patientMatches } from '@/shared/lib/db/patient-match';
@@ -17,7 +17,13 @@ export async function searchPatients(
   return tx
     .select({ id: customers.id, name: customers.name, phone: customers.phone })
     .from(customers)
-    .where(and(eq(customers.workspaceId, workspaceId), patientMatches(query)))
+    .where(
+      and(
+        eq(customers.workspaceId, workspaceId),
+        isNull(customers.archivedAt),
+        patientMatches(query),
+      ),
+    )
     .orderBy(asc(customers.name))
     .limit(RESULTS);
 }

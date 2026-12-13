@@ -19,6 +19,7 @@ const RECORDS: Record<string, string> = {
   allergies: 'an allergy',
   tooth_chart_entries: 'the tooth chart',
   treatment_records: 'a treatment note',
+  archive_status: 'the archive status',
 };
 
 function who(entry: AccessEntry, viewerId: string): string {

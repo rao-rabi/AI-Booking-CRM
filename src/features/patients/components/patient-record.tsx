@@ -10,6 +10,7 @@ import type { MessageEntry, Visit } from '../data/history-repo';
 import type { AccessEntry, Allergy, MedicalProfile } from '../data/medical-repo';
 import type { PatientDetails } from '../data/patient-repo';
 import { AccessLog } from './access-log';
+import { ArchivePanel } from './archive-panel';
 import { AllergiesCard } from './allergies-card';
 import { DetailsForm } from './details-form';
 import { MedicalHistoryForm } from './medical-history-form';
@@ -18,6 +19,7 @@ import { PatientHistory } from './patient-history';
 import { RecordTabs } from './record-tabs';
 import { ToothChart } from './tooth-chart';
 import { TreatmentNotes } from './treatment-notes';
+import { keepUntilLabel } from './visit-labels';
 
 type Props = {
   details: PatientDetails;
@@ -57,6 +59,7 @@ function Section({
 
 /** One patient's record: who they are, then their details, medical record and history in tabs. */
 export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
+  const keepUntil = keepUntilLabel(details, timeZone);
   const tabs = [
     {
       value: 'overview',
@@ -68,6 +71,14 @@ export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
           </Section>
           <Section title="Allergies">
             <AllergiesCard patientId={details.id} allergies={medical.allergies} />
+          </Section>
+          <Section title={details.archivedAt ? 'Archived patient' : 'Leaving the practice'}>
+            <ArchivePanel
+              patientId={details.id}
+              name={details.name}
+              archived={details.archivedAt !== null}
+              keepUntil={keepUntil}
+            />
           </Section>
         </div>
       ),

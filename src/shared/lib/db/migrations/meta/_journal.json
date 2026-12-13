@@ -120,6 +120,13 @@
       "when": 1797154124796,
       "tag": "0016_account_locked_event",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797178594982,
+      "tag": "0017_patient_archive",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ const LABELS: Record<PatientView, string> = {
   recall: 'Due for recall',
   upcoming: 'Booked in',
   missed: 'Missed',
+  archived: 'Archived',
 };
 
 type Props = { query: ListQuery; counts: Record<PatientView, number> };

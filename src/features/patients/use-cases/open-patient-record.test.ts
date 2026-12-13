@@ -11,6 +11,8 @@ const details = {
   dateOfBirth: null,
   nhsNumber: null,
   recallMonths: null,
+  archivedAt: null,
+  lastTreatedAt: null,
   createdAt: new Date(),
 };
 

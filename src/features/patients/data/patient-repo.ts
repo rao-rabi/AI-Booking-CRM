@@ -3,6 +3,8 @@ import { and, eq } from 'drizzle-orm';
 import type { Tx } from '@/shared/lib/db/client';
 import { customers } from '@/shared/lib/db/schema';
 
+import { lastVisitSql } from './patient-filters';
+
 export type PatientType = 'nhs' | 'private' | 'plan';
 
 export type PatientRow = {
@@ -16,12 +18,15 @@ export type PatientRow = {
   allergyCount: number;
   dueRecall: boolean;
   missed: boolean;
+  archived: boolean;
 };
 
 export type PatientDetails = Pick<PatientRow, 'id' | 'name' | 'phone' | 'email' | 'patientType'> & {
   dateOfBirth: string | null;
   nhsNumber: string | null;
   recallMonths: number | null;
+  archivedAt: Date | null;
+  lastTreatedAt: Date | null;
   createdAt: Date;
 };
 
@@ -40,6 +45,8 @@ export async function loadPatientDetails(
       dateOfBirth: customers.dateOfBirth,
       nhsNumber: customers.nhsNumber,
       recallMonths: customers.recallMonths,
+      archivedAt: customers.archivedAt,
+      lastTreatedAt: lastVisitSql.mapWith((v: string | null) => (v ? new Date(v) : null)),
       createdAt: customers.createdAt,
     })
     .from(customers)

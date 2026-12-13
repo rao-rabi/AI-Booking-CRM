@@ -1,4 +1,4 @@
-import { count, eq, sql, type SQL } from 'drizzle-orm';
+import { and, eq, sql, type SQL } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
 import { customers } from '@/shared/lib/db/schema';
@@ -25,21 +25,28 @@ export async function loadPatientSummary(
   const monthStart = sql`date_trunc('month', now() at time zone ${timeZone}) at time zone ${timeZone}`;
   const [row] = await tx
     .select({
-      all: count(),
-      newThisMonth: countWhere(sql`${customers.createdAt} >= ${monthStart}`),
+      all: countWhere(VIEW_FILTERS.all),
+      archived: countWhere(VIEW_FILTERS.archived),
+      newThisMonth: countWhere(and(VIEW_FILTERS.all, sql`${customers.createdAt} >= ${monthStart}`)),
       recall: countWhere(VIEW_FILTERS.recall),
       upcoming: countWhere(VIEW_FILTERS.upcoming),
       missed: countWhere(VIEW_FILTERS.missed),
-      nhs: countWhere(eq(customers.patientType, 'nhs')),
-      private: countWhere(eq(customers.patientType, 'private')),
-      plan: countWhere(eq(customers.patientType, 'plan')),
+      nhs: countWhere(and(VIEW_FILTERS.all, eq(customers.patientType, 'nhs'))),
+      private: countWhere(and(VIEW_FILTERS.all, eq(customers.patientType, 'private'))),
+      plan: countWhere(and(VIEW_FILTERS.all, eq(customers.patientType, 'plan'))),
     })
     .from(customers)
     .where(eq(customers.workspaceId, workspaceId));
   const n = (key: keyof NonNullable<typeof row>) => row?.[key] ?? 0;
   return {
     newThisMonth: n('newThisMonth'),
-    views: { all: n('all'), recall: n('recall'), upcoming: n('upcoming'), missed: n('missed') },
+    views: {
+      all: n('all'),
+      recall: n('recall'),
+      upcoming: n('upcoming'),
+      missed: n('missed'),
+      archived: n('archived'),
+    },
     types: { nhs: n('nhs'), private: n('private'), plan: n('plan') },
   };
 }

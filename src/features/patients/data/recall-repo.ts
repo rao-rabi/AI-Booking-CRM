@@ -3,7 +3,7 @@ import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import type { Tx } from '@/shared/lib/db/client';
 import { customers } from '@/shared/lib/db/schema';
 
-import { lastVisitSql, nextVisitSql, recallDueSql } from './patient-filters';
+import { activeSql, lastVisitSql, nextVisitSql, recallDueSql } from './patient-filters';
 import type { PatientType } from './patient-repo';
 
 export type RecallRow = {
@@ -39,6 +39,7 @@ export async function listRecalls(tx: Tx, workspaceId: string): Promise<RecallRo
     .where(
       and(
         eq(customers.workspaceId, workspaceId),
+        activeSql,
         isNull(nextVisitSql),
         sql`${recallDueSql} < now() + make_interval(days => ${sql.raw(String(LOOKAHEAD_DAYS))})`,
       ),

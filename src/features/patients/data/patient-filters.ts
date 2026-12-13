@@ -3,7 +3,7 @@ import { sql, type SQL } from 'drizzle-orm';
 /** The practice default: months after the last attended visit before a routine check-up. */
 export const RECALL_MONTHS = 6;
 
-export const PATIENT_VIEWS = ['all', 'recall', 'upcoming', 'missed'] as const;
+export const PATIENT_VIEWS = ['all', 'recall', 'upcoming', 'missed', 'archived'] as const;
 export type PatientView = (typeof PATIENT_VIEWS)[number];
 
 // Qualified by hand: in a single-table select Drizzle leaves columns unqualified, which
@@ -30,14 +30,19 @@ const recallMonthsSql = sql`coalesce("customers"."recall_months", ${sql.raw(Stri
 export const recallDueSql = sql<Date | null>`(${lastVisitSql} + make_interval(months => ${recallMonthsSql}))`;
 
 /** Past their recall date, with nothing booked. */
-export const dueRecallSql = sql`(${recallDueSql} < now() and ${nextVisitSql} is null)`;
+const dueRecallSql = sql`(${recallDueSql} < now() and ${nextVisitSql} is null)`;
 
 /** Failed to attend their last appointment and not rebooked since: the front desk's call list. */
-export const missedSql = sql`(${lastOutcomeSql} = 'no_show' and ${nextVisitSql} is null)`;
+const missedSql = sql`(${lastOutcomeSql} = 'no_show' and ${nextVisitSql} is null)`;
 
-export const VIEW_FILTERS: Record<PatientView, SQL | undefined> = {
-  all: undefined,
-  recall: dueRecallSql,
-  upcoming: upcomingSql,
-  missed: missedSql,
+/** Archived patients drop out of every working list; their records are kept. */
+export const activeSql = sql`"customers"."archived_at" is null`;
+const active = (condition: SQL) => sql`(${activeSql} and ${condition})`;
+
+export const VIEW_FILTERS: Record<PatientView, SQL> = {
+  all: activeSql,
+  recall: active(dueRecallSql),
+  upcoming: active(upcomingSql),
+  missed: active(missedSql),
+  archived: sql`"customers"."archived_at" is not null`,
 };

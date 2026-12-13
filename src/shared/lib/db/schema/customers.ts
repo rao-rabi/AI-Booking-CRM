@@ -6,6 +6,7 @@ import {
   pgTable,
   smallint,
   text,
+  timestamp,
   unique,
   uniqueIndex,
   uuid,
@@ -33,6 +34,8 @@ export const customers = pgTable(
     nhsNumber: text('nhs_number'),
     // Set by the clinician after a check-up (NICE: 3 to 24 months). Empty means the practice default.
     recallMonths: smallint('recall_months'),
+    // Records are kept for years under the NHS Records Code: archived, never hard-deleted.
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
