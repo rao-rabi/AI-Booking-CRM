@@ -6,22 +6,31 @@ import { requireMember } from '@/shared/lib/security/require-member';
 
 import { loadChart } from '../data/chart-repo';
 import { loadMedicalRecord, logView } from '../data/medical-repo';
-import { listPatients, loadPatientDetails } from '../data/patient-repo';
+import { PATIENT_VIEWS } from '../data/patient-filters';
+import { listPatients, PATIENT_SORTS } from '../data/patient-list-repo';
+import { loadPatientDetails } from '../data/patient-repo';
+import { loadPatientSummary } from '../data/patient-summary-repo';
 import { openPatientRecord } from '../use-cases/open-patient-record';
 
 const listParams = z.object({
   q: z.string().max(100).catch(''),
+  view: z.enum(PATIENT_VIEWS).catch('all'),
+  sort: z.enum(PATIENT_SORTS).catch('name'),
+  dir: z.enum(['asc', 'desc']).catch('asc'),
   page: z.coerce.number().int().min(0).max(10_000).catch(0),
 });
 
-/** A page of the patient list, read as the signed-in member. */
-export async function getPatients(raw: { q?: unknown; page?: unknown }) {
+/** A page of the patient list and the practice's head counts, read as the signed-in member. */
+export async function getPatients(raw: Record<string, unknown>, timeZone: string) {
   const member = await requireMember();
-  const { q, page } = listParams.parse(raw);
-  const result = await withRls(getDb(), member.userId, (tx) =>
-    listPatients(tx, member.workspaceId, q, page),
+  const query = listParams.parse(raw);
+  const [list, summary] = await withRls(getDb(), member.userId, (tx) =>
+    Promise.all([
+      listPatients(tx, member.workspaceId, query),
+      loadPatientSummary(tx, member.workspaceId, timeZone),
+    ]),
   );
-  return { ...result, q, page };
+  return { ...list, query, summary };
 }
 
 /** One patient's record. Opening it is logged; null when it isn't this practice's patient. */

@@ -1,8 +1,9 @@
-/* Motion for the public pages and Molly. All of it switches off with
+/* Motion for the public pages, Molly and list entrances. All of it switches off with
    prefers-reduced-motion (see globals.css), and only transform and opacity
    animate, so the browser never has to lay the page out again. */
 @theme {
   --animate-fade-up: fade-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-pop: pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-float: float 5s ease-in-out infinite alternate;
   --animate-drift: drift 18s ease-in-out infinite alternate;
@@ -16,6 +17,12 @@
     from {
       opacity: 0;
       transform: translateY(18px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
     }
   }
   @keyframes pop {

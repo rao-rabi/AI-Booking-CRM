@@ -1,0 +1,39 @@
+import { sql, type SQL } from 'drizzle-orm';
+
+/** Months after the last attended visit before a patient is due a routine check-up. */
+export const RECALL_MONTHS = 6;
+
+export const PATIENT_VIEWS = ['all', 'recall', 'upcoming', 'missed'] as const;
+export type PatientView = (typeof PATIENT_VIEWS)[number];
+
+// Qualified by hand: in a single-table select Drizzle leaves columns unqualified, which
+// inside these subqueries would bind to the inner table instead of the patient.
+const patientId = sql.raw('"customers"."id"');
+
+export const lastVisitSql = sql<Date | null>`(select max(b.starts_at) from bookings b
+  where b.customer_id = ${patientId} and b.status = 'completed')`;
+
+export const nextVisitSql = sql<Date | null>`(select min(b.starts_at) from bookings b
+  where b.customer_id = ${patientId} and b.starts_at > now()
+    and b.status in ('pending', 'confirmed'))`;
+
+const lastOutcomeSql = sql`(select b.status from bookings b
+  where b.customer_id = ${patientId} and b.starts_at < now() and b.status <> 'cancelled'
+  order by b.starts_at desc limit 1)`;
+
+const upcomingSql = sql`${nextVisitSql} is not null`;
+
+/** Last seen over the recall interval ago, with nothing booked. */
+export const dueRecallSql = sql`(${lastVisitSql} < now() - make_interval(months => ${sql.raw(
+  String(RECALL_MONTHS),
+)}) and ${nextVisitSql} is null)`;
+
+/** Failed to attend their last appointment and not rebooked since: the front desk's call list. */
+export const missedSql = sql`(${lastOutcomeSql} = 'no_show' and ${nextVisitSql} is null)`;
+
+export const VIEW_FILTERS: Record<PatientView, SQL | undefined> = {
+  all: undefined,
+  recall: dueRecallSql,
+  upcoming: upcomingSql,
+  missed: missedSql,
+};
