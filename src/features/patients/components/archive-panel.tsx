@@ -49,7 +49,12 @@ export function ArchivePanel({ patientId, name, archived, keepUntil }: Props) {
             variant="destructive"
             className="h-10"
             disabled={pending}
-            onClick={() => save(() => archivePatientAction({ patientId }))}
+            onClick={() =>
+              save(
+                () => archivePatientAction({ patientId }),
+                () => setConfirming(false),
+              )
+            }
           >
             Archive
           </Button>
