@@ -51,4 +51,13 @@ describe('usePatientSearch', () => {
 
     await waitFor(() => expect(result.current).toEqual({ status: 'failed' }));
   });
+
+  test('sends nothing while switched off', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result } = renderHook(() => usePatientSearch('sam', false));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.current).toEqual({ status: 'ready', patients: [] });
+  });
 });

@@ -7,7 +7,7 @@ import { useId, useState } from 'react';
 import { Input } from '@/shared/components/ui/input';
 
 import type { PatientOption } from '../data/patient-search';
-import { usePatientSearch } from '../hooks/use-patient-search';
+import { usePatientSearch } from '@/shared/hooks/use-patient-search';
 
 type Props = { value: PatientOption | null; onChange: (patient: PatientOption) => void };
 
