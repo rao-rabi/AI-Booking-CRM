@@ -12,7 +12,7 @@ import { passwordStrength } from '../data/password-strength';
 import type { SignUpState } from '../data/sign-up-schema';
 import { CheckEmail } from './check-email';
 import { IconField } from './icon-field';
-import { PasswordInput } from './password-input';
+import { PasswordInput } from '@/shared/components/password-input';
 import { StrengthMeter } from './strength-meter';
 
 /** Asks for a practice account. Approval comes later, from Dentora. */
