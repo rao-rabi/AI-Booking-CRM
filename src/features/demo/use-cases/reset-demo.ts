@@ -12,6 +12,7 @@ import {
   staff,
   toothChartEntries,
   treatmentRecords,
+  waitlistEntries,
   workspaces,
 } from '@/shared/lib/db/schema';
 import { addMinutes } from '@/shared/lib/time/zoned';
@@ -24,8 +25,9 @@ import {
   TREATMENTS,
 } from '../data/medical';
 import { INBOUND_MESSAGES, SENT_MESSAGES } from '../data/messages';
+import { WAITLIST } from '../data/waitlist';
 import { CUSTOMERS, DEMO_WORKSPACE_ID, PRACTICE, SERVICES, STAFF } from '../data/practice';
-import { planLapsed, withMissed } from './plan-patients';
+import { planLapsed, withCancellations, withMissed } from './plan-patients';
 import { planHistory, planWeek } from './plan-week';
 
 /**
@@ -33,7 +35,10 @@ import { planHistory, planWeek } from './plan-week';
  * see a half-reset demo. Runs with the server connection: it is a system job.
  */
 export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ bookings: number }> {
-  const week = withMissed([...planLapsed(now), ...planHistory(now), ...planWeek(now)], now);
+  const week = withCancellations(
+    withMissed([...planLapsed(now), ...planHistory(now), ...planWeek(now)], now),
+    now,
+  );
 
   await db.transaction(async (tx) => {
     // Deleting the workspace cascades to everything in it.
@@ -70,6 +75,13 @@ export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ b
         startsAt,
         endsAt,
         status,
+      })),
+    );
+    await tx.insert(waitlistEntries).values(
+      WAITLIST.map(({ daysAgo, ...entry }) => ({
+        ...entry,
+        workspaceId,
+        createdAt: addMinutes(now, -daysAgo * 24 * 60),
       })),
     );
     await tx.insert(messages).values([

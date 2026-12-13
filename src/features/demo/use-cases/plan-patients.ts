@@ -49,3 +49,12 @@ export function withMissed(plan: PlannedBooking[], now: Date): PlannedBooking[] 
   const lastVisits = new Set(latest.values());
   return kept.map((b) => (lastVisits.has(b) ? { ...b, status: 'no_show' as const } : b));
 }
+
+/** A few appointments ahead were cancelled, so the waiting list has slots to fill. */
+export function withCancellations(plan: PlannedBooking[], now: Date): PlannedBooking[] {
+  const ahead = plan
+    .filter((b) => b.status === 'confirmed' && b.startsAt > now)
+    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  const cancelled = new Set([ahead[2], ahead[7], ahead[13]].filter(Boolean));
+  return plan.map((b) => (cancelled.has(b) ? { ...b, status: 'cancelled' as const } : b));
+}

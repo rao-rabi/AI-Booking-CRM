@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { CUSTOMERS } from '../data/practice';
-import { planLapsed, withMissed } from './plan-patients';
+import { planLapsed, withCancellations, withMissed } from './plan-patients';
 import { planHistory, planWeek } from './plan-week';
 
 const WEDNESDAY_NOON = new Date('2026-06-03T11:00:00Z');
@@ -35,5 +35,14 @@ describe('withMissed', () => {
       expect(theirs[0]?.status).toBe('no_show');
       expect(theirs[0]!.endsAt < WEDNESDAY_NOON).toBe(true);
     }
+  });
+});
+
+describe('withCancellations', () => {
+  test('cancels a few appointments ahead, and nothing in the past', () => {
+    const planned = withCancellations(week, WEDNESDAY_NOON);
+    const cancelled = planned.filter((b) => b.status === 'cancelled');
+    expect(cancelled).toHaveLength(3);
+    expect(cancelled.every((b) => b.startsAt > WEDNESDAY_NOON)).toBe(true);
   });
 });
