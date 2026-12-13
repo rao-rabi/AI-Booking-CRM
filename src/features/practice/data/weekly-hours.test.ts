@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { hoursFromForm, summariseHours } from './weekly-hours';
+import { hoursFromForm, summariseHours, todayLine } from './weekly-hours';
 
 describe('hoursFromForm', () => {
   it('reads working days and skips days off', () => {
@@ -36,5 +36,21 @@ describe('summariseHours', () => {
         sat: [{ opens: '09:00', closes: '13:00' }],
       }),
     ).toEqual(['Mon–Fri 08:30–17:30', 'Sat 09:00–13:00']);
+  });
+});
+
+describe('todayLine', () => {
+  it('gives today’s hours when the clinician works', () => {
+    expect(todayLine({ mon: [{ opens: '08:30', closes: '17:30' }] }, 'mon')).toEqual({
+      working: true,
+      text: 'Working today, 08:30–17:30',
+    });
+  });
+
+  it('says off today on a day without hours', () => {
+    expect(todayLine({ mon: [{ opens: '08:30', closes: '17:30' }] }, 'sun')).toEqual({
+      working: false,
+      text: 'Off today',
+    });
   });
 });

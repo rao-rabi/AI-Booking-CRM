@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import type { Tx } from '@/shared/lib/db/client';
 import { getDb } from '@/shared/lib/db/db';
 import { withRls } from '@/shared/lib/db/rls';
+import { can, type Permission } from '@/shared/lib/security/permissions';
 import { requireMember } from '@/shared/lib/security/require-member';
 
 import { loadPatientDetails } from '../data/patient-repo';
@@ -12,17 +13,20 @@ import { changeRecord } from '../use-cases/change-record';
 export type PatientActionResult = { ok: true } | { ok: false; message: string };
 
 const NOT_FOUND = 'That patient or entry could not be found. Refresh the page and try again.';
+const NOT_ALLOWED = 'Only the clinical team can change medical records.';
 const INVALID = 'Some details are missing or invalid. Please check and try again.';
 
 type Context<T> = { tx: Tx; workspaceId: string; input: T };
 
-/** Member check, validation, then a change to one patient's record with a friendly result. */
+/** Member (and, when given, permission) check, validation, then a change to one patient's record with a friendly result. */
 export async function runPatientAction<S extends z.ZodType<{ patientId: string }>>(
   schema: S,
   raw: unknown,
   change: (context: Context<z.infer<S>>) => Promise<boolean | void>,
+  permission?: Permission,
 ): Promise<PatientActionResult> {
   const member = await requireMember();
+  if (permission && !can(member.role, permission)) return { ok: false, message: NOT_ALLOWED };
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
     const custom = parsed.error.issues.find(

@@ -1,3 +1,4 @@
+import { eq } from 'drizzle-orm';
 import { describe, expect, test } from 'vitest';
 
 import { withRls } from '@/shared/lib/db/rls';
@@ -21,6 +22,17 @@ describe('searchPatients', () => {
       expect(await names('mitch')).toEqual(['Sarah Mitchell']);
       expect(await names('07700 911')).toEqual(['Sarah Mitchell']);
       expect(await names('%')).toEqual(['Tom 100% Jones']);
+    });
+  });
+
+  test('leaves out archived patients', async () => {
+    await inRollback(async (tx) => {
+      const p = await createPractice(tx, 'Archived search');
+      await tx
+        .update(customers)
+        .set({ archivedAt: new Date() })
+        .where(eq(customers.id, p.customerId));
+      expect(await searchPatients(tx, p.workspaceId, 'Sam')).toEqual([]);
     });
   });
 

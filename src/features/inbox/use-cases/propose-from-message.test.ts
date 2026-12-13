@@ -21,6 +21,8 @@ const bookAnswer = {
   timeOfDay: 'afternoon',
   notBefore: '15:00',
   summary: 'Wants a check-up on Tuesday afternoon.',
+  senderName: null,
+  senderPhone: null,
 };
 
 function deps(input: unknown, overrides: Partial<ProposeDeps> = {}): ProposeDeps {
@@ -115,5 +117,21 @@ describe('proposeFromMessage', () => {
     expect(call.prompt.trimEnd().endsWith('</patient_message>')).toBe(true);
     expect(result).toMatchObject({ ok: true, proposal: { intent: 'cancel', booking: null } });
     expect(d.findSlot).not.toHaveBeenCalled();
+  });
+
+  it('pre-fills a new sender only when both name and a real UK number were written', async () => {
+    const named = await proposeFromMessage(
+      input,
+      deps({ ...bookAnswer, senderName: 'Tom Bennett', senderPhone: '07700 900199' }),
+    );
+    const noNumber = await proposeFromMessage(
+      input,
+      deps({ ...bookAnswer, senderName: 'Tom Bennett', senderPhone: 'call me' }),
+    );
+
+    expect(named).toMatchObject({
+      proposal: { sender: { name: 'Tom Bennett', phone: '07700 900199' } },
+    });
+    expect(noNumber).toMatchObject({ proposal: { sender: null } });
   });
 });

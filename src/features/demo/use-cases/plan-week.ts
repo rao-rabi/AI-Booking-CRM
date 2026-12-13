@@ -29,7 +29,7 @@ function random(seed: number): Pick {
 }
 
 /** This week's Monday, or next week's at the weekend, so the demo always has days ahead. */
-function demoWeekStart(date: string): string {
+export function demoWeekStart(date: string): string {
   const offset = (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).indexOf(
     weekdayOf(date),
   );
@@ -50,7 +50,7 @@ function fillWeek(monday: string, pick: Pick, now: Date, statusOf: (end: Date) =
     const date = addDays(monday, day);
     // Only patients who had registered by then can have an appointment.
     const patients = CUSTOMERS.filter(
-      (c) => addMinutes(now, -c.joinedDaysAgo * 1440) <= new Date(`${date}T12:00:00Z`),
+      (c) => !c.lapsed && addMinutes(now, -c.joinedDaysAgo * 1440) <= new Date(`${date}T12:00:00Z`),
     );
     for (const member of STAFF) {
       schedule.staff = [member];

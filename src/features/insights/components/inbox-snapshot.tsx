@@ -25,7 +25,7 @@ export function InboxSnapshot({ waiting }: { waiting: number }) {
         href="/inbox"
         className="mt-auto inline-flex h-10 items-center gap-1.5 self-start rounded-md text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        Open AI Inbox <ArrowRight className="size-4" aria-hidden="true" />
+        Open the Inbox <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </div>
   );

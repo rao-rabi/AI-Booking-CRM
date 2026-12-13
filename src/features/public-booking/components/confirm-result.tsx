@@ -15,6 +15,8 @@ const COPY = {
   ],
 } as const;
 
+const POSES = { waiting: 'wave', confirmed: 'celebrate', expired: 'think' } as const;
+
 /** What the emailed link lands on: a button, so only a person confirms. */
 export function ConfirmResult({ token }: { token: string }) {
   const [state, confirm, pending] = useActionState(confirmBookingAction, 'waiting');
@@ -22,7 +24,7 @@ export function ConfirmResult({ token }: { token: string }) {
   return (
     <main className="grid min-h-dvh place-items-center bg-sidebar px-5 text-center text-white">
       <div key={state} className="flex max-w-md animate-pop flex-col items-center gap-4">
-        <Molly pose={state === 'expired' ? 'think' : 'wave'} className="size-44" />
+        <Molly pose={POSES[state]} className="size-44" />
         <h1 className="text-3xl font-semibold">{title}</h1>
         <p className="text-sidebar-foreground" role="status">
           {body}

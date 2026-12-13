@@ -21,3 +21,8 @@ coverage/
 # Supabase CLI state
 supabase/.temp/
 supabase/.branches/
+
+# Playwright
+/test-results/
+/playwright-report/
+/tests/e2e/.auth/

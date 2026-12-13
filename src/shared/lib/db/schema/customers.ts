@@ -1,5 +1,16 @@
 import { sql } from 'drizzle-orm';
-import { check, date, pgEnum, pgTable, text, unique, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import {
+  check,
+  date,
+  pgEnum,
+  pgTable,
+  smallint,
+  text,
+  timestamp,
+  unique,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
 
 import { createdAt, id } from './columns';
 import { workspaces } from './workspaces';
@@ -21,6 +32,10 @@ export const customers = pgTable(
     dateOfBirth: date('date_of_birth'),
     patientType: patientType('patient_type').notNull().default('private'),
     nhsNumber: text('nhs_number'),
+    // Set by the clinician after a check-up (NICE: 3 to 24 months). Empty means the practice default.
+    recallMonths: smallint('recall_months'),
+    // Records are kept for years under the NHS Records Code: archived, never hard-deleted.
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
@@ -29,6 +44,7 @@ export const customers = pgTable(
     uniqueIndex('customers_workspace_phone_key').on(t.workspaceId, t.phone),
     uniqueIndex('customers_workspace_email_key').on(t.workspaceId, sql`lower(${t.email})`),
     // The check digit is validated in the app; the database keeps the shape honest.
+    check('customers_recall_months_range', sql`${t.recallMonths} between 3 and 24`),
     check('customers_nhs_number_digits', sql`${t.nhsNumber} ~ '^[0-9]{10}$'`),
   ],
 );

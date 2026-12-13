@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, sql } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
 import { aiEvents } from '@/shared/lib/db/schema';
@@ -19,21 +19,6 @@ export async function findPendingProposal(tx: Tx, workspaceId: string, messageId
     .orderBy(desc(aiEvents.createdAt))
     .limit(1);
   return event ?? null;
-}
-
-/** AI calls since a time, for the whole practice or one person. */
-export async function countAiCalls(tx: Tx, workspaceId: string, since: Date, userId?: string) {
-  const [row] = await tx
-    .select({ total: count() })
-    .from(aiEvents)
-    .where(
-      and(
-        eq(aiEvents.workspaceId, workspaceId),
-        gte(aiEvents.createdAt, since),
-        userId ? eq(aiEvents.userId, userId) : undefined,
-      ),
-    );
-  return row?.total ?? 0;
 }
 
 type AiEventEntry = {

@@ -11,7 +11,9 @@ describe('managePractice', () => {
 
   it('turns staff away without touching anything', async () => {
     const change = vi.fn();
-    await expect(managePractice({ ...owner, role: 'staff' }, change)).resolves.toBe('not_owner');
+    await expect(managePractice({ ...owner, role: 'clinician' }, change)).resolves.toBe(
+      'not_owner',
+    );
     expect(change).not.toHaveBeenCalled();
   });
 

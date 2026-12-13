@@ -12,7 +12,7 @@ export const messageStatus = pgEnum('message_status', [
   'approved',
   'sent',
   'failed',
-  // An inbound message someone has dealt with, so it leaves the AI Inbox.
+  // An inbound message someone has dealt with, so it leaves the Inbox.
   'handled',
 ]);
 

@@ -24,4 +24,4 @@
 - [ ] Under ~400 changed lines (or the reason it isn't)
 
 ## How AI was used
-<!-- What Claude Code did, what I changed or rejected, and what I verified myself. -->
+<!-- What the AI coding assistant did, what I changed or rejected, and what I verified myself. -->

@@ -23,9 +23,11 @@ const SEVERITY: Record<Severity, 'muted' | 'warning' | 'danger'> = {
 export function AllergiesCard({
   patientId,
   allergies,
+  canEdit,
 }: {
   patientId: string;
   allergies: Allergy[];
+  canEdit: boolean;
 }) {
   const { pending, error, saved, save } = useSave();
   const form = useRef<HTMLFormElement>(null);
@@ -52,57 +54,61 @@ export function AllergiesCard({
               <Badge variant={SEVERITY[a.severity]} className="capitalize">
                 {a.severity}
               </Badge>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`Remove ${a.substance} allergy`}
-                disabled={pending}
-                onClick={() => save(() => removeAllergyAction({ patientId, allergyId: a.id }))}
-              >
-                <Trash2 />
-              </Button>
+              {canEdit ? (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Remove ${a.substance} allergy`}
+                  disabled={pending}
+                  onClick={() => save(() => removeAllergyAction({ patientId, allergyId: a.id }))}
+                >
+                  <Trash2 />
+                </Button>
+              ) : null}
             </li>
           ))}
         </ul>
       )}
-      <form
-        ref={form}
-        action={add}
-        className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
-      >
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="substance">Allergic to</Label>
-          <Input
-            id="substance"
-            name="substance"
-            required
-            maxLength={100}
-            placeholder="Penicillin"
-            className="h-10"
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="reaction">Reaction</Label>
-          <Input
-            id="reaction"
-            name="reaction"
-            maxLength={200}
-            placeholder="Rash"
-            className="h-10"
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="severity">Severity</Label>
-          <select id="severity" name="severity" defaultValue="moderate" className={SELECT_CLASS}>
-            <option value="mild">Mild</option>
-            <option value="moderate">Moderate</option>
-            <option value="severe">Severe</option>
-          </select>
-        </div>
-        <Button type="submit" disabled={pending} className="h-10">
-          Add allergy
-        </Button>
-      </form>
+      {canEdit ? (
+        <form
+          ref={form}
+          action={add}
+          className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
+        >
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="substance">Allergic to</Label>
+            <Input
+              id="substance"
+              name="substance"
+              required
+              maxLength={100}
+              placeholder="Penicillin"
+              className="h-10"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="reaction">Reaction</Label>
+            <Input
+              id="reaction"
+              name="reaction"
+              maxLength={200}
+              placeholder="Rash"
+              className="h-10"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="severity">Severity</Label>
+            <select id="severity" name="severity" defaultValue="moderate" className={SELECT_CLASS}>
+              <option value="mild">Mild</option>
+              <option value="moderate">Moderate</option>
+              <option value="severe">Severe</option>
+            </select>
+          </div>
+          <Button type="submit" disabled={pending} className="h-10">
+            Add allergy
+          </Button>
+        </form>
+      ) : null}
       <FormStatus error={error} saved={saved} />
     </div>
   );

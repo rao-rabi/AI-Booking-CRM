@@ -1,42 +1,24 @@
-import { clockTime, localDate, minuteOfDay } from '@/shared/lib/time/zoned';
-import { ukDate } from '@/shared/lib/time/format';
-
 import type { AccessEntry } from '../data/medical-repo';
-
-const ACTIONS: Record<string, string> = {
-  view: 'Opened',
-  create: 'Added',
-  update: 'Changed',
-  delete: 'Removed',
-};
-const RECORDS: Record<string, string> = {
-  medical_record: 'the record',
-  medical_profiles: 'medical history',
-  allergies: 'an allergy',
-  tooth_chart_entries: 'the tooth chart',
-  treatment_records: 'a treatment note',
-};
+import { toAccessEvents } from './access-events';
+import { Timeline } from './timeline/timeline';
 
 type Props = { entries: AccessEntry[]; viewerId: string; timeZone: string };
 
-/** Recent openings and changes of this record, as UK GDPR expects for health data. */
+/** Who opened or changed this record and when, as UK GDPR expects for health data. */
 export function AccessLog({ entries, viewerId, timeZone }: Props) {
+  const events = toAccessEvents(entries, viewerId, timeZone, new Date());
+  const people = new Set(entries.flatMap((e) => (e.userId ? [e.userId] : []))).size;
   return (
-    <ul className="flex flex-col gap-2 text-sm">
-      {entries.map((e) => (
-        <li key={e.id} className="flex flex-wrap justify-between gap-x-3">
-          <span>
-            {ACTIONS[e.action]} {RECORDS[e.record] ?? e.record}
-            <span className="text-muted-foreground">
-              {' '}
-              · {e.userId === viewerId ? 'you' : e.userId ? 'a team member' : 'the system'}
-            </span>
-          </span>
-          <span className="text-muted-foreground tabular-nums">
-            {ukDate(localDate(e.at, timeZone))} {clockTime(minuteOfDay(e.at, timeZone))}
-          </span>
-        </li>
-      ))}
-    </ul>
+    <Timeline
+      kindSet="access"
+      title="Who has seen this record"
+      highlights={[
+        `Latest ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`,
+        `${people} ${people === 1 ? 'person' : 'people'}`,
+        'Every opening and change is logged',
+      ]}
+      events={events}
+      empty="Nobody has opened this record yet."
+    />
   );
 }

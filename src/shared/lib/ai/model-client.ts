@@ -40,6 +40,15 @@ const responseSchema = z.object({
 
 const TIMEOUT_MS = 20_000;
 
+/** A timeout or a dropped connection is the service being unavailable, not a bug. */
+async function send(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (cause) {
+    throw new AiUnavailable('The AI service could not be reached.', { cause });
+  }
+}
+
 function parseArguments(text: string | undefined): unknown {
   if (text === undefined) return undefined;
   try {
@@ -60,7 +69,7 @@ export async function callModel(call: ModelCall, provider: Provider = {}): Promi
   // Any provider that speaks this request format works, such as a free tier for the demo.
   const baseUrl = provider.baseUrl || process.env.AI_BASE_URL || DEFAULT_BASE_URL;
   if (!apiKey) throw new AiUnavailable('AI_API_KEY is not set.');
-  const response = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
+  const response = await send(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },

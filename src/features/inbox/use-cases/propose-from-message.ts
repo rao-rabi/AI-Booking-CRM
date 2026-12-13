@@ -1,5 +1,7 @@
 import { AiUnavailable, type ModelAnswer, type ModelCall } from '@/shared/lib/ai/model-client';
 
+import { formatUkPhone, toUkE164 } from '@/shared/lib/validation/uk-phone';
+
 import { modelAnswerSchema, type Proposal } from '../data/proposal-schema';
 import { buildPrompt, type PromptContext, type Refs } from './build-prompt';
 import { draftReply } from './draft-reply';
@@ -62,6 +64,13 @@ async function bookingFor(
   };
 }
 
+/** A name and a real UK number, or nothing: half-read details are not worth pre-filling. */
+function senderFrom(answer: { senderName: string | null; senderPhone: string | null }) {
+  const e164 = answer.senderPhone ? toUkE164(answer.senderPhone) : null;
+  const phone = e164 ? formatUkPhone(e164) : null;
+  return answer.senderName && phone ? { name: answer.senderName, phone } : null;
+}
+
 /**
  * Turns one patient message into a proposal a person can accept or discard. The model only
  * classifies the message; the free time is found in code and the reply is a template.
@@ -99,6 +108,7 @@ export async function proposeFromMessage(
     summary: parsed.data.summary,
     booking,
     reply: draftReply(parsed.data.intent, booking, input.practice),
+    sender: senderFrom(parsed.data),
   };
   const eventId = await deps.log({ ...usage, output: proposal, decision: 'pending' });
   return { ok: true, eventId, proposal };

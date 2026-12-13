@@ -34,10 +34,10 @@ describe('requireMember', () => {
     expect(findMembership).not.toHaveBeenCalled();
   });
 
-  test('turns away a user who belongs to no workspace', async () => {
+  test('sends a user who belongs to no practice to their request status', async () => {
     getClaims.mockResolvedValue({ data: { claims: { sub: 'user-2' } } });
     findMembership.mockResolvedValue(null);
 
-    await expect(requireMember()).rejects.toThrow('redirect:/sign-in?error=no-workspace');
+    await expect(requireMember()).rejects.toThrow('redirect:/pending');
   });
 });

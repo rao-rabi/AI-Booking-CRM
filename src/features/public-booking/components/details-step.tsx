@@ -9,7 +9,7 @@ import { Label } from '@/shared/components/ui/label';
 
 import type { RequestOutcome } from '../api/request-outcome';
 import { requestBookingAction } from '../api/request-booking-action';
-import { TurnstileWidget } from './turnstile-widget';
+import { TurnstileWidget } from '@/shared/components/turnstile-widget';
 
 type Props = {
   request: { slug: string; serviceId: string; staffId: string; date: string; time: string };

@@ -11,6 +11,7 @@ import { useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { PATIENT_TYPE_LABELS } from './patient-type-badge';
 import { SELECT_CLASS } from './select-class';
+import { RECALL_CHOICES, recallLabel } from '../data/recall-choices';
 
 export function DetailsForm({ patient }: { patient: PatientDetails }) {
   const { pending, error, saved, save } = useSave();
@@ -18,7 +19,7 @@ export function DetailsForm({ patient }: { patient: PatientDetails }) {
     save(() => saveDetailsAction({ patientId: patient.id, ...Object.fromEntries(form) }));
 
   return (
-    <form action={submit} className="grid gap-4 sm:grid-cols-3">
+    <form action={submit} className="grid gap-4 sm:grid-cols-2">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="patientType">Patient type</Label>
         <select
@@ -55,7 +56,27 @@ export function DetailsForm({ patient }: { patient: PatientDetails }) {
           className="h-10"
         />
       </div>
-      <div className="flex items-center gap-3 sm:col-span-3">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="recallMonths">Recall interval</Label>
+        <select
+          id="recallMonths"
+          name="recallMonths"
+          defaultValue={patient.recallMonths ?? ''}
+          aria-describedby="recallHint"
+          className={SELECT_CLASS}
+        >
+          <option value="">{recallLabel(null)}</option>
+          {RECALL_CHOICES.map((months) => (
+            <option key={months} value={months}>
+              {recallLabel(months)}
+            </option>
+          ))}
+        </select>
+        <p id="recallHint" className="text-xs text-muted-foreground">
+          Set by the clinician from the patient’s risk.
+        </p>
+      </div>
+      <div className="flex items-center gap-3 sm:col-span-2">
         <Button type="submit" disabled={pending} className="h-10">
           Save details
         </Button>

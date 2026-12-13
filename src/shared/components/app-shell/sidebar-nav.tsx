@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { Molly } from '../molly/molly';
 import { FOOTER_ITEMS, NAV_SECTIONS, type NavItem } from './nav-items';
 
 export type NavBadges = { inbox: number };
@@ -30,9 +31,10 @@ function NavLink({ item, badges, onNavigate }: LinkProps) {
       <span className="flex-1 collapsed:sr-only">{item.label}</span>
       {badge > 0 ? (
         <span
-          className="min-w-6 rounded-md bg-ai px-1.5 py-0.5 text-center text-xs font-semibold text-white collapsed:absolute collapsed:top-0.5 collapsed:right-1 collapsed:min-w-4 collapsed:px-1 collapsed:py-0 collapsed:text-[0.625rem]"
-          aria-label={`${badge} waiting`}
+          className="flex min-w-6 items-center gap-1 rounded-full bg-ai py-0.5 pr-2 pl-0.5 text-xs font-semibold text-white collapsed:absolute collapsed:top-0.5 collapsed:right-1 collapsed:min-w-4 collapsed:px-1 collapsed:py-0 collapsed:text-[0.625rem]"
+          aria-label={`${badge} waiting for Molly's help`}
         >
+          <Molly pose="wave" still className="size-4 rounded-full bg-white/90 collapsed:hidden" />
           {badge}
         </span>
       ) : null}

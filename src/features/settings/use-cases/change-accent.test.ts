@@ -15,7 +15,7 @@ describe('changeAccent', () => {
   it('turns staff away without touching the database', async () => {
     const save = vi.fn();
 
-    await expect(changeAccent({ save }, { ...owner, role: 'staff' }, 'rose')).resolves.toBe(
+    await expect(changeAccent({ save }, { ...owner, role: 'clinician' }, 'rose')).resolves.toBe(
       'not_owner',
     );
     expect(save).not.toHaveBeenCalled();

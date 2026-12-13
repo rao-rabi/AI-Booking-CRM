@@ -2,7 +2,7 @@ import { CalendarDays, Clock, UserRound } from 'lucide-react';
 
 import { ukDate } from '@/shared/lib/time/format';
 
-import { TreatmentIcon } from './treatment-icon';
+import { TreatmentIcon } from '@/shared/components/art/treatment-icon';
 
 type Props = { treatment: string; clinician: string; date: string; time: string };
 

@@ -1,3 +1,4 @@
+import { can } from '@/shared/lib/security/permissions';
 import { AppearanceForm, readAppearance } from '@/features/settings';
 import { requireMember } from '@/shared/lib/security/require-member';
 
@@ -13,7 +14,10 @@ export default async function SettingsPage() {
           Choose how Dentora looks. Practice details and opening hours will follow here.
         </p>
       </section>
-      <AppearanceForm appearance={appearance} canChangeAccent={member.role === 'owner'} />
+      <AppearanceForm
+        appearance={appearance}
+        canChangeAccent={can(member.role, 'practice.manage')}
+      />
     </div>
   );
 }

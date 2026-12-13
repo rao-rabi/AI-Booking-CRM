@@ -26,7 +26,10 @@ export function HowItWorks() {
       <p className="mt-4 text-center text-sm text-muted-foreground sm:hidden">
         Pick a message, ask Molly, then accept or discard.
       </p>
-      <ol className="mt-6 hidden gap-3 sm:grid sm:grid-cols-3" aria-label="How the AI Inbox works">
+      <ol
+        className="mt-6 hidden gap-3 sm:grid sm:grid-cols-3"
+        aria-label="How Molly works through the Inbox"
+      >
         {STEPS.map(({ icon: Icon, title, text, ai }, i) => (
           <li
             key={title}

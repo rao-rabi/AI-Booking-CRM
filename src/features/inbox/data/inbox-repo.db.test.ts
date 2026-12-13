@@ -6,7 +6,9 @@ import { messages } from '@/shared/lib/db/schema';
 import { addMember, createPractice, type Practice } from '@/shared/lib/db/testing/fixtures';
 import { errorCode, inRollback, type Tx } from '@/shared/lib/db/testing/test-db';
 
-import { countAiCalls, findPendingProposal, logInboxEvent, recordDecision } from './ai-event-repo';
+import { countAiCalls } from '@/shared/lib/ai/ai-usage';
+
+import { findPendingProposal, logInboxEvent, recordDecision } from './ai-event-repo';
 import { closeMessage, listWaiting, loadMessage } from './inbox-repo';
 
 async function receive(tx: Tx, p: Practice) {
@@ -35,7 +37,7 @@ const entry = (userId: string, messageId: string) => ({
   decision: 'pending' as const,
 });
 
-describe('AI Inbox data', () => {
+describe('Inbox data', () => {
   test('logs the call without the message text, then closes the message with a reply', async () => {
     await inRollback(async (tx) => {
       const p = await createPractice(tx, 'Inbox flow');

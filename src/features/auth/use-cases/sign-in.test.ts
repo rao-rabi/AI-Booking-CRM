@@ -8,6 +8,7 @@ const CORRECT = 'correct horse';
 let deps: SignInDeps & {
   authenticate: ReturnType<typeof vi.fn>;
   logEvent: ReturnType<typeof vi.fn>;
+  alertLocked: ReturnType<typeof vi.fn>;
 };
 
 beforeEach(() => {
@@ -17,6 +18,7 @@ beforeEach(() => {
       password === CORRECT ? ('ok' as const) : ('invalid' as const),
     ),
     logEvent: vi.fn(async () => {}),
+    alertLocked: vi.fn(async () => {}),
   };
 });
 
@@ -58,6 +60,21 @@ describe('signIn', () => {
     expect(deps.logEvent).toHaveBeenLastCalledWith(
       expect.objectContaining({ type: 'sign_in_blocked', ipHash: 'fresh-ip' }),
     );
+  });
+
+  test('alerts the account holder once, as the account locks', async () => {
+    await failTimes(SIGN_IN_LIMITS.perAccount.max + 3, (i) => `rotating-ip-${i}`);
+
+    expect(deps.alertLocked).toHaveBeenCalledTimes(1);
+    expect(deps.alertLocked).toHaveBeenCalledWith('account-1@example.com');
+    expect(deps.logEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'account_locked', detail: { emailHash: 'account-1' } }),
+    );
+  });
+
+  test('does not alert anyone for a few wrong passwords', async () => {
+    await failTimes(SIGN_IN_LIMITS.perAccount.max - 1, (i) => `rotating-ip-${i}`);
+    expect(deps.alertLocked).not.toHaveBeenCalled();
   });
 
   test('does not check the password while locked', async () => {

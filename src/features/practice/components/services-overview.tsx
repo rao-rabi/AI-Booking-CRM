@@ -1,5 +1,6 @@
 import { Pencil, Plus } from 'lucide-react';
 
+import { TreatmentIcon } from '@/shared/components/art/treatment-icon';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 
@@ -17,7 +18,7 @@ export function ServicesOverview({ services, nhsCharges, canEdit }: Props) {
     <div className="flex flex-col gap-4 md:gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="sr-only">Services</h2>
+          <h2 className="sr-only">Treatments</h2>
           <p className="text-sm text-muted-foreground">
             {canEdit
               ? 'Treatments patients can book.'
@@ -36,11 +37,17 @@ export function ServicesOverview({ services, nhsCharges, canEdit }: Props) {
       </div>
       <ul className="divide-y overflow-hidden rounded-xl border bg-card">
         {services.map((s) => (
-          <li key={s.id} className="flex items-center gap-3 px-4 py-3 md:px-5">
+          <li key={s.id} className="flex items-center gap-3 px-4 py-3 md:gap-4 md:px-5">
+            <TreatmentIcon name={s.name} className="size-12 shrink-0 md:size-14" />
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{s.name}</span>
-              <span className="block text-sm text-muted-foreground">
-                {s.durationMin} min{s.bufferMin ? ` + ${s.bufferMin} min clean-up` : ''}
+              <span className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
+                <span className="rounded-full bg-muted px-2 py-0.5">{s.durationMin} min</span>
+                {s.bufferMin ? (
+                  <span className="rounded-full bg-muted px-2 py-0.5">
+                    + {s.bufferMin} min clean-up
+                  </span>
+                ) : null}
               </span>
             </span>
             <span className="font-semibold tabular-nums">{pounds.format(s.pricePence / 100)}</span>

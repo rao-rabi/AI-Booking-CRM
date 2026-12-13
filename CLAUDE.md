@@ -162,8 +162,8 @@ tooth_chart_entries, treatment_records, record_access_log (append-only).
 Calm and clinical, with an identity of its own: a dark teal sidebar, white cards on a cool
 light background, one teal accent, soft borders, generous spacing. Reference designs are for
 inspiration only: never copy another product's layout, naming, colours or illustrations.
-- Layout: dark left sidebar (Front desk: Overview, Schedule, Patients, AI Inbox; Practice:
-  Services, Team; Settings; the practice name at the foot) and a top bar with page title,
+- Layout: dark left sidebar (Front desk: Overview, Diary, Patients, Recalls, Waiting list, Inbox; Practice:
+  Treatments, Team; Settings; the practice name at the foot) and a top bar with page title,
   patient search, a "+" create menu and the user menu.
 - Mobile first: every screen works from 360 px wide. The sidebar becomes a slide-out menu,
   tables become stacked cards, dialogs go full width, tap targets are at least 40 px.
@@ -171,7 +171,8 @@ inspiration only: never copy another product's layout, naming, colours or illust
 - Status badges: success green (confirmed, done), warning amber (pending), destructive red.
 - AI suggestions are violet (`ai` token) with an "AI suggested" badge and Accept / Discard.
 - Molly, a tooth character (`src/shared/components/molly`), is the face of the AI: she reads,
-  points at suggestions and sleeps when there is nothing to do. Drawn SVG until a pose's image exists.
+  points at suggestions and sleeps when there is nothing to do. One image per pose in
+  `public/images/molly`; new poses use the same prompt so she always looks the same.
   Nothing the AI proposes looks confirmed until a person accepts it.
 - Sign-in: form on the left, dark brand panel on the right showing the message-to-proposal flow.
 

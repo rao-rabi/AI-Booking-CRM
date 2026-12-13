@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { after } from 'next/server';
 
 import { serverEnv } from '@/shared/lib/env';
 import { getAttemptCounter } from '@/shared/lib/security/attempt-counter';
@@ -13,6 +14,7 @@ import { createSupabaseServerClient } from '@/shared/lib/supabase/server';
 
 import { signInSchema, type SignInState } from '../data/sign-in-schema';
 import { signIn } from '../use-cases/sign-in';
+import { alertLocked } from './alert-locked';
 
 const MESSAGES = {
   invalid: 'Wrong email or password.',
@@ -38,6 +40,8 @@ export async function signInAction(_state: SignInState, form: FormData): Promise
     {
       counter: getAttemptCounter(),
       logEvent: logSecurityEvent,
+      // After the response, so its timing never shows whether the account exists.
+      alertLocked: async (lockedEmail) => after(() => alertLocked(lockedEmail)),
       authenticate: async (userEmail, userPassword) => {
         const { error } = await supabase.auth.signInWithPassword({
           email: userEmail,

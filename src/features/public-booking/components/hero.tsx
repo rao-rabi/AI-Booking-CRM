@@ -1,9 +1,9 @@
 import { ArrowRight, CalendarCheck, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 
-import { HERO_IMAGE } from '../data/images';
+import { HERO_IMAGE } from '@/shared/lib/art/practice-art';
 import type { PublicPractice } from '../data/public-practice-repo';
-import { ClinicianPhoto } from './clinician-photo';
+import { ClinicianPhoto } from '@/shared/components/art/clinician-photo';
 import { GlassChip } from './glass-chip';
 
 /** A calm photo, the promise in one line, and the way in. Real facts only: no invented ratings. */

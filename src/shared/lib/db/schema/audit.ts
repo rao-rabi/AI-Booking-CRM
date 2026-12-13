@@ -38,6 +38,7 @@ export const securityEventType = pgEnum('security_event_type', [
   'rate_limited',
   'bad_signature',
   'bot_check_failed',
+  'account_locked',
 ]);
 
 export const securityEvents = pgTable(

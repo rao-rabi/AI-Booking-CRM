@@ -70,4 +70,15 @@ describe('callModel', () => {
 
     await expect(callModel(call, { apiKey: 'test-key' })).rejects.toBeInstanceOf(AiUnavailable);
   });
+
+  it('is unavailable when the service cannot be reached or times out', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new DOMException('The operation timed out.', 'TimeoutError');
+      }),
+    );
+
+    await expect(callModel(call, { apiKey: 'test-key' })).rejects.toBeInstanceOf(AiUnavailable);
+  });
 });

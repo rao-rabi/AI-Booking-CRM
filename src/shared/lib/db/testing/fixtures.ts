@@ -1,3 +1,4 @@
+import type { MemberRole } from '../../security/permissions';
 import { sql } from 'drizzle-orm';
 
 import { customers, members, services, staff, workspaces } from '../schema';
@@ -41,7 +42,7 @@ export function at(practice: Practice, starts: string, ends: string) {
 }
 
 /** A signed-up user who belongs to the practice. */
-export async function addMember(tx: Tx, workspaceId: string, role: 'owner' | 'staff' = 'staff') {
+export async function addMember(tx: Tx, workspaceId: string, role: MemberRole = 'clinician') {
   const id = crypto.randomUUID();
   await tx.execute(sql`insert into auth.users (id, email) values (${id}, ${`${id}@example.com`})`);
   await tx.insert(members).values({ workspaceId, userId: id, role });

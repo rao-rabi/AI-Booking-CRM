@@ -1,14 +1,20 @@
-import { Inbox, Sparkles } from 'lucide-react';
+import { Inbox, Siren, Sparkles } from 'lucide-react';
 
 import { MollyStage } from '@/shared/components/molly/molly-stage';
 
 import { HowItWorks } from './how-it-works';
 import { partOfDay } from './part-of-day';
 
-type Props = { waiting: number; aiLeft: number; practice: string; timeZone: string };
+type Props = {
+  waiting: number;
+  urgent: number;
+  aiLeft: number;
+  practice: string;
+  timeZone: string;
+};
 
 /** Says what this page is for, what is waiting, and how to use it, before anything else. */
-export function InboxHero({ waiting, aiLeft, practice, timeZone }: Props) {
+export function InboxHero({ waiting, urgent, aiLeft, practice, timeZone }: Props) {
   const team = practice.replace(/\s+(Dental\s+)?(Practice|Clinic|Surgery)$/i, '');
   return (
     <section
@@ -16,7 +22,7 @@ export function InboxHero({ waiting, aiLeft, practice, timeZone }: Props) {
       className="relative overflow-hidden rounded-3xl border bg-linear-to-br from-accent via-card to-ai-soft px-5 py-6 sm:px-8"
     >
       <div className="flex flex-col items-center gap-4 text-center md:flex-row md:text-left">
-        <MollyStage className="size-36 shrink-0 sm:size-44" />
+        <MollyStage pose={waiting > 0 ? 'wave' : 'sleep'} className="size-36 shrink-0 sm:size-44" />
         <div className="flex flex-col gap-3">
           <h1
             id="inbox-greeting"
@@ -34,6 +40,12 @@ export function InboxHero({ waiting, aiLeft, practice, timeZone }: Props) {
               <Inbox className="size-4 text-primary" aria-hidden="true" />
               {waiting} {waiting === 1 ? 'message' : 'messages'} waiting
             </li>
+            {urgent > 0 ? (
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-destructive-soft px-3 py-1 text-sm font-semibold text-destructive">
+                <Siren className="size-4" aria-hidden="true" />
+                {urgent} urgent
+              </li>
+            ) : null}
             <li className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-sm">
               <Sparkles className="size-4 text-ai" aria-hidden="true" />
               {aiLeft} AI suggestions left today

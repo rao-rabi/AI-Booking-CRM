@@ -5,7 +5,20 @@ import { useState } from 'react';
 
 import { Input } from '@/shared/components/ui/input';
 
-export function PasswordInput({ id }: { id: string }) {
+type Props = {
+  id: string;
+  /** "new-password" on sign-up, so browsers offer to generate a strong one. */
+  autoComplete?: 'current-password' | 'new-password';
+  onChange?: (value: string) => void;
+  describedBy?: string;
+};
+
+export function PasswordInput({
+  id,
+  autoComplete = 'current-password',
+  onChange,
+  describedBy,
+}: Props) {
   const [visible, setVisible] = useState(false);
   return (
     <div className="relative">
@@ -17,7 +30,9 @@ export function PasswordInput({ id }: { id: string }) {
         id={id}
         name="password"
         type={visible ? 'text' : 'password'}
-        autoComplete="current-password"
+        autoComplete={autoComplete}
+        aria-describedby={describedBy}
+        onChange={onChange ? (event) => onChange(event.target.value) : undefined}
         required
         maxLength={200}
         className="h-11 pr-11 pl-9"

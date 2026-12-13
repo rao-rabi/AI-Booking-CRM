@@ -7,6 +7,8 @@ import {
   Panel,
   parseRange,
   RangeFilter,
+  getSetupSteps,
+  SetupChecklist,
 } from '@/features/insights';
 import { requireMember } from '@/shared/lib/security/require-member';
 import { formatDate } from '@/shared/lib/time/format';
@@ -21,10 +23,11 @@ type Props = { searchParams: Promise<{ range?: string | string[] }> };
 export default async function DashboardPage({ searchParams }: Props) {
   const member = await requireMember();
   const days = parseRange((await searchParams).range);
-  const [workspace, { schedule }, view] = await Promise.all([
+  const [workspace, { schedule }, view, setup] = await Promise.all([
     getWorkspaceSummary(member),
     getScheduleView('day'),
     getDashboard(days),
+    getSetupSteps(),
   ]);
   const hour = Math.floor(minuteOfDay(new Date(), workspace.timeZone) / 60);
 
@@ -40,6 +43,7 @@ export default async function DashboardPage({ searchParams }: Props) {
         </div>
         <RangeFilter days={days} />
       </section>
+      {setup ? <SetupChecklist practiceName={workspace.name} steps={setup} /> : null}
       <InsightsOverview dashboard={view.dashboard} days={days} />
       <div className="grid gap-4 md:gap-6 lg:grid-cols-2 xl:grid-cols-3">
         <div className="lg:col-span-2 xl:col-span-1">
@@ -48,7 +52,7 @@ export default async function DashboardPage({ searchParams }: Props) {
         <Panel title="This month">
           <MiniCalendar today={view.today} bookedDays={view.bookedDays} />
         </Panel>
-        <Panel title="AI Inbox">
+        <Panel title="Inbox">
           <InboxSnapshot waiting={workspace.waitingMessages} />
         </Panel>
       </div>
