@@ -1,3 +1,4 @@
+import type { MemberRole } from '@/shared/lib/security/permissions';
 import { and, desc, eq } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
@@ -15,7 +16,7 @@ export type AccessEntry = {
   id: string;
   userId: string | null;
   /** Null for the system, or for someone who has since left the practice. */
-  role: 'owner' | 'staff' | null;
+  role: MemberRole | null;
   action: string;
   record: string;
   at: Date;

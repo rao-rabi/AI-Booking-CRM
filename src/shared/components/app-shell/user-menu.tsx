@@ -1,5 +1,6 @@
 'use client';
 
+import { type MemberRole, ROLE_LABELS } from '@/shared/lib/security/permissions';
 import { LogOut, Settings } from 'lucide-react';
 import Link from 'next/link';
 
@@ -13,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 
-export type CurrentUser = { email: string; role: 'owner' | 'staff' };
+export type CurrentUser = { email: string; role: MemberRole };
 
 const initialsOf = (email: string) => email.slice(0, 2).toUpperCase();
 
@@ -28,7 +29,7 @@ export function UserMenu({ user, signOut }: { user: CurrentUser; signOut: () => 
         </Avatar>
         <span className="hidden min-w-0 md:block">
           <span className="block max-w-44 truncate text-sm font-medium">{user.email}</span>
-          <span className="block text-xs text-muted-foreground capitalize">{user.role}</span>
+          <span className="block text-xs text-muted-foreground">{ROLE_LABELS[user.role]}</span>
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

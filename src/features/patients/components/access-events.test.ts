@@ -36,7 +36,7 @@ describe('toAccessEvents', () => {
     const events = toAccessEvents(
       [
         entry('2026-12-13T14:20:00Z', { action: 'update', record: 'allergies' }),
-        entry('2026-12-13T14:10:00Z', { userId: 'colleague', role: 'staff' }),
+        entry('2026-12-13T14:10:00Z', { userId: 'colleague', role: 'clinician' }),
         entry('2026-12-12T09:00:00Z'),
         entry('2026-12-12T08:00:00Z', { userId: null, role: null }),
       ],
@@ -46,7 +46,7 @@ describe('toAccessEvents', () => {
     );
     expect(events.map((e) => `${e.title} · ${e.meta}`)).toEqual([
       'Changed an allergy · You · 14:20',
-      'Opened the record · Team member · 14:10',
+      'Opened the record · Clinician · 14:10',
       'Opened the record · You · 09:00',
       'Opened the record · System · 08:00',
     ]);

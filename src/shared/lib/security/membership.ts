@@ -1,10 +1,11 @@
+import type { MemberRole } from './permissions';
 import { eq } from 'drizzle-orm';
 import { cache } from 'react';
 
 import { getDb } from '../db/db';
 import { members } from '../db/schema';
 
-export type Member = { userId: string; workspaceId: string; role: 'owner' | 'staff' };
+export type Member = { userId: string; workspaceId: string; role: MemberRole };
 export type SignedInMember = Member & { email: string };
 
 /** Cached per request: the layout and the page both ask. */

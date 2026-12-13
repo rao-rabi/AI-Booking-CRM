@@ -25,7 +25,7 @@ describe('practice accent', () => {
   test('staff and other practices cannot change it', async () => {
     await inRollback(async (tx) => {
       const practice = await createPractice(tx, 'Accent target');
-      const staffId = await addMember(tx, practice.workspaceId, 'staff');
+      const staffId = await addMember(tx, practice.workspaceId, 'clinician');
       const other = await createPractice(tx, 'Accent outsider');
       const outsiderId = await addMember(tx, other.workspaceId, 'owner');
 

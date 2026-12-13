@@ -1,3 +1,4 @@
+import { can } from '@/shared/lib/security/permissions';
 import type { Member } from '@/shared/lib/security/membership';
 
 import type { Accent } from '../data/appearance';
@@ -15,6 +16,6 @@ export async function changeAccent(
   member: Member,
   accent: Accent,
 ): Promise<ChangeAccentResult> {
-  if (member.role !== 'owner') return 'not_owner';
+  if (!can(member.role, 'practice.manage')) return 'not_owner';
   return (await deps.save(member.workspaceId, accent)) ? 'saved' : 'not_saved';
 }

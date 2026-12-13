@@ -31,6 +31,7 @@ two working days.
 |---|---|---|
 | One practice reading another's data | Every table has row level security, and every request runs as the signed-in user. Every server action calls `requireMember()`. | `shared/lib/db/rls.db.test.ts` *(db)* |
 | Medical records read or changed without a trace | Every view and change is written to `record_access_log`, which is append-only. A patient with medical records cannot be hard-deleted; a patient who leaves is archived, and a trigger logs who archived them. | `patients/data/medical-repo.db.test.ts` *(db)*; `archive-repo.db.test.ts` *(db)* |
+| Reception staff reading clinical records | Roles: owner, clinician, nurse, receptionist. Medical history, tooth chart and treatment notes are for the clinical team only, enforced by RLS (`has_clinical_access`) as well as in the app. Reception sees allergy alerts but cannot change them. | `permissions.test.ts`; `patients/data/clinical-access.db.test.ts` *(db)* |
 | Double booking | A Postgres exclusion constraint on (clinician, time range), plus an idempotency key on each booking request. | `shared/lib/db/bookings.db.test.ts` *(db)*; `create-booking.test.ts` |
 
 ### Public pages and requests

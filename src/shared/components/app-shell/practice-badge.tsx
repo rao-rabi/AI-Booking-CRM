@@ -1,4 +1,6 @@
-export type Practice = { name: string; role: 'owner' | 'staff' };
+import { type MemberRole, ROLE_LABELS } from '@/shared/lib/security/permissions';
+
+export type Practice = { name: string; role: MemberRole };
 
 /** The signed-in practice, pinned to the foot of the sidebar. */
 export function PracticeBadge({ practice }: { practice: Practice }) {
@@ -15,7 +17,7 @@ export function PracticeBadge({ practice }: { practice: Practice }) {
       </span>
       <div className="min-w-0 collapsed:sr-only">
         <p className="truncate text-sm font-semibold text-white">{practice.name}</p>
-        <p className="text-xs text-sidebar-muted capitalize">{practice.role}</p>
+        <p className="text-xs text-sidebar-muted">{ROLE_LABELS[practice.role]}</p>
       </div>
     </div>
   );

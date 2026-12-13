@@ -1,3 +1,4 @@
+import { can } from '@/shared/lib/security/permissions';
 import type { Member } from '@/shared/lib/security/membership';
 
 export type ManageResult = 'saved' | 'not_owner' | 'not_found';
@@ -10,7 +11,7 @@ export async function managePractice(
   member: Member,
   change: () => Promise<boolean>,
 ): Promise<ManageResult> {
-  if (member.role !== 'owner') return 'not_owner';
+  if (!can(member.role, 'practice.manage')) return 'not_owner';
   return (await change()) ? 'saved' : 'not_found';
 }
 

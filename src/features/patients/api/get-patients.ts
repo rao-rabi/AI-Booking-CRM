@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { getDb } from '@/shared/lib/db/db';
 import { withRls } from '@/shared/lib/db/rls';
+import { can } from '@/shared/lib/security/permissions';
 import { requireMember } from '@/shared/lib/security/require-member';
 
 import { loadChart } from '../data/chart-repo';
@@ -55,7 +56,13 @@ export async function getPatientRecord(id: string) {
       },
     }),
   );
-  return record && { ...record, viewerId: member.userId };
+  return (
+    record && {
+      ...record,
+      viewerId: member.userId,
+      clinical: can(member.role, 'clinical.read'),
+    }
+  );
 }
 
 /** Patients due a check-up now or soon, grouped by how urgent the call is. */

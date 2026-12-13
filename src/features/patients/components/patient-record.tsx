@@ -34,6 +34,7 @@ type Props = {
     messages: MessageEntry[];
   };
   viewerId: string;
+  clinical: boolean;
   timeZone: string;
 };
 
@@ -58,7 +59,7 @@ function Section({
 }
 
 /** One patient's record: who they are, then their details, medical record and history in tabs. */
-export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
+export function PatientRecord({ details, medical, viewerId, clinical, timeZone }: Props) {
   const keepUntil = keepUntilLabel(details, timeZone);
   const tabs = [
     {
@@ -70,7 +71,11 @@ export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
             <DetailsForm patient={details} />
           </Section>
           <Section title="Allergies">
-            <AllergiesCard patientId={details.id} allergies={medical.allergies} />
+            <AllergiesCard
+              patientId={details.id}
+              allergies={medical.allergies}
+              canEdit={clinical}
+            />
           </Section>
           <Section title={details.archivedAt ? 'Archived patient' : 'Leaving the practice'}>
             <ArchivePanel
@@ -83,7 +88,8 @@ export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
         </div>
       ),
     },
-    {
+    // Reception sees allergy alerts only; the database hides the rest from them too.
+    clinical && {
       value: 'medical',
       label: 'Medical history',
       content: (
@@ -95,7 +101,7 @@ export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
         </Section>
       ),
     },
-    {
+    clinical && {
       value: 'chart',
       label: 'Tooth chart',
       content: (
@@ -138,7 +144,7 @@ export function PatientRecord({ details, medical, viewerId, timeZone }: Props) {
         <ArrowLeft className="size-4" aria-hidden="true" /> All patients
       </Link>
       <PatientHeader patient={details} allergies={medical.allergies} />
-      <RecordTabs tabs={tabs} />
+      <RecordTabs tabs={tabs.filter((tab) => tab !== false)} />
     </div>
   );
 }

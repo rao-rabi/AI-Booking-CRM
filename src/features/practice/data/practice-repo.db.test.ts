@@ -42,7 +42,7 @@ describe('practice settings', () => {
   test('staff can read the team and treatments but change nothing', async () => {
     await inRollback(async (tx) => {
       const p = await createPractice(tx, 'Settings staff');
-      const staffId = await addMember(tx, p.workspaceId, 'staff');
+      const staffId = await addMember(tx, p.workspaceId, 'clinician');
 
       const [team, write, chargesSaved] = await withRls(tx, staffId, async (rls) => [
         await loadTeam(rls, p.workspaceId),

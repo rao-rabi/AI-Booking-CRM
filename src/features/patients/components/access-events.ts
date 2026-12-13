@@ -1,3 +1,4 @@
+import { ROLE_LABELS } from '@/shared/lib/security/permissions';
 import { clockTime, localDate, minuteOfDay } from '@/shared/lib/time/zoned';
 
 import type { AccessEntry } from '../data/medical-repo';
@@ -25,8 +26,7 @@ const RECORDS: Record<string, string> = {
 function who(entry: AccessEntry, viewerId: string): string {
   if (!entry.userId) return 'System';
   if (entry.userId === viewerId) return 'You';
-  if (entry.role === 'owner') return 'Practice owner';
-  return entry.role === 'staff' ? 'Team member' : 'Former team member';
+  return entry.role ? ROLE_LABELS[entry.role] : 'Former team member';
 }
 
 type Run = { newest: AccessEntry; oldest: AccessEntry; times: number };

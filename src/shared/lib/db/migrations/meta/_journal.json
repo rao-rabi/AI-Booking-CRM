@@ -134,6 +134,13 @@
       "when": 1797179609013,
       "tag": "0018_waiting_list",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797182519406,
+      "tag": "0019_staff_roles",
+      "breakpoints": true
     }
   ]
 }

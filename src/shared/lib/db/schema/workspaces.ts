@@ -33,7 +33,7 @@ export const workspaces = pgTable(
   ],
 );
 
-export const memberRole = pgEnum('member_role', ['owner', 'staff']);
+export const memberRole = pgEnum('member_role', ['owner', 'clinician', 'nurse', 'receptionist']);
 
 export const members = pgTable(
   'members',
