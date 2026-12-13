@@ -127,6 +127,13 @@
       "when": 1797178594982,
       "tag": "0017_patient_archive",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797179609013,
+      "tag": "0018_waiting_list",
+      "breakpoints": true
     }
   ]
 }
