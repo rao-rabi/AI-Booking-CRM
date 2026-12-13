@@ -4,7 +4,7 @@ import { ClinicianPhoto } from '@/shared/components/art/clinician-photo';
 import { Button } from '@/shared/components/ui/button';
 
 import type { Clinician } from '../data/practice-repo';
-import { summariseHours, todayLine, type Weekday } from '../data/weekly-hours';
+import { summariseHours, todayLine, type Weekday } from '@/shared/lib/time/weekly-hours';
 import { ClinicianDialog } from './clinician-dialog';
 import { ROLE_LABELS } from './role-labels';
 

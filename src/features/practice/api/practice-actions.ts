@@ -10,7 +10,7 @@ import { requireMember } from '@/shared/lib/security/require-member';
 
 import { loadTeam, saveClinician, saveNhsCharges, saveService } from '../data/practice-repo';
 import { clinicianSchema, nhsChargesSchema, serviceSchema } from '../data/practice-schemas';
-import { hoursFromForm, WEEKDAY_NAMES } from '../data/weekly-hours';
+import { hoursFromForm, WEEKDAY_NAMES } from '@/shared/lib/time/weekly-hours';
 import { managePractice, nextColour } from '../use-cases/manage-practice';
 
 export type PracticeResult = { ok: true } | { ok: false; message: string };

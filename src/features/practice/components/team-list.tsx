@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 
 import type { Clinician } from '../data/practice-repo';
-import type { Weekday } from '../data/weekly-hours';
+import type { Weekday } from '@/shared/lib/time/weekly-hours';
 import { ClinicianCard } from './clinician-card';
 import { ClinicianDialog } from './clinician-dialog';
 

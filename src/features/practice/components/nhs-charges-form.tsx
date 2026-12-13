@@ -7,7 +7,7 @@ import { useSave } from '@/shared/hooks/use-save';
 import { saveNhsChargesAction } from '../api/practice-actions';
 import { poundsField } from '../data/money';
 import type { NhsCharges } from '../data/practice-repo';
-import { Field } from './field';
+import { Field } from '@/shared/components/field';
 
 const BANDS = [
   { name: 'band1', label: 'Band 1' },

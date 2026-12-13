@@ -6,7 +6,7 @@ import { saveServiceAction } from '../api/practice-actions';
 import { poundsField } from '../data/money';
 import type { Service } from '../data/practice-repo';
 import { EditDialog } from './edit-dialog';
-import { Field } from './field';
+import { Field } from '@/shared/components/field';
 
 /** Add a treatment, or edit one: length, clean-up time after it, and private price. */
 export function ServiceDialog({ service, trigger }: { service?: Service; trigger: ReactNode }) {
