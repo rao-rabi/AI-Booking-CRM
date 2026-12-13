@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { cn } from 'cn';
 
-import { TREATMENT_ICONS, treatmentArt, type TreatmentArt } from '../data/images';
+import { TREATMENT_ICONS, treatmentArt, type TreatmentArt } from '@/shared/lib/art/practice-art';
 
 const STAND_INS: Record<TreatmentArt, LucideIcon> = {
   'check-up': Search,

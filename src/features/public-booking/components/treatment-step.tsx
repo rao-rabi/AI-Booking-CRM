@@ -2,7 +2,7 @@
 
 import type { PublicPractice } from '../data/public-practice-repo';
 import { ChoiceCard } from './choice-card';
-import { TreatmentIcon } from './treatment-icon';
+import { TreatmentIcon } from '@/shared/components/art/treatment-icon';
 
 const price = (pence: number) =>
   new Intl.NumberFormat('en-GB', {

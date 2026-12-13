@@ -4,7 +4,7 @@ import { Sparkles } from 'lucide-react';
 
 import type { PublicPractice } from '../data/public-practice-repo';
 import { ChoiceCard } from './choice-card';
-import { ClinicianPhoto } from './clinician-photo';
+import { ClinicianPhoto } from '@/shared/components/art/clinician-photo';
 
 const ROLE: Record<string, string> = {
   dentist: 'Dentist',

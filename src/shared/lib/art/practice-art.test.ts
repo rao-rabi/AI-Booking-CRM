@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { treatmentArt } from './images';
+import { treatmentArt } from './practice-art';
 
 describe('treatmentArt', () => {
   it.each([

@@ -1,6 +1,6 @@
 /**
- * Artwork for the public page. Each entry is null until its file is added under
- * public/images; the page shows a designed placeholder of the same shape meanwhile.
+ * Artwork for the public booking page and the practice pages. Each entry is null until its
+ * file is added under public/images; pages show a designed placeholder of the same shape.
  */
 export const HERO_IMAGE: string | null = '/images/book/hero.webp';
 

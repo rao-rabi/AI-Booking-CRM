@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import { cn } from 'cn';
 
-import { CLINICIAN_PHOTOS } from '../data/images';
+import { CLINICIAN_PHOTOS } from '@/shared/lib/art/practice-art';
 
 const initials = (name: string) =>
   name
