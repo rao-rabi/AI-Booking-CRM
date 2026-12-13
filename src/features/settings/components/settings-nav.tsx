@@ -11,7 +11,7 @@ import type { SettingsSection } from '../data/sections';
 export function SettingsNav({ sections }: { sections: SettingsSection[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Settings">
+    <nav aria-label="Settings" className="min-w-0">
       <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 md:mx-0 md:flex-col md:px-0">
         {sections.map((section) => {
           const active = pathname === section.href;

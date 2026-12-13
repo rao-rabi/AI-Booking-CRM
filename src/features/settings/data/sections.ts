@@ -3,6 +3,11 @@ export type SettingsSection = { href: string; label: string; description: string
 /** Every settings page, in menu order. Owner-only pages are read-only for everyone else. */
 export const SETTINGS_SECTIONS: SettingsSection[] = [
   {
+    href: '/settings/profile',
+    label: 'Your profile',
+    description: 'Your name as colleagues see it, and your password.',
+  },
+  {
     href: '/settings/practice',
     label: 'Practice',
     description: 'Your practice’s name, address and contact details, and online booking.',

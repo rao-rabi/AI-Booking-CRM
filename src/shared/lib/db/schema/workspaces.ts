@@ -55,6 +55,9 @@ export const members = pgTable(
       .notNull()
       .references(() => authUsers.id, { onDelete: 'cascade' }),
     role: memberRole('role').notNull(),
+    // How colleagues see this person, instead of their email address.
+    displayName: text('display_name'),
+    jobTitle: text('job_title'),
     createdAt: createdAt(),
   },
   (t) => [unique().on(t.workspaceId, t.userId)],
