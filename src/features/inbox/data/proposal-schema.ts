@@ -19,6 +19,9 @@ export const modelAnswerSchema = z.object({
     .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
     .nullable(),
   summary: z.string().max(200),
+  // Only as written in the message; a person checks them before adding a patient.
+  senderName: z.string().max(80).nullable(),
+  senderPhone: z.string().max(30).nullable(),
 });
 
 // The "$schema" marker is for validators, not the model: dropped to save tokens.
@@ -41,5 +44,6 @@ export const proposalSchema = z.object({
     })
     .nullable(),
   reply: z.string(),
+  sender: z.object({ name: z.string(), phone: z.string() }).nullable(),
 });
 export type Proposal = z.infer<typeof proposalSchema>;

@@ -2,7 +2,7 @@ import { AlertTriangle, Mail, Phone } from 'lucide-react';
 
 import type { Allergy } from '../data/medical-repo';
 import type { PatientDetails } from '../data/patient-repo';
-import { formatUkPhone } from '../data/uk-phone';
+import { formatUkPhone } from '@/shared/lib/validation/uk-phone';
 import { PatientTypeBadge } from './patient-type-badge';
 
 /** Who the patient is, with allergies called out before anything else. */

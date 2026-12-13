@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { toUkE164 } from './uk-phone-input';
+import { toUkE164 } from '@/shared/lib/validation/uk-phone';
 
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 

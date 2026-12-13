@@ -6,7 +6,7 @@ import { ukDate } from '@/shared/lib/time/format';
 import { localDate } from '@/shared/lib/time/zoned';
 
 import { PAGE_SIZE, type PatientRow } from '../data/patient-repo';
-import { formatUkPhone } from '../data/uk-phone';
+import { formatUkPhone } from '@/shared/lib/validation/uk-phone';
 import { PatientTypeBadge } from './patient-type-badge';
 
 type Props = { rows: PatientRow[]; total: number; q: string; page: number; timeZone: string };

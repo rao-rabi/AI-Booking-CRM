@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, isNull } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
 import { customers, messages, services, staff, workspaces } from '@/shared/lib/db/schema';
@@ -75,4 +75,17 @@ export async function closeMessage(
     // WhatsApp is simulated in the demo; email waits for the email service to be set up.
     status: message.channel === 'whatsapp' ? 'sent' : 'approved',
   });
+}
+
+/** Attaches an unmatched message to the patient a person chose. */
+export async function linkSender(
+  tx: Tx,
+  workspaceId: string,
+  messageId: string,
+  customerId: string,
+) {
+  await tx
+    .update(messages)
+    .set({ customerId })
+    .where(and(inbound(workspaceId), eq(messages.id, messageId), isNull(messages.customerId)));
 }

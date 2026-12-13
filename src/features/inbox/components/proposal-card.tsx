@@ -44,7 +44,7 @@ export function ProposalCard({ messageId, eventId, proposal, canReply }: Props) 
       ) : null}
       <div className="flex flex-col gap-1">
         <h3 className="text-xs font-medium text-muted-foreground">
-          {canReply ? 'Reply to send' : 'Reply (no patient matched, so it will not be sent)'}
+          {canReply ? 'Reply to send' : 'Reply (sent once the sender is added as a patient)'}
         </h3>
         <p className="rounded-lg border bg-card p-3 text-sm whitespace-pre-wrap">
           {proposal.reply}
@@ -53,7 +53,7 @@ export function ProposalCard({ messageId, eventId, proposal, canReply }: Props) 
       <div className="flex flex-wrap gap-2">
         <Button
           className="h-10"
-          disabled={pending}
+          disabled={pending || (booking !== null && !canReply)}
           onClick={() => save(() => acceptProposalAction(ids))}
         >
           Accept
@@ -68,9 +68,11 @@ export function ProposalCard({ messageId, eventId, proposal, canReply }: Props) 
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">
-        {booking
-          ? 'Accept books this appointment and saves the reply. Discard keeps the message for you to handle.'
-          : 'Accept saves the reply and closes the message. Discard keeps it for you to handle.'}
+        {booking && !canReply
+          ? 'Add the sender as a patient above, then accept to book.'
+          : booking
+            ? 'Accept books this appointment and saves the reply. Discard keeps the message for you to handle.'
+            : 'Accept saves the reply and closes the message. Discard keeps it for you to handle.'}
       </p>
       <FormStatus error={error} saved={false} />
     </section>
