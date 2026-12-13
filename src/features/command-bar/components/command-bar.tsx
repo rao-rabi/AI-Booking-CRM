@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from '@/shared/components/ui/dialog';
 import { usePatientSearch } from '@/shared/hooks/use-patient-search';
+import { askMolly } from '@/shared/lib/ai/ask-molly';
 import { formatUkPhone } from '@/shared/lib/validation/uk-phone';
 
 import { filterCommands } from '../data/commands';
@@ -22,8 +23,10 @@ import { CommandTrigger } from './command-trigger';
 
 const MIN_SEARCH = 2;
 const PATIENTS_SHOWN = 5;
+const MIN_QUESTION = 4;
+const ASK = 'ask-molly';
 
-/** Ask Molly: find a patient or jump to a task, from anywhere, without the mouse. */
+/** Search: find a patient, jump to a task or pass a question to Molly, without the mouse. */
 export function CommandBar() {
   const router = useRouter();
   const listId = useId();
@@ -53,13 +56,25 @@ export function CommandBar() {
       icon: c.id,
       group: 'Go to' as const,
     })),
+    ...(query.trim().length >= MIN_QUESTION
+      ? [
+          {
+            key: ASK,
+            label: `Ask Molly “${query.trim()}”`,
+            href: '',
+            icon: 'ask',
+            group: 'Ask Molly',
+          } as const,
+        ]
+      : []),
   ];
   const choose = (index: number) => {
     const result = results[index];
     if (!result) return;
     setOpen(false);
     setQuery('');
-    router.push(result.href);
+    if (result.key === ASK) askMolly(query.trim());
+    else router.push(result.href);
   };
   const { active, setActive, onKeyDown } = useActiveIndex(results.length, choose);
 
@@ -74,9 +89,9 @@ export function CommandBar() {
           <div className="flex items-center gap-3 border-b px-4 py-3">
             <Molly pose="think" still className="size-9 shrink-0" />
             <div className="min-w-0">
-              <DialogTitle className="text-sm">Ask Molly</DialogTitle>
+              <DialogTitle className="text-sm">Search</DialogTitle>
               <DialogDescription className="text-xs">
-                Find a patient, or jump straight to a task.
+                Find a patient, jump to a task, or ask Molly a question.
               </DialogDescription>
             </div>
           </div>

@@ -48,7 +48,8 @@ two working days.
 | Threat | Defence | Proof |
 |---|---|---|
 | Prompt injection through patient messages | Message text is wrapped and labelled as data. The model gets read-only tools and returns a proposal, which is checked with Zod. Nothing is written until a person clicks Accept. | `inbox/use-cases/propose-from-message.test.ts`: keeps an injection attempt inside the data wrapper and books nothing |
-| AI cost abuse | A daily budget per practice and a limit per person, a cap on input length and a small output cap. | `ai-budget.test.ts`; `propose-from-message.test.ts` |
+| AI cost abuse | A daily budget per practice and a limit per person, a cap on input length and a small output cap. | `shared/lib/ai/ai-budget.test.ts`; `propose-from-message.test.ts` |
+| Patient data sent to the AI, or Molly used to read or change records | Molly only works out what is being asked: the model gets the question and the list of treatment and clinician names, never patient records or results. Its answer must be one of a fixed set of read-only lookups (checked with Zod), which code runs as the signed-in person under RLS. Medical history still needs a clinical role, and opening a patient through Molly is logged like opening the record. The AI log stores the question's length, never its text or a patient's name. Suggestions need no AI call at all. | `assistant/use-cases/read-question.test.ts`: rejects a "delete" lookup, keeps an injection inside the wrapper, logs no name; `answer-question.test.ts`: reception gets no medical history |
 | Patient data leaking into error reports | Sentry stays off until a DSN is set (EU region). Bodies, cookies, query strings, database values, local variables and user details are never collected; each event is scrubbed again before it is sent. No session replay. | `monitoring/scrub.test.ts`; `sentry-options.test.ts`; `csp.test.ts`: Sentry is reachable only when switched on |
 
 ## Not built yet (known gaps)

@@ -7,6 +7,7 @@ import {
   MessagesSquare,
   Settings,
   Sparkle,
+  Sparkles,
   UserPlus,
   UserRound,
   UsersRound,
@@ -22,12 +23,13 @@ export type Result = {
   label: string;
   detail?: string;
   href: string;
-  icon: CommandIcon | 'patient';
-  group: 'Patients' | 'Go to';
+  icon: CommandIcon | 'patient' | 'ask';
+  group: 'Patients' | 'Go to' | 'Ask Molly';
 };
 
 const ICONS: Record<Result['icon'], LucideIcon> = {
   patient: UserRound,
+  ask: Sparkles,
   overview: Gauge,
   diary: CalendarClock,
   'new-booking': CalendarPlus,

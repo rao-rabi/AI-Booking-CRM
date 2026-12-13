@@ -12,7 +12,7 @@ test('Ctrl+K finds a patient and Enter opens their record', async ({ page }) => 
 
 test('a task by name opens the new appointment form', async ({ page }) => {
   await page.goto('/dashboard', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: /ask Molly/i }).click();
+  await page.getByRole('button', { name: /search patients and tasks/i }).click();
   await page.getByRole('combobox').fill('new appointment');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/schedule\?new=1/);

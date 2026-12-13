@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { MollyAssistant } from '@/features/assistant';
 import { signOutAction } from '@/features/auth';
 import { CommandBar } from '@/features/command-bar';
 import { Sidebar } from '@/shared/components/app-shell/sidebar';
@@ -25,8 +26,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           signOut={signOutAction}
           search={<CommandBar />}
         />
-        <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 md:py-8">{children}</main>
+        <main className="flex-1 px-4 py-6 pb-24 sm:px-6 md:px-8 md:py-8 md:pb-28">{children}</main>
       </div>
+      <MollyAssistant />
     </div>
   );
 }
