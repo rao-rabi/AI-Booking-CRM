@@ -4,12 +4,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from 'cn';
 
-const TONES = {
-  primary: 'bg-accent text-primary',
-  warning: 'bg-warning-soft text-warning',
-  success: 'bg-success-soft text-success',
-  danger: 'bg-destructive-soft text-destructive',
-} as const;
+import { TONES, type Tone } from './tones';
 
 type Props = {
   href: string;
@@ -19,7 +14,7 @@ type Props = {
   shortLabel?: string;
   count: number;
   icon: LucideIcon;
-  tone: keyof typeof TONES;
+  tone: Tone;
   className?: string;
   children?: ReactNode;
 };

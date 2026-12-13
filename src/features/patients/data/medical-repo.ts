@@ -1,7 +1,7 @@
 import { and, desc, eq } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
-import { allergies, medicalProfiles, recordAccessLog } from '@/shared/lib/db/schema';
+import { allergies, medicalProfiles, members, recordAccessLog } from '@/shared/lib/db/schema';
 
 export type MedicalProfile = {
   conditions: string;
@@ -14,10 +14,14 @@ export type Allergy = { id: string; substance: string; reaction: string; severit
 export type AccessEntry = {
   id: string;
   userId: string | null;
+  /** Null for the system, or for someone who has since left the practice. */
+  role: 'owner' | 'staff' | null;
   action: string;
   record: string;
   at: Date;
 };
+
+const ACCESS_LIMIT = 100;
 
 const EMPTY_PROFILE: MedicalProfile = {
   conditions: '',
@@ -56,14 +60,22 @@ export async function loadMedicalRecord(tx: Tx, workspaceId: string, customerId:
       .select({
         id: recordAccessLog.id,
         userId: recordAccessLog.userId,
+        role: members.role,
         action: recordAccessLog.action,
         record: recordAccessLog.record,
         at: recordAccessLog.at,
       })
       .from(recordAccessLog)
+      .leftJoin(
+        members,
+        and(
+          eq(members.workspaceId, recordAccessLog.workspaceId),
+          eq(members.userId, recordAccessLog.userId),
+        ),
+      )
       .where(mine(recordAccessLog))
       .orderBy(desc(recordAccessLog.at))
-      .limit(8),
+      .limit(ACCESS_LIMIT),
   ]);
   return {
     profile: profile ?? EMPTY_PROFILE,
