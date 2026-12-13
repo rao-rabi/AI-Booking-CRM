@@ -10,10 +10,10 @@ import { savePracticeDetailsAction } from '../api/practice-settings-actions';
 import type { PracticeSettings } from '../data/practice-details-repo';
 import { BookingFields } from './booking-fields';
 
-type Props = { practice: PracticeSettings; canEdit: boolean };
+type Props = { practice: PracticeSettings; bookingUrl: string | null; canEdit: boolean };
 
 /** Name, address and contact details, plus the public booking page. */
-export function PracticeDetailsForm({ practice, canEdit }: Props) {
+export function PracticeDetailsForm({ practice, bookingUrl, canEdit }: Props) {
   const { pending, error, saved, save } = useSave();
   const submit = (form: FormData) =>
     save(() => savePracticeDetailsAction(Object.fromEntries(form)));
@@ -86,7 +86,12 @@ export function PracticeDetailsForm({ practice, canEdit }: Props) {
           className="sm:col-span-2"
         />
       </fieldset>
-      <BookingFields slug={practice.slug} enabled={practice.bookingEnabled} disabled={!canEdit} />
+      <BookingFields
+        slug={practice.slug}
+        enabled={practice.bookingEnabled}
+        url={bookingUrl}
+        disabled={!canEdit}
+      />
       {canEdit ? (
         <div className="flex items-center gap-3">
           <Button type="submit" disabled={pending} className="h-10">

@@ -1,5 +1,6 @@
 export { getDashboard } from './api/get-dashboard';
 export { getSetupSteps } from './api/get-setup';
+export { BookingLinkPanel } from './components/booking-link-panel';
 export { InboxSnapshot } from './components/inbox-snapshot';
 export { InsightsOverview } from './components/insights-overview';
 export { MiniCalendar } from './components/mini-calendar';

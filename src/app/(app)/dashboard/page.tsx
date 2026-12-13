@@ -1,5 +1,6 @@
 import { DayOverview, getScheduleView, summariseDay } from '@/features/bookings';
 import {
+  BookingLinkPanel,
   getDashboard,
   InboxSnapshot,
   InsightsOverview,
@@ -13,6 +14,7 @@ import {
 import { requireMember } from '@/shared/lib/security/require-member';
 import { formatDate } from '@/shared/lib/time/format';
 import { minuteOfDay } from '@/shared/lib/time/zoned';
+import { bookingPageUrl } from '@/shared/lib/url/app-url';
 import { getWorkspaceSummary } from '@/shared/lib/workspace/summary';
 
 const greeting = (hour: number) =>
@@ -44,6 +46,9 @@ export default async function DashboardPage({ searchParams }: Props) {
         <RangeFilter days={days} />
       </section>
       {setup ? <SetupChecklist practiceName={workspace.name} steps={setup} /> : null}
+      {workspace.bookingSlug ? (
+        <BookingLinkPanel url={bookingPageUrl(workspace.bookingSlug)} />
+      ) : null}
       <InsightsOverview dashboard={view.dashboard} days={days} />
       <div className="grid gap-4 md:gap-6 lg:grid-cols-2 xl:grid-cols-3">
         <div className="lg:col-span-2 xl:col-span-1">

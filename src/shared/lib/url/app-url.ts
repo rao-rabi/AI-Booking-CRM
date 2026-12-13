@@ -13,3 +13,8 @@ export function appUrl(env: UrlEnv = process.env): string {
   if (env.NODE_ENV !== 'production') return 'http://localhost:3000';
   throw new Error('NEXT_PUBLIC_APP_URL is not set, so email links would go nowhere.');
 }
+
+/** The full address patients use to book online, for sharing on websites and social media. */
+export function bookingPageUrl(slug: string, env?: UrlEnv): string {
+  return `${appUrl(env)}/book/${slug}`;
+}

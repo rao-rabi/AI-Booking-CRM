@@ -5,10 +5,10 @@ import { getPracticeSettings, PracticeDetailsForm, SettingsPage } from '@/featur
 export const metadata: Metadata = { title: 'Practice settings' };
 
 export default async function PracticeSettingsPage() {
-  const { practice, canEdit } = await getPracticeSettings();
+  const { practice, bookingUrl, canEdit } = await getPracticeSettings();
   return (
     <SettingsPage href="/settings/practice" canEdit={canEdit}>
-      <PracticeDetailsForm practice={practice} canEdit={canEdit} />
+      <PracticeDetailsForm practice={practice} bookingUrl={bookingUrl} canEdit={canEdit} />
     </SettingsPage>
   );
 }

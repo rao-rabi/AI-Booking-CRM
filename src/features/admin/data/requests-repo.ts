@@ -1,8 +1,9 @@
-import { and, asc, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, like, or, sql } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
 import { accessRequests, members, workspaces } from '@/shared/lib/db/schema';
 import type { WeeklyHours } from '@/shared/lib/db/schema/columns';
+import { firstFreeSlug, slugFor } from '@/shared/lib/workspace/booking-slug';
 
 type RequestStatus = 'pending' | 'approved' | 'rejected';
 
@@ -60,11 +61,24 @@ export async function lockPending(tx: Tx, id: string): Promise<AccessRequest | n
   return row ?? null;
 }
 
-/** A new, empty practice with the applicant as its owner. */
+/** An address no other practice uses, so the booking page works from day one. */
+async function freeSlugFor(tx: Tx, name: string) {
+  const base = slugFor(name);
+  const taken = await tx
+    .select({ slug: workspaces.slug })
+    .from(workspaces)
+    .where(or(eq(workspaces.slug, base), like(workspaces.slug, `${base}-%`)));
+  return firstFreeSlug(
+    base,
+    taken.flatMap((row) => (row.slug ? [row.slug] : [])),
+  );
+}
+
+/** A new, empty practice with the applicant as its owner and a booking address. */
 export async function createPractice(tx: Tx, name: string, ownerId: string): Promise<string> {
   const [workspace] = await tx
     .insert(workspaces)
-    .values({ name, openingHours: STARTER_HOURS })
+    .values({ name, openingHours: STARTER_HOURS, slug: await freeSlugFor(tx, name) })
     .returning({ id: workspaces.id });
   await tx.insert(members).values({ workspaceId: workspace!.id, userId: ownerId, role: 'owner' });
   return workspace!.id;
