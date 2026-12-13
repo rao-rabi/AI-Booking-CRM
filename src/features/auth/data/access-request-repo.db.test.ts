@@ -65,14 +65,14 @@ describe('access requests', () => {
 
   test('a platform admin sees every request', async () => {
     await inRollback(async (tx) => {
-      await applicant(tx, 'Amira');
-      await applicant(tx, 'Ben');
+      const amira = await applicant(tx, 'Amira');
+      const ben = await applicant(tx, 'Ben');
       const admin = await applicant(tx, 'Admin');
       await tx.insert(platformAdmins).values({ userId: admin });
 
       const visible = await withRls(tx, admin, (rls) => rls.select().from(accessRequests));
 
-      expect(visible).toHaveLength(3);
+      expect(visible.map((r) => r.userId)).toEqual(expect.arrayContaining([amira, ben, admin]));
     });
   });
 });

@@ -2,6 +2,9 @@
 
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { after } from 'next/server';
+
+import { notifyNewRequest } from '@/features/admin';
 
 import { getDb } from '@/shared/lib/db/db';
 import { serverEnv } from '@/shared/lib/env';
@@ -64,7 +67,10 @@ export async function signUpAction(_state: SignUpState, form: FormData): Promise
         counter: getAttemptCounter(),
         passesBotCheck: () => verifyTurnstile(data.turnstileToken, ip),
         createAccount,
-        saveRequest: (request) => insertAccessRequest(getDb(), request),
+        saveRequest: async (request) => {
+          await insertAccessRequest(getDb(), request);
+          after(() => notifyNewRequest(request));
+        },
         logEvent: logSecurityEvent,
       },
     );

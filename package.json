@@ -26,6 +26,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx scripts/db-seed.ts",
     "db:reset-demo": "tsx scripts/db-seed.ts",
+    "admin:grant": "tsx scripts/grant-admin.ts",
     "prepare": "husky"
   },
   "dependencies": {
