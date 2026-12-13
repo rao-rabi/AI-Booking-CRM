@@ -4,17 +4,18 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 import { suggestSlotForMember } from '@/features/bookings';
+import { aiLimits, withinBudget } from '@/shared/lib/ai/ai-budget';
+import { aiUsage } from '@/shared/lib/ai/ai-usage';
 import { callModel } from '@/shared/lib/ai/model-client';
 import { getDb } from '@/shared/lib/db/db';
 import { withRls } from '@/shared/lib/db/rls';
 import { requireMember } from '@/shared/lib/security/require-member';
 import { formatDate } from '@/shared/lib/time/format';
-import { localDate, zonedTime } from '@/shared/lib/time/zoned';
+import { localDate } from '@/shared/lib/time/zoned';
 import { getWorkspaceSummary } from '@/shared/lib/workspace/summary';
 
-import { countAiCalls, findPendingProposal, logInboxEvent } from '../data/ai-event-repo';
+import { findPendingProposal, logInboxEvent } from '../data/ai-event-repo';
 import { loadMessage, loadPracticeContext } from '../data/inbox-repo';
-import { aiLimits, withinBudget } from '../use-cases/ai-budget';
 import { proposeFromMessage } from '../use-cases/propose-from-message';
 
 type Result = { ok: true } | { ok: false; message: string };
@@ -26,7 +27,6 @@ const FALLBACK = {
   invalid: "The AI couldn't read this message reliably. Please handle it yourself.",
 } as const;
 const MISSING = 'That message could not be found. Refresh and try again.';
-const HOUR_MS = 60 * 60 * 1000;
 
 /** Asks the AI for a proposal on one message. Writes only the AI log, never a booking. */
 export async function suggestAction(raw: unknown): Promise<Result> {
@@ -41,13 +41,12 @@ export async function suggestAction(raw: unknown): Promise<Result> {
   const loaded = await withRls(db, member.userId, async (tx) => {
     const message = await loadMessage(tx, member.workspaceId, messageId.data);
     if (!message || message.status !== 'received') return null;
-    const [existing, context, practiceToday, userLastHour] = await Promise.all([
+    const [existing, context, used] = await Promise.all([
       findPendingProposal(tx, member.workspaceId, message.id),
       loadPracticeContext(tx, member.workspaceId),
-      countAiCalls(tx, member.workspaceId, zonedTime(today, '00:00', timeZone)),
-      countAiCalls(tx, member.workspaceId, new Date(now.getTime() - HOUR_MS), member.userId),
+      aiUsage(tx, member, today, timeZone, now),
     ]);
-    return { message, existing, context, used: { practiceToday, userLastHour } };
+    return { message, existing, context, used };
   });
   if (!loaded) return { ok: false, message: MISSING };
   if (loaded.existing) return { ok: true };

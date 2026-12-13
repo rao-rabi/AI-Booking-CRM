@@ -6,7 +6,9 @@ import { messages } from '@/shared/lib/db/schema';
 import { addMember, createPractice, type Practice } from '@/shared/lib/db/testing/fixtures';
 import { errorCode, inRollback, type Tx } from '@/shared/lib/db/testing/test-db';
 
-import { countAiCalls, findPendingProposal, logInboxEvent, recordDecision } from './ai-event-repo';
+import { countAiCalls } from '@/shared/lib/ai/ai-usage';
+
+import { findPendingProposal, logInboxEvent, recordDecision } from './ai-event-repo';
 import { closeMessage, listWaiting, loadMessage } from './inbox-repo';
 
 async function receive(tx: Tx, p: Practice) {

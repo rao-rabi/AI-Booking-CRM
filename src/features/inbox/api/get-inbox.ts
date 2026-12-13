@@ -4,10 +4,11 @@ import { requireMember } from '@/shared/lib/security/require-member';
 
 import { localDate, zonedTime } from '@/shared/lib/time/zoned';
 
-import { countAiCalls, findPendingProposal } from '../data/ai-event-repo';
+import { findPendingProposal } from '../data/ai-event-repo';
 import { listWaiting, loadMessage } from '../data/inbox-repo';
 import { proposalSchema } from '../data/proposal-schema';
-import { aiLimits } from '../use-cases/ai-budget';
+import { aiLimits } from '@/shared/lib/ai/ai-budget';
+import { countAiCalls } from '@/shared/lib/ai/ai-usage';
 import { detectUrgency, urgentFirst } from '../use-cases/detect-urgency';
 
 /**
