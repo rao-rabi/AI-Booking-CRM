@@ -35,7 +35,7 @@ const entry = (userId: string, messageId: string) => ({
   decision: 'pending' as const,
 });
 
-describe('AI Inbox data', () => {
+describe('Inbox data', () => {
   test('logs the call without the message text, then closes the message with a reply', async () => {
     await inRollback(async (tx) => {
       const p = await createPractice(tx, 'Inbox flow');

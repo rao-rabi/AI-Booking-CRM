@@ -162,8 +162,8 @@ tooth_chart_entries, treatment_records, record_access_log (append-only).
 Calm and clinical, with an identity of its own: a dark teal sidebar, white cards on a cool
 light background, one teal accent, soft borders, generous spacing. Reference designs are for
 inspiration only: never copy another product's layout, naming, colours or illustrations.
-- Layout: dark left sidebar (Front desk: Overview, Schedule, Patients, AI Inbox; Practice:
-  Services, Team; Settings; the practice name at the foot) and a top bar with page title,
+- Layout: dark left sidebar (Front desk: Overview, Diary, Patients, Inbox; Practice:
+  Treatments, Team; Settings; the practice name at the foot) and a top bar with page title,
   patient search, a "+" create menu and the user menu.
 - Mobile first: every screen works from 360 px wide. The sidebar becomes a slide-out menu,
   tables become stacked cards, dialogs go full width, tap targets are at least 40 px.

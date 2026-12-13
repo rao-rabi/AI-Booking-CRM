@@ -63,7 +63,7 @@ export function DayOverview({ summary, schedule }: Props) {
         href="/schedule?view=day"
         className="flex h-11 items-center justify-center gap-1.5 border-t text-sm font-medium text-primary outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        Open today&apos;s schedule <ArrowRight className="size-4" aria-hidden="true" />
+        Open today&apos;s diary <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </Card>
   );

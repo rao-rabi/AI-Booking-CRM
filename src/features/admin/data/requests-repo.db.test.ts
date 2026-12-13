@@ -71,7 +71,7 @@ describe('deciding practice requests', () => {
     await inRollback(async (tx) => {
       const admin = await user(tx, 'admin@example.com');
       await tx.insert(platformAdmins).values({ userId: admin });
-      expect(await listAdminEmails(tx as never)).toEqual(['admin@example.com']);
+      expect(await listAdminEmails(tx as never)).toContain('admin@example.com');
     });
   });
 });

@@ -17,7 +17,7 @@ export function ServicesOverview({ services, nhsCharges, canEdit }: Props) {
     <div className="flex flex-col gap-4 md:gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="sr-only">Services</h2>
+          <h2 className="sr-only">Treatments</h2>
           <p className="text-sm text-muted-foreground">
             {canEdit
               ? 'Treatments patients can book.'

@@ -31,7 +31,7 @@ export function ScheduleToolbar({ mode, focus, dates, today, staff, onNew }: Pro
   const href = (date: string, view = mode) => scheduleHref({ view, date, staff });
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div role="tablist" aria-label="Schedule view" className="flex rounded-lg border bg-card p-1">
+      <div role="tablist" aria-label="Diary view" className="flex rounded-lg border bg-card p-1">
         {(['week', 'day'] as const).map((view) => (
           <Link
             key={view}
