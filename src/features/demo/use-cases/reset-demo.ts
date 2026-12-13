@@ -25,6 +25,7 @@ import {
 } from '../data/medical';
 import { INBOUND_MESSAGES, SENT_MESSAGES } from '../data/messages';
 import { CUSTOMERS, DEMO_WORKSPACE_ID, PRACTICE, SERVICES, STAFF } from '../data/practice';
+import { planLapsed, withMissed } from './plan-patients';
 import { planHistory, planWeek } from './plan-week';
 
 /**
@@ -32,7 +33,7 @@ import { planHistory, planWeek } from './plan-week';
  * see a half-reset demo. Runs with the server connection: it is a system job.
  */
 export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ bookings: number }> {
-  const week = [...planHistory(now), ...planWeek(now)];
+  const week = withMissed([...planLapsed(now), ...planHistory(now), ...planWeek(now)], now);
 
   await db.transaction(async (tx) => {
     // Deleting the workspace cascades to everything in it.

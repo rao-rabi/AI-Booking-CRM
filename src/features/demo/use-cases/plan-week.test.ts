@@ -62,7 +62,7 @@ describe('planWeek', () => {
 describe('planHistory', () => {
   const history = planHistory(WEDNESDAY_NOON);
 
-  test('covers the twelve weeks before the demo week, all in the past', () => {
+  test('covers the 26 weeks before the demo week, all in the past', () => {
     expect(history.length).toBeGreaterThan(26 * 30);
     expect(history.every((b) => b.endsAt < new Date('2026-06-01T00:00:00Z'))).toBe(true);
     expect(history.every((b) => b.startsAt >= new Date('2025-12-01T00:00:00Z'))).toBe(true);

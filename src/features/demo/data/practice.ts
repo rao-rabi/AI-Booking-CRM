@@ -117,6 +117,10 @@ export const CUSTOMERS = NAMES.map((name, i) => ({
   id: id(301 + i),
   name,
   joinedDaysAgo: i < 25 ? 400 + i * 7 : (40 - i) * 6 + 1,
+  // A few long-standing patients who haven't been in for months: the recall list.
+  lapsed: i < 25 && i % 6 === 3,
+  // Two who failed to attend their last appointment and haven't rebooked: the FTA call list.
+  missedLast: i === 12 || i === 30,
   phone: `+447700900${String(101 + i).padStart(3, '0')}`,
   email: `${name.toLowerCase().replace(' ', '.')}@example.com`,
 }));
