@@ -53,3 +53,13 @@ export function summariseHours(hours: WeeklyHours): string[] {
     return `${label} ${time}`;
   });
 }
+
+/** "Working today, 08:30–17:30" or "Off today", for a clinician's card. */
+export function todayLine(hours: WeeklyHours, today: Weekday): { working: boolean; text: string } {
+  const shifts = hours[today] ?? [];
+  if (shifts.length === 0) return { working: false, text: 'Off today' };
+  return {
+    working: true,
+    text: `Working today, ${shifts.map((s) => `${s.opens}–${s.closes}`).join(', ')}`,
+  };
+}
