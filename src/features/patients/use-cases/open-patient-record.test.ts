@@ -10,6 +10,7 @@ const details = {
   patientType: 'nhs' as const,
   dateOfBirth: null,
   nhsNumber: null,
+  recallMonths: null,
   createdAt: new Date(),
 };
 

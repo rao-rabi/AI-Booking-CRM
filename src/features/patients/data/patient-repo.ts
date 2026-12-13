@@ -21,6 +21,7 @@ export type PatientRow = {
 export type PatientDetails = Pick<PatientRow, 'id' | 'name' | 'phone' | 'email' | 'patientType'> & {
   dateOfBirth: string | null;
   nhsNumber: string | null;
+  recallMonths: number | null;
   createdAt: Date;
 };
 
@@ -38,6 +39,7 @@ export async function loadPatientDetails(
       patientType: customers.patientType,
       dateOfBirth: customers.dateOfBirth,
       nhsNumber: customers.nhsNumber,
+      recallMonths: customers.recallMonths,
       createdAt: customers.createdAt,
     })
     .from(customers)
@@ -45,7 +47,10 @@ export async function loadPatientDetails(
   return row ?? null;
 }
 
-export type DetailsChange = Pick<PatientDetails, 'patientType' | 'dateOfBirth' | 'nhsNumber'>;
+export type DetailsChange = Pick<
+  PatientDetails,
+  'patientType' | 'dateOfBirth' | 'nhsNumber' | 'recallMonths'
+>;
 
 export async function saveDetails(tx: Tx, workspaceId: string, id: string, change: DetailsChange) {
   const updated = await tx

@@ -1,0 +1,2 @@
+ALTER TABLE "customers" ADD COLUMN "recall_months" smallint;--> statement-breakpoint
+ALTER TABLE "customers" ADD CONSTRAINT "customers_recall_months_range" CHECK ("customers"."recall_months" between 3 and 24);

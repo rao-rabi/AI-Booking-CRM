@@ -1,6 +1,6 @@
 import { sql, type SQL } from 'drizzle-orm';
 
-/** Months after the last attended visit before a patient is due a routine check-up. */
+/** The practice default: months after the last attended visit before a routine check-up. */
 export const RECALL_MONTHS = 6;
 
 export const PATIENT_VIEWS = ['all', 'recall', 'upcoming', 'missed'] as const;
@@ -23,10 +23,14 @@ const lastOutcomeSql = sql`(select b.status from bookings b
 
 const upcomingSql = sql`${nextVisitSql} is not null`;
 
-/** Last seen over the recall interval ago, with nothing booked. */
-export const dueRecallSql = sql`(${lastVisitSql} < now() - make_interval(months => ${sql.raw(
-  String(RECALL_MONTHS),
-)}) and ${nextVisitSql} is null)`;
+/** The patient's own recall interval, or the practice default when the clinician set none. */
+const recallMonthsSql = sql`coalesce("customers"."recall_months", ${sql.raw(String(RECALL_MONTHS))})`;
+
+/** When the next routine check-up falls due: the last attended visit plus the interval. */
+const recallDueSql = sql<Date | null>`(${lastVisitSql} + make_interval(months => ${recallMonthsSql}))`;
+
+/** Past their recall date, with nothing booked. */
+export const dueRecallSql = sql`(${recallDueSql} < now() and ${nextVisitSql} is null)`;
 
 /** Failed to attend their last appointment and not rebooked since: the front desk's call list. */
 export const missedSql = sql`(${lastOutcomeSql} = 'no_show' and ${nextVisitSql} is null)`;

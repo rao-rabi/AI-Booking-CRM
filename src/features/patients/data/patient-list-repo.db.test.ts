@@ -11,10 +11,16 @@ const DAY = 86_400_000;
 type Status = 'completed' | 'no_show' | 'confirmed';
 let hour = 0;
 
-async function addPatient(tx: Tx, p: Practice, name: string, visits: [number, Status][]) {
+async function addPatient(
+  tx: Tx,
+  p: Practice,
+  name: string,
+  visits: [number, Status][],
+  recallMonths?: number,
+) {
   const [patient] = await tx
     .insert(customers)
-    .values({ workspaceId: p.workspaceId, name, email: `${name}@example.com` })
+    .values({ workspaceId: p.workspaceId, name, email: `${name}@example.com`, recallMonths })
     .returning();
   for (const [daysFromNow, status] of visits) {
     // Whole days plus a fresh hour each time, so no two appointments overlap.
@@ -67,6 +73,17 @@ describe('patient lists', () => {
 
       const summary = await loadPatientSummary(tx, p.workspaceId, 'Europe/London');
       expect(summary.views).toEqual({ all: 5, recall: 1, upcoming: 1, missed: 1 });
+    });
+  });
+
+  test('the clinician’s recall interval for a patient beats the practice default', async () => {
+    await inRollback(async (tx) => {
+      const p = await createPractice(tx, 'Intervals');
+      await addPatient(tx, p, 'Gum care', [[-120, 'completed']], 3);
+      await addPatient(tx, p, 'Healthy', [[-240, 'completed']], 12);
+      await addPatient(tx, p, 'Default', [[-120, 'completed']]);
+      const due = await listPatients(tx, p.workspaceId, query({ view: 'recall' }));
+      expect(due.rows.map((r) => r.name)).toEqual(['Gum care']);
     });
   });
 

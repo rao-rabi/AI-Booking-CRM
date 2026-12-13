@@ -1,7 +1,6 @@
 import { CalendarCheck, CalendarClock, PhoneMissed, UsersRound } from 'lucide-react';
 
 import type { PatientView } from '../data/patient-filters';
-import { RECALL_MONTHS } from '../data/patient-filters';
 import type { ListQuery } from '../data/patient-list-repo';
 import type { PatientSummary } from '../data/patient-summary-repo';
 import { listHref } from './list-href';
@@ -11,7 +10,7 @@ import { TypeMix } from './type-mix';
 type Props = { summary: PatientSummary; query: ListQuery };
 
 const HINTS: Record<Exclude<PatientView, 'all'>, string> = {
-  recall: `Last seen over ${RECALL_MONTHS} months ago`,
+  recall: 'Past their recall date',
   upcoming: 'Have an appointment ahead',
   missed: 'Failed to attend, not rebooked',
 };

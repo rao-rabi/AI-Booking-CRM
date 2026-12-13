@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { toUkE164 } from '@/shared/lib/validation/uk-phone';
 
 import { normaliseNhsNumber } from './nhs-number';
+import { RECALL_CHOICES } from './recall-choices';
 import { CONDITIONS, isAdultTooth } from './tooth-chart';
 
 const patientId = z.uuid();
@@ -29,6 +30,9 @@ export const detailsSchema = z.object({
       message: 'That NHS number is not valid. Check the 10 digits.',
     })
     .transform((v) => (v.trim() === '' ? null : normaliseNhsNumber(v))),
+  recallMonths: z
+    .union([z.literal(''), z.enum(RECALL_CHOICES.map(String))])
+    .transform((v) => (v === '' ? null : Number(v))),
 });
 
 export const profileSchema = z.object({

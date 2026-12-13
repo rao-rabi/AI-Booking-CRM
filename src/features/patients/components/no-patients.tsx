@@ -2,13 +2,13 @@ import Link from 'next/link';
 
 import { Molly } from '@/shared/components/molly/molly';
 
-import { RECALL_MONTHS, type PatientView } from '../data/patient-filters';
+import type { PatientView } from '../data/patient-filters';
 import type { ListQuery } from '../data/patient-list-repo';
 import { listHref } from './list-href';
 
 const ALL_CLEAR: Record<PatientView, string> = {
   all: 'No patients yet. Add your first one to start booking.',
-  recall: `Nobody is due for recall: everyone has been seen in the last ${RECALL_MONTHS} months or is booked in.`,
+  recall: 'Nobody is past their recall date: everyone is booked in or not yet due.',
   upcoming: 'Nobody has an appointment ahead yet.',
   missed: 'No missed appointments waiting to be rebooked.',
 };
