@@ -22,6 +22,7 @@ two working days.
 | Sign-up bots and spam | Bot check (Turnstile), a hidden honeypot field, at most 5 sign-ups per IP per hour and 3 per email per day. If the email is already registered, the answer is the same as for a new one. | `auth/use-cases/sign-up.test.ts` |
 | A new account reaching patient data before approval | An account with no practice is sent to `/pending`. A practice exists only after a platform admin approves the request. Applicants can read their own request and nothing else. | `require-member.test.ts`; `access-request-repo.db.test.ts` *(db)*; `decide-request.test.ts` |
 | Approving a request twice, or approving one already turned down | The request row is locked while the decision is made, and only a pending request can be decided. | `decide-request.test.ts`; `admin/data/requests-repo.db.test.ts` *(db)* |
+| Abuse of the shared demo | "Try the demo" signs in with credentials kept on the server, at most 20 times per IP per hour (logged when blocked). The sandbox holds made-up patients only and `pnpm db:reset-demo` restores it every night. | `demo/use-cases/enter-demo.test.ts` |
 | Ordinary users finding the admin area | `/admin` answers 404 unless the user is listed in `platform_admins`. Users cannot add themselves to that list. | `access-request-repo.db.test.ts` *(db)*: cannot insert into `platform_admins` |
 
 ### Practice and patient data

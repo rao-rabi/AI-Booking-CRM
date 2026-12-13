@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { SignUpForm } from '@/features/auth';
+import { demoCredentials, TryDemoButton } from '@/features/demo';
 import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
 import { getSessionUser } from '@/shared/lib/security/require-member';
 import { turnstileSiteKey } from '@/shared/lib/security/turnstile';
@@ -31,6 +32,11 @@ export default async function SignUpPage() {
               Tell us who you are. We review every practice before it goes live.
             </p>
             <SignUpForm siteKey={turnstileSiteKey()} />
+            {demoCredentials() ? (
+              <div className="mt-6">
+                <TryDemoButton label="Not sure yet? Try the demo first" />
+              </div>
+            ) : null}
             <p className="mt-8 text-sm text-muted-foreground">
               Already have an account?{' '}
               <Link

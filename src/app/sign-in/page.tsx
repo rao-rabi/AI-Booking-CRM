@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { SignInForm } from '@/features/auth';
+import { demoCredentials, TryDemoButton } from '@/features/demo';
 import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
 
 import { BrandPanel } from './brand-panel';
@@ -11,6 +12,8 @@ export const metadata: Metadata = { title: `Sign in · ${PRODUCT_NAME}` };
 
 const NOTICES: Record<string, string> = {
   link: 'That link has expired or was already used. Sign in to carry on.',
+  'demo-busy': 'The demo has had a lot of visits from here. Please try again in an hour.',
+  'demo-unavailable': 'The demo practice is not available right now. Please try again later.',
 };
 
 type Props = { searchParams: Promise<{ next?: string; error?: string }> };
@@ -33,6 +36,7 @@ export default async function SignInPage({ searchParams }: Props) {
               Welcome back. Pick up where your team left off.
             </p>
             <SignInForm next={next} notice={error ? NOTICES[error] : undefined} />
+            {demoCredentials() ? <DemoChoice /> : null}
             <p className="mt-6 text-sm text-muted-foreground">
               New practice?{' '}
               <Link
@@ -51,5 +55,19 @@ export default async function SignInPage({ searchParams }: Props) {
       </section>
       <BrandPanel />
     </main>
+  );
+}
+
+function DemoChoice() {
+  return (
+    <div className="mt-6 flex flex-col gap-3">
+      <p className="flex items-center gap-3 text-xs text-muted-foreground uppercase before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+        or
+      </p>
+      <TryDemoButton />
+      <p className="text-center text-xs text-muted-foreground">
+        A sample practice with made-up patients, reset every night.
+      </p>
+    </div>
   );
 }

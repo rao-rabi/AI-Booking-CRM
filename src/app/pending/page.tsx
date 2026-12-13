@@ -1,6 +1,7 @@
 import { LogOut } from 'lucide-react';
 import type { Metadata } from 'next';
 
+import { DemoInvite, demoCredentials } from '@/features/demo';
 import { getAccessStatus, NoRequest, signOutAction, WaitingRoom } from '@/features/auth';
 import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
 import { Button } from '@/shared/components/ui/button';
@@ -25,6 +26,7 @@ export default async function PendingPage() {
       </header>
       <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
         {request ? <WaitingRoom request={request} /> : <NoRequest />}
+        {request?.status === 'pending' && demoCredentials() ? <DemoInvite /> : null}
       </main>
     </div>
   );
