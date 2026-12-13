@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { serverEnv } from '@/shared/lib/env';
 import { getAttemptCounter } from '@/shared/lib/security/attempt-counter';
 import { getClientIp } from '@/shared/lib/security/client-ip';
+import { sentryOrigin } from '@/shared/lib/monitoring/sentry-options';
 import { buildCsp, createNonce } from '@/shared/lib/security/csp';
 import { hashIdentifier } from '@/shared/lib/security/hash';
 import { checkBodySize, checkOrigin } from '@/shared/lib/security/request-guards';
@@ -25,7 +26,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const nonce = createNonce();
-  const csp = buildCsp(nonce, process.env.NODE_ENV === 'development');
+  const csp = buildCsp(nonce, process.env.NODE_ENV === 'development', sentryOrigin());
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
   requestHeaders.set('Content-Security-Policy', csp);

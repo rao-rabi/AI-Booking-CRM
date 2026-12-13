@@ -23,6 +23,13 @@ describe('buildCsp', () => {
   test('allows eval only in development', () => {
     expect(directive(buildCsp('abc', true), 'script-src')).toContain("'unsafe-eval'");
   });
+
+  test('lets error reports reach Sentry only when it is switched on', () => {
+    expect(directive(buildCsp('abc', false), 'connect-src')).toBe("connect-src 'self'");
+    expect(directive(buildCsp('abc', false, 'https://o1.ingest.de.sentry.io'), 'connect-src')).toBe(
+      "connect-src 'self' https://o1.ingest.de.sentry.io",
+    );
+  });
 });
 
 test('createNonce is different every time', () => {

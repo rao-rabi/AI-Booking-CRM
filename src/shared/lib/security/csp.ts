@@ -8,7 +8,7 @@ export function createNonce(): string {
  * Scripts run only with this request's nonce: no 'unsafe-inline' for scripts.
  * Style attributes are allowed because drag and drop positions items with them.
  */
-export function buildCsp(nonce: string, isDev: boolean): string {
+export function buildCsp(nonce: string, isDev: boolean, reportTo: string | null = null): string {
   return [
     "default-src 'self'",
     // Cloudflare Turnstile, the bot check on the public booking page, runs in a frame.
@@ -18,7 +18,8 @@ export function buildCsp(nonce: string, isDev: boolean): string {
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    // Error reports go straight to Sentry when it is switched on.
+    `connect-src 'self'${reportTo ? ` ${reportTo}` : ''}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

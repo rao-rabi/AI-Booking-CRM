@@ -48,6 +48,7 @@ two working days.
 |---|---|---|
 | Prompt injection through patient messages | Message text is wrapped and labelled as data. The model gets read-only tools and returns a proposal, which is checked with Zod. Nothing is written until a person clicks Accept. | `inbox/use-cases/propose-from-message.test.ts`: keeps an injection attempt inside the data wrapper and books nothing |
 | AI cost abuse | A daily budget per practice and a limit per person, a cap on input length and a small output cap. | `ai-budget.test.ts`; `propose-from-message.test.ts` |
+| Patient data leaking into error reports | Sentry stays off until a DSN is set (EU region). Bodies, cookies, query strings, database values, local variables and user details are never collected; each event is scrubbed again before it is sent. No session replay. | `monitoring/scrub.test.ts`; `sentry-options.test.ts`; `csp.test.ts`: Sentry is reachable only when switched on |
 
 ## Not built yet (known gaps)
 
