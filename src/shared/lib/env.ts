@@ -7,6 +7,9 @@ const serverEnvSchema = z.object({
   IP_HASH_SALT: z.string().min(32, 'IP_HASH_SALT must be at least 32 characters'),
   UPSTASH_REDIS_REST_URL: z.url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+  // The names Vercel's Upstash integration uses; it keeps them in step if the token rotates.
+  KV_REST_API_URL: z.url().optional(),
+  KV_REST_API_TOKEN: z.string().min(1).optional(),
 });
 
 type ServerEnv = z.infer<typeof serverEnvSchema>;

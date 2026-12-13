@@ -40,11 +40,26 @@ export function createRedisCounter(redis: Redis): AttemptCounter {
   };
 }
 
+type RedisEnv = {
+  UPSTASH_REDIS_REST_URL?: string;
+  UPSTASH_REDIS_REST_TOKEN?: string;
+  KV_REST_API_URL?: string;
+  KV_REST_API_TOKEN?: string;
+};
+
+/** Upstash's own names first, then the ones Vercel's integration sets. */
+export function redisCredentials(env: RedisEnv) {
+  return {
+    url: env.UPSTASH_REDIS_REST_URL ?? env.KV_REST_API_URL,
+    token: env.UPSTASH_REDIS_REST_TOKEN ?? env.KV_REST_API_TOKEN,
+  };
+}
+
 let counter: AttemptCounter | undefined;
 
 export function getAttemptCounter(): AttemptCounter {
   if (counter) return counter;
-  const { UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token } = serverEnv();
+  const { url, token } = redisCredentials(serverEnv());
   if (url && token) {
     counter = createRedisCounter(new Redis({ url, token }));
   } else if (process.env.VERCEL) {

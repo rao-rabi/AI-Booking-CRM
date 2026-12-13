@@ -1,7 +1,7 @@
 import type { Redis } from '@upstash/redis';
 import { describe, expect, test, vi } from 'vitest';
 
-import { createMemoryCounter, createRedisCounter } from './attempt-counter';
+import { createMemoryCounter, createRedisCounter, redisCredentials } from './attempt-counter';
 
 describe('memory counter', () => {
   test('counts within a window and resets after it', async () => {
@@ -42,5 +42,25 @@ describe('redis counter', () => {
     const redis = { get: vi.fn(async () => null) } as unknown as Redis;
 
     expect(await createRedisCounter(redis).count('missing')).toBe(0);
+  });
+});
+
+describe('redisCredentials', () => {
+  test("reads Vercel's integration names when Upstash's own are missing", () => {
+    expect(redisCredentials({ KV_REST_API_URL: 'https://kv', KV_REST_API_TOKEN: 't' })).toEqual({
+      url: 'https://kv',
+      token: 't',
+    });
+  });
+
+  test("prefers Upstash's own names when both are set", () => {
+    expect(
+      redisCredentials({
+        UPSTASH_REDIS_REST_URL: 'https://own',
+        UPSTASH_REDIS_REST_TOKEN: 'own',
+        KV_REST_API_URL: 'https://kv',
+        KV_REST_API_TOKEN: 'kv',
+      }),
+    ).toEqual({ url: 'https://own', token: 'own' });
   });
 });
