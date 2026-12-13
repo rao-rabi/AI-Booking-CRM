@@ -20,7 +20,7 @@ export async function loadSetupProgress(tx: Tx, workspaceId: string): Promise<Se
       clinicians: countIn('staff', workspaceId),
       treatments: countIn('services', workspaceId),
       patients: countIn('customers', workspaceId),
-      bookingPage: sql<boolean>`${workspaces.slug} is not null`,
+      bookingPage: sql<boolean>`${workspaces.slug} is not null and ${workspaces.bookingEnabled}`,
     })
     .from(workspaces)
     .where(eq(workspaces.id, workspaceId));

@@ -141,6 +141,13 @@
       "when": 1797182519406,
       "tag": "0019_staff_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797190210992,
+      "tag": "0020_practice_details",
+      "breakpoints": true
     }
   ]
 }

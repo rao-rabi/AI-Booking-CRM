@@ -39,15 +39,15 @@ describe('practice accent', () => {
     });
   });
 
-  test('an owner can change only the accent, and only to a preset', async () => {
+  test('an owner cannot change locked columns, nor pick a colour outside the presets', async () => {
     await inRollback(async (tx) => {
       const practice = await createPractice(tx, 'Accent limits');
       const ownerId = await addMember(tx, practice.workspaceId, 'owner');
 
-      const rename = await withRls(tx, ownerId, (rls) =>
+      const timezone = await withRls(tx, ownerId, (rls) =>
         errorCode(rls, (sp) =>
           sp.execute(
-            sql`update workspaces set name = 'Hijacked' where id = ${practice.workspaceId}`,
+            sql`update workspaces set timezone = 'America/New_York' where id = ${practice.workspaceId}`,
           ),
         ),
       );
@@ -57,7 +57,7 @@ describe('practice accent', () => {
         ),
       );
 
-      expect(rename).toBe('42501');
+      expect(timezone).toBe('42501');
       expect(freeColour).toBe('23514');
     });
   });
