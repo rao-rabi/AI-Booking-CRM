@@ -1,4 +1,5 @@
 import type { Email } from '@/shared/lib/email/send-email';
+import { appUrl } from '@/shared/lib/url/app-url';
 import { ukDate } from '@/shared/lib/time/format';
 
 import type { PublicPractice } from './public-practice-repo';
@@ -12,7 +13,7 @@ export function confirmationEmail(
 ): Email {
   const treatment = practice.treatments.find((item) => item.id === request.serviceId);
   const clinician = practice.clinicians.find((item) => item.id === request.staffId);
-  const link = `${process.env.NEXT_PUBLIC_APP_URL ?? ''}/book/confirm?token=${token}`;
+  const link = `${appUrl()}/book/confirm?token=${token}`;
   return {
     to: request.email,
     subject: `Confirm your appointment at ${practice.name}`,

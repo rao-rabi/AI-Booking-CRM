@@ -14,6 +14,7 @@ import { hashIdentifier } from '@/shared/lib/security/hash';
 import { logSecurityEvent } from '@/shared/lib/security/security-events';
 import { verifyTurnstile } from '@/shared/lib/security/turnstile';
 import { createSupabaseServerClient } from '@/shared/lib/supabase/server';
+import { appUrl } from '@/shared/lib/url/app-url';
 
 import { insertAccessRequest } from '../data/access-request-repo';
 import { signUpSchema, type SignUpState } from '../data/sign-up-schema';
@@ -44,7 +45,7 @@ export async function signUpAction(_state: SignUpState, form: FormData): Promise
     const { data: created, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL ?? ''}/auth/confirm` },
+      options: { emailRedirectTo: `${appUrl()}/auth/confirm` },
     });
     if (error?.code === 'user_already_exists' || error?.code === 'email_exists') return 'exists';
     if (error?.code === 'weak_password') return 'weak';

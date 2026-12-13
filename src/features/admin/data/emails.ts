@@ -1,8 +1,8 @@
 import type { Email } from '@/shared/lib/email/send-email';
+import { appUrl } from '@/shared/lib/url/app-url';
 
 type Applicant = { fullName: string; practiceName: string; email: string };
 
-const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? '';
 const firstName = (fullName: string) => fullName.trim().split(/\s+/)[0] ?? fullName;
 
 /** To the applicant: their practice is ready. */
