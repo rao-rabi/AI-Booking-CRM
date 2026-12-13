@@ -22,6 +22,7 @@ export const requireMember = cache(async (): Promise<SignedInMember> => {
   if (!user) redirect('/sign-in');
 
   const member = await findMembership(user.userId);
-  if (!member) redirect('/sign-in?error=no-workspace');
+  // Signed in without a practice: their request is still waiting, or there is none.
+  if (!member) redirect('/pending');
   return { ...member, email: user.email };
 });

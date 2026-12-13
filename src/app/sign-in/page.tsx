@@ -1,5 +1,6 @@
 import { ShieldCheck } from 'lucide-react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { SignInForm } from '@/features/auth';
 import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
@@ -9,7 +10,7 @@ import { BrandPanel } from './brand-panel';
 export const metadata: Metadata = { title: `Sign in · ${PRODUCT_NAME}` };
 
 const NOTICES: Record<string, string> = {
-  'no-workspace': 'This account is not a member of any practice.',
+  link: 'That link has expired or was already used. Sign in to carry on.',
 };
 
 type Props = { searchParams: Promise<{ next?: string; error?: string }> };
@@ -32,6 +33,15 @@ export default async function SignInPage({ searchParams }: Props) {
               Welcome back. Pick up where your team left off.
             </p>
             <SignInForm next={next} notice={error ? NOTICES[error] : undefined} />
+            <p className="mt-6 text-sm text-muted-foreground">
+              New practice?{' '}
+              <Link
+                href="/sign-up"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Request access
+              </Link>
+            </p>
             <p className="mt-8 flex items-center gap-2 text-xs text-muted-foreground">
               <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden="true" />
               Protected by rate limiting and encrypted sessions

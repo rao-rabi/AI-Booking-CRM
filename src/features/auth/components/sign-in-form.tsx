@@ -4,11 +4,11 @@ import { AlertCircle, Loader2, Mail } from 'lucide-react';
 import { useActionState } from 'react';
 
 import { Button } from '@/shared/components/ui/button';
-import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 
 import { signInAction } from '../api/sign-in-action';
 import type { SignInState } from '../data/sign-in-schema';
+import { IconField } from './icon-field';
 import { PasswordInput } from './password-input';
 
 const initialState: SignInState = { error: null, email: '' };
@@ -20,27 +20,19 @@ export function SignInForm({ next, notice }: { next?: string; notice?: string })
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
       {next ? <input type="hidden" name="next" value={next} /> : null}
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="email">Email</Label>
-        <div className="relative">
-          <Mail
-            className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            defaultValue={state.email}
-            key={state.email}
-            autoComplete="email"
-            placeholder="you@practice.co.uk"
-            required
-            maxLength={254}
-            className="h-11 pl-9"
-          />
-        </div>
-      </div>
+      <IconField
+        id="email"
+        label="Email"
+        icon={Mail}
+        name="email"
+        type="email"
+        defaultValue={state.email}
+        key={state.email}
+        autoComplete="email"
+        placeholder="you@practice.co.uk"
+        required
+        maxLength={254}
+      />
       <div className="flex flex-col gap-2">
         <Label htmlFor="password">Password</Label>
         <PasswordInput id="password" />

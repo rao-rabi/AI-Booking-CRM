@@ -6,3 +6,4 @@ export * from './idempotency';
 export * from './messages';
 export * from './workspaces';
 export * from './medical';
+export * from './access';
