@@ -16,7 +16,7 @@ export function InboxHero({ waiting, aiLeft, practice, timeZone }: Props) {
       className="relative overflow-hidden rounded-3xl border bg-linear-to-br from-accent via-card to-ai-soft px-5 py-6 sm:px-8"
     >
       <div className="flex flex-col items-center gap-4 text-center md:flex-row md:text-left">
-        <MollyStage className="size-36 shrink-0 sm:size-44" />
+        <MollyStage pose={waiting > 0 ? 'wave' : 'sleep'} className="size-36 shrink-0 sm:size-44" />
         <div className="flex flex-col gap-3">
           <h1
             id="inbox-greeting"

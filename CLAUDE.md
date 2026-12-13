@@ -171,7 +171,8 @@ inspiration only: never copy another product's layout, naming, colours or illust
 - Status badges: success green (confirmed, done), warning amber (pending), destructive red.
 - AI suggestions are violet (`ai` token) with an "AI suggested" badge and Accept / Discard.
 - Molly, a tooth character (`src/shared/components/molly`), is the face of the AI: she reads,
-  points at suggestions and sleeps when there is nothing to do. Drawn SVG until a pose's image exists.
+  points at suggestions and sleeps when there is nothing to do. One image per pose in
+  `public/images/molly`; new poses use the same prompt so she always looks the same.
   Nothing the AI proposes looks confirmed until a person accepts it.
 - Sign-in: form on the left, dark brand panel on the right showing the message-to-proposal flow.
 
