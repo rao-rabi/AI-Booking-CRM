@@ -1,4 +1,5 @@
 import {
+  BellRing,
   CalendarClock,
   Gauge,
   type LucideIcon,
@@ -18,6 +19,7 @@ export const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
       { href: '/dashboard', label: 'Overview', icon: Gauge },
       { href: '/schedule', label: 'Diary', icon: CalendarClock },
       { href: '/patients', label: 'Patients', icon: UserRound },
+      { href: '/recalls', label: 'Recalls', icon: BellRing },
       { href: '/inbox', label: 'Inbox', icon: MessagesSquare, badgeKey: 'inbox' },
     ],
   },

@@ -11,6 +11,8 @@ import { PATIENT_VIEWS } from '../data/patient-filters';
 import { listPatients, PATIENT_SORTS } from '../data/patient-list-repo';
 import { loadPatientDetails } from '../data/patient-repo';
 import { loadPatientSummary } from '../data/patient-summary-repo';
+import { listRecalls } from '../data/recall-repo';
+import { groupRecalls } from '../use-cases/group-recalls';
 import { openPatientRecord } from '../use-cases/open-patient-record';
 
 const listParams = z.object({
@@ -54,4 +56,11 @@ export async function getPatientRecord(id: string) {
     }),
   );
   return record && { ...record, viewerId: member.userId };
+}
+
+/** Patients due a check-up now or soon, grouped by how urgent the call is. */
+export async function getRecalls() {
+  const member = await requireMember();
+  const rows = await withRls(getDb(), member.userId, (tx) => listRecalls(tx, member.workspaceId));
+  return groupRecalls(rows, new Date());
 }

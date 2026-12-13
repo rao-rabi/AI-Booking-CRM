@@ -27,7 +27,7 @@ const upcomingSql = sql`${nextVisitSql} is not null`;
 const recallMonthsSql = sql`coalesce("customers"."recall_months", ${sql.raw(String(RECALL_MONTHS))})`;
 
 /** When the next routine check-up falls due: the last attended visit plus the interval. */
-const recallDueSql = sql<Date | null>`(${lastVisitSql} + make_interval(months => ${recallMonthsSql}))`;
+export const recallDueSql = sql<Date | null>`(${lastVisitSql} + make_interval(months => ${recallMonthsSql}))`;
 
 /** Past their recall date, with nothing booked. */
 export const dueRecallSql = sql`(${recallDueSql} < now() and ${nextVisitSql} is null)`;
