@@ -23,7 +23,7 @@ export type Appearance = { theme: Theme; density: Density; accent: Accent };
 /** Cookie values are untrusted: anything unexpected falls back to the default. */
 export function parsePreferences(theme: unknown, density: unknown) {
   return {
-    theme: z.enum(THEMES).catch('light').parse(theme),
+    theme: z.enum(THEMES).catch('dark').parse(theme),
     density: z.enum(DENSITIES).catch('comfortable').parse(density),
   };
 }

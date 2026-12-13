@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, jsonb, pgEnum, pgTable, text, unique, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, jsonb, pgEnum, pgTable, text, unique, uuid } from 'drizzle-orm/pg-core';
 import { authUsers } from 'drizzle-orm/supabase';
 
 import { createdAt, id, type WeeklyHours } from './columns';
@@ -22,6 +22,15 @@ export const workspaces = pgTable(
     openingHours: jsonb('opening_hours').$type<WeeklyHours>().notNull(),
     accent: text('accent').$type<Accent>().notNull().default('teal'),
     nhsCharges: jsonb('nhs_charges').$type<NhsCharges>(),
+    // Contact details, shown to patients on the booking page and in emails.
+    addressLine1: text('address_line1'),
+    addressLine2: text('address_line2'),
+    town: text('town'),
+    postcode: text('postcode'),
+    phone: text('phone'),
+    email: text('email'),
+    website: text('website'),
+    bookingEnabled: boolean('booking_enabled').notNull().default(true),
     createdAt: createdAt(),
   },
   (t) => [
@@ -46,6 +55,9 @@ export const members = pgTable(
       .notNull()
       .references(() => authUsers.id, { onDelete: 'cascade' }),
     role: memberRole('role').notNull(),
+    // How colleagues see this person, instead of their email address.
+    displayName: text('display_name'),
+    jobTitle: text('job_title'),
     createdAt: createdAt(),
   },
   (t) => [unique().on(t.workspaceId, t.userId)],

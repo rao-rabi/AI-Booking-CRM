@@ -9,7 +9,7 @@ import { Label } from '@/shared/components/ui/label';
 import { signInAction } from '../api/sign-in-action';
 import type { SignInState } from '../data/sign-in-schema';
 import { IconField } from './icon-field';
-import { PasswordInput } from './password-input';
+import { PasswordInput } from '@/shared/components/password-input';
 
 const initialState: SignInState = { error: null, email: '' };
 

@@ -30,7 +30,7 @@ export function setupSteps(progress: SetupProgress): SetupStep[] {
       id: 'booking',
       title: 'Turn on online booking',
       text: 'Give patients a link to book themselves, any time.',
-      href: '/settings',
+      href: '/settings/practice',
       done: progress.bookingPage,
     },
   ];

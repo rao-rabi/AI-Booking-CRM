@@ -1,4 +1,4 @@
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 
 import { getDb } from '@/shared/lib/db/db';
 import { services, staff, workspaces } from '@/shared/lib/db/schema';
@@ -9,7 +9,8 @@ export async function loadPublicPractice(slug: string) {
   const [practice] = await db
     .select({ id: workspaces.id, name: workspaces.name, timeZone: workspaces.timezone })
     .from(workspaces)
-    .where(eq(workspaces.slug, slug));
+    // A practice that has switched online booking off has no public page at all.
+    .where(and(eq(workspaces.slug, slug), eq(workspaces.bookingEnabled, true)));
   if (!practice) return null;
   const [treatments, clinicians] = await Promise.all([
     db

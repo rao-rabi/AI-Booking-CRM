@@ -3,12 +3,12 @@
 import type { ReactNode } from 'react';
 
 import { Label } from '@/shared/components/ui/label';
+import { WeeklyHoursFields } from '@/shared/components/weekly-hours-fields';
 
 import { saveClinicianAction } from '../api/practice-actions';
 import type { Clinician } from '../data/practice-repo';
-import { WEEKDAY_NAMES, WEEKDAYS } from '../data/weekly-hours';
 import { EditDialog } from './edit-dialog';
-import { Field } from './field';
+import { Field } from '@/shared/components/field';
 import { ROLE_LABELS } from './role-labels';
 
 const SELECT =
@@ -63,31 +63,11 @@ export function ClinicianDialog({
           placeholder="123456"
         />
       </div>
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-medium">Working hours</legend>
-        {WEEKDAYS.map((day) => {
-          const shift = clinician?.workingHours[day]?.[0];
-          return (
-            <div key={day} className="grid grid-cols-[6rem_1fr_1fr] items-center gap-2">
-              <span className="text-sm">{WEEKDAY_NAMES[day]}</span>
-              <input
-                type="time"
-                name={`${day}Opens`}
-                aria-label={`${WEEKDAY_NAMES[day]} starts`}
-                defaultValue={shift?.opens ?? ''}
-                className={SELECT}
-              />
-              <input
-                type="time"
-                name={`${day}Closes`}
-                aria-label={`${WEEKDAY_NAMES[day]} finishes`}
-                defaultValue={shift?.closes ?? ''}
-                className={SELECT}
-              />
-            </div>
-          );
-        })}
-      </fieldset>
+      <WeeklyHoursFields
+        legend="Working hours"
+        hours={clinician?.workingHours}
+        labels={{ start: 'starts', end: 'finishes' }}
+      />
     </EditDialog>
   );
 }

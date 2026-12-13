@@ -20,7 +20,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <Sidebar practice={practice} badges={badges} state={sidebar} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
-          user={{ email: member.email, role: member.role }}
+          user={{ email: member.email, name: member.displayName ?? null, role: member.role }}
           practice={practice}
           badges={badges}
           signOut={signOutAction}

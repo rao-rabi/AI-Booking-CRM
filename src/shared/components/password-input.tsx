@@ -7,6 +7,7 @@ import { Input } from '@/shared/components/ui/input';
 
 type Props = {
   id: string;
+  name?: string;
   /** "new-password" on sign-up, so browsers offer to generate a strong one. */
   autoComplete?: 'current-password' | 'new-password';
   onChange?: (value: string) => void;
@@ -15,6 +16,7 @@ type Props = {
 
 export function PasswordInput({
   id,
+  name = 'password',
   autoComplete = 'current-password',
   onChange,
   describedBy,
@@ -28,7 +30,7 @@ export function PasswordInput({
       />
       <Input
         id={id}
-        name="password"
+        name={name}
         type={visible ? 'text' : 'password'}
         autoComplete={autoComplete}
         aria-describedby={describedBy}

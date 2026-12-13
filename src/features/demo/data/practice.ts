@@ -12,6 +12,12 @@ export const PRACTICE = {
   name: 'Riverside Dental Practice',
   slug: 'riverside-dental',
   timezone: 'Europe/London',
+  // Ofcom's drama range and example.com: realistic, but nobody real is reached.
+  addressLine1: '14 Riverside Walk',
+  town: 'Bristol',
+  postcode: 'BS1 5DB',
+  phone: '+441174960123',
+  email: 'hello@riverside-dental.example.com',
   // England's NHS charges from April 2025, as a practice would enter them.
   nhsCharges: { band1: 2740, band2: 7530, band3: 32670, urgent: 2740 },
   openingHours: {
