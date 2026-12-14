@@ -1,6 +1,7 @@
 import { CalendarCheck, LockKeyhole, Sparkles } from 'lucide-react';
 
-import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
+import { Logo } from '@/shared/components/brand/logo';
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 
 import { ProposalPreview } from './proposal-preview';
 

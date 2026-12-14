@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import type { BookingPageData } from '../api/get-booking-page';
 import { BookingFlow } from './booking-flow';
 import { Hero } from './hero';
@@ -17,8 +18,8 @@ export function BookingPage(data: BookingPageData) {
         />
       </main>
       <footer className="mx-auto mt-10 max-w-6xl px-5 text-center text-xs text-muted-foreground">
-        {data.practice.name} · Booking by Dentora · Appointment messages only; reply STOP to opt out
-        of anything else.
+        {data.practice.name} · Booking by {PRODUCT_NAME} · Appointment messages only; reply STOP to
+        opt out of anything else.
       </footer>
     </div>
   );

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
 import { getInviteView, InvitePanel } from '@/features/auth';
-import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
+import { Logo } from '@/shared/components/brand/logo';
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { Card } from '@/shared/components/ui/card';
 
 // The link is a key: keep it out of search engines and other sites' logs.

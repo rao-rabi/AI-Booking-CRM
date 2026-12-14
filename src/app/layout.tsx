@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 
 import { readAppearance } from '@/features/settings';
 import { readSidebarState } from '@/shared/components/app-shell/sidebar-state';
-import { PRODUCT_NAME } from '@/shared/components/brand/logo';
 import { StyleNonce } from '@/shared/components/style-nonce';
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 
 import { fontVariables } from './fonts';
 import './globals.css';

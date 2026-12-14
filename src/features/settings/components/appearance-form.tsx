@@ -1,5 +1,6 @@
 'use client';
 
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { useState, useTransition } from 'react';
 
 import { Card } from '@/shared/components/ui/card';
@@ -52,7 +53,9 @@ export function AppearanceForm({ appearance, canChangeAccent }: Props) {
       <Card className="gap-6 p-4 md:p-6">
         <div>
           <h3 className="font-semibold">Your view</h3>
-          <p className="text-sm text-muted-foreground">Only changes how Dentora looks for you.</p>
+          <p className="text-sm text-muted-foreground">
+            Only changes how {PRODUCT_NAME} looks for you.
+          </p>
         </div>
         <OptionCards
           legend="Theme"

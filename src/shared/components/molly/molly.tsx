@@ -12,7 +12,7 @@ type Props = {
   still?: boolean;
 };
 
-/** Molly, the face of Dentora's AI: a friendly molar in a mint scarf. */
+/** Molly, the face of Adnexium Dental CRM's AI: a friendly molar in a mint scarf. */
 export function Molly({ pose, label, className, still = false }: Props) {
   return (
     <span className={cn('inline-block', !still && 'animate-float', className)}>

@@ -1,4 +1,4 @@
-# Dentora: the AI front desk for dental practices
+# Adnexium Dental CRM: the AI front desk for dental practices
 
 A CRM for dental practices, built to be sold: appointments, patients and their medical records,
 staff, and messages, with AI doing the busywork. The demo is seeded as a small UK practice.
@@ -158,7 +158,7 @@ tooth_chart_entries, treatment_records, record_access_log (append-only).
   consent (PECR). Every patient message offers a way to opt out of non-essential contact.
 - **Accessibility:** WCAG 2.2 AA (the Equality Act applies to patient-facing pages).
 
-## Design: Dentora's own identity
+## Design: Adnexium Dental CRM's own identity
 Calm and clinical, with an identity of its own: a dark teal sidebar, white cards on a cool
 light background, one teal accent, soft borders, generous spacing. Reference designs are for
 inspiration only: never copy another product's layout, naming, colours or illustrations.

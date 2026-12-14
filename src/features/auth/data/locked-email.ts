@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import type { Email } from '@/shared/lib/email/send-email';
 import { appUrl } from '@/shared/lib/url/app-url';
 
@@ -5,7 +6,7 @@ import { appUrl } from '@/shared/lib/url/app-url';
 export function lockedEmail(to: string): Email {
   return {
     to,
-    subject: 'We paused sign-ins to your Dentora account',
+    subject: `We paused sign-ins to your ${PRODUCT_NAME} account`,
     text: [
       'Hello,',
       '',
@@ -14,7 +15,7 @@ export function lockedEmail(to: string): Email {
       'If it was you, wait a little and try again. If it was not, nobody got in, but please tell the practice owner and choose a new, longer password when you next sign in:',
       `${appUrl()}/sign-in`,
       '',
-      'The Dentora team',
+      `The ${PRODUCT_NAME} team`,
     ].join('\n'),
   };
 }

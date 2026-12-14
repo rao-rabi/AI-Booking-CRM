@@ -4,8 +4,8 @@ import { appUrl, bookingPageUrl } from './app-url';
 
 describe('appUrl', () => {
   it('uses the configured address without a trailing slash', () => {
-    expect(appUrl({ NEXT_PUBLIC_APP_URL: 'https://dentora.example/' })).toBe(
-      'https://dentora.example',
+    expect(appUrl({ NEXT_PUBLIC_APP_URL: 'https://adnexium.example/' })).toBe(
+      'https://adnexium.example',
     );
   });
 
@@ -27,14 +27,14 @@ describe('appUrl', () => {
   });
 
   it('rejects an address that is not a URL', () => {
-    expect(() => appUrl({ NEXT_PUBLIC_APP_URL: 'dentora' })).toThrow();
+    expect(() => appUrl({ NEXT_PUBLIC_APP_URL: 'adnexium' })).toThrow();
   });
 });
 
 describe('bookingPageUrl', () => {
   it('builds the full public booking address', () => {
-    expect(bookingPageUrl('fsd-dentals', { NEXT_PUBLIC_APP_URL: 'https://dentora.example' })).toBe(
-      'https://dentora.example/book/fsd-dentals',
+    expect(bookingPageUrl('fsd-dentals', { NEXT_PUBLIC_APP_URL: 'https://adnexium.example' })).toBe(
+      'https://adnexium.example/book/fsd-dentals',
     );
   });
 });

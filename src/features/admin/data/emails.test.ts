@@ -12,7 +12,7 @@ describe('access request emails', () => {
   test('approval greets by first name and links to sign in', () => {
     const email = approvedEmail(amira);
     expect(email.to).toBe('amira@example.com');
-    expect(email.subject).toBe('Harbour Dental is ready on Dentora');
+    expect(email.subject).toBe('Harbour Dental is ready on Adnexium Dental CRM');
     expect(email.text).toMatch(/^Hi Amira,/);
     expect(email.text).toContain('/sign-in');
   });

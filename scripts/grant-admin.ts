@@ -1,4 +1,4 @@
-// Makes an existing account a Dentora platform admin, who approves new practices.
+// Makes an existing account a Adnexium Dental CRM platform admin, who approves new practices.
 // Usage: pnpm admin:grant someone@example.com
 import { existsSync } from 'node:fs';
 

@@ -15,7 +15,7 @@ import { IconField } from './icon-field';
 import { PasswordInput } from '@/shared/components/password-input';
 import { StrengthMeter } from './strength-meter';
 
-/** Asks for a practice account. Approval comes later, from Dentora. */
+/** Asks for a practice account. Approval comes later, from Adnexium Dental CRM. */
 export function SignUpForm({ siteKey }: { siteKey: string }) {
   const [state, action, pending] = useActionState(signUpAction, {} satisfies SignUpState);
   const [password, setPassword] = useState('');
