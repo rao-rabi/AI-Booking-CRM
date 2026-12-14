@@ -16,7 +16,7 @@ export type MessageEntry = {
   id: string;
   at: Date;
   direction: 'inbound' | 'outbound';
-  channel: 'email' | 'whatsapp';
+  channel: 'email' | 'whatsapp' | 'web';
   preview: string;
 };
 

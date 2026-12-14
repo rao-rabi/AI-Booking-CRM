@@ -1,6 +1,7 @@
 import type { BookingPageData } from '../api/get-booking-page';
 import { BookingFlow } from './booking-flow';
 import { Hero } from './hero';
+import { MessagePractice } from './message-practice';
 
 /** The practice's public booking page: hero, then the booking card overlapping it. */
 export function BookingPage(data: BookingPageData) {
@@ -9,6 +10,11 @@ export function BookingPage(data: BookingPageData) {
       <Hero practice={data.practice} />
       <main className="px-3 sm:px-6">
         <BookingFlow {...data} />
+        <MessagePractice
+          slug={data.slug}
+          siteKey={data.siteKey}
+          practiceName={data.practice.name}
+        />
       </main>
       <footer className="mx-auto mt-10 max-w-6xl px-5 text-center text-xs text-muted-foreground">
         {data.practice.name} · Booking by Dentora · Appointment messages only; reply STOP to opt out

@@ -39,6 +39,7 @@ two working days.
 | Threat | Defence | Proof |
 |---|---|---|
 | Public booking abuse | Bot check and honeypot. At most 3 requests per day per phone and per email. At most 2 unconfirmed bookings per patient, each held for 15 minutes until confirmed from the email link. | `public-booking/use-cases/request-booking.test.ts`; `confirm-pending.db.test.ts` *(db)* |
+| Inbox flooding or impersonation from the website form | Bot check and honeypot. At most 3 messages per day per email and 10 per IP. Messages are labelled "Website form" because the sender is unverified; replies go to the email already on the patient's record, never to the address typed, and Molly can only suggest. | `public-booking/use-cases/send-practice-message.test.ts`; `inbox/data/reply-repo.db.test.ts` *(db)* |
 | Floods and oversized requests | Per-route limits in `src/proxy.ts`. Bodies are capped at 16 KB. Writes are accepted only from our own origin. | `route-limits.test.ts`; `request-guards.test.ts` |
 | Script injection and clickjacking | A CSP with a fresh nonce on every request, `X-Frame-Options: DENY`, HSTS, `nosniff` and a referrer policy. User and AI text is never rendered as HTML. | `csp.test.ts` |
 | Open redirects after sign-in | The `next` parameter must be a path on this site. | `request-identity.test.ts`: keeps a same-site path |

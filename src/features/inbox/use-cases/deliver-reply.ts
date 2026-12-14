@@ -11,7 +11,7 @@ type Deps = {
 export type DeliveryOutcome = 'sent' | 'failed' | 'not_sent';
 
 /** Builds the email from the approved text. A service message, so it says how to opt out. */
-export function replyEmail(reply: QueuedReply & { to: string }): Email {
+function replyEmail(reply: QueuedReply & { to: string }): Email {
   return {
     to: reply.to,
     subject: `A reply from ${reply.practiceName}`,

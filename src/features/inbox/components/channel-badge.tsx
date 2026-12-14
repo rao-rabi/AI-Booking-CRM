@@ -1,18 +1,23 @@
-import { Mail, MessageCircle } from 'lucide-react';
+import { Globe, Mail, MessageCircle } from 'lucide-react';
 
 import { Badge } from '@/shared/components/ui/badge';
 
-/** WhatsApp is simulated in the demo, and the label says so. */
-export function ChannelBadge({ channel }: { channel: 'email' | 'whatsapp' }) {
-  return channel === 'email' ? (
+type Channel = 'email' | 'whatsapp' | 'web';
+
+const CHANNELS = {
+  email: { Icon: Mail, label: 'Email' },
+  // Sent from the public booking page, so the sender's identity is not verified.
+  web: { Icon: Globe, label: 'Website form' },
+  // WhatsApp is simulated in the demo, and the label says so.
+  whatsapp: { Icon: MessageCircle, label: 'WhatsApp (simulated)' },
+} satisfies Record<Channel, unknown>;
+
+export function ChannelBadge({ channel }: { channel: Channel }) {
+  const { Icon, label } = CHANNELS[channel];
+  return (
     <Badge variant="muted">
-      <Mail aria-hidden="true" />
-      Email
-    </Badge>
-  ) : (
-    <Badge variant="muted">
-      <MessageCircle aria-hidden="true" />
-      WhatsApp (simulated)
+      <Icon aria-hidden="true" />
+      {label}
     </Badge>
   );
 }
