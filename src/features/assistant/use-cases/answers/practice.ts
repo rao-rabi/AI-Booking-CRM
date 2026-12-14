@@ -19,6 +19,7 @@ const METRICS: Record<StatQuestion['metric'], string> = {
   new_patients: 'New patients',
   cancellations: 'Cancellations',
   missed: 'Failed to attend (FTA)',
+  revenue: 'Estimated revenue',
 };
 
 export async function patientListAnswer(q: ListQuestion, lookups: Lookups): Promise<Answer> {
@@ -41,14 +42,26 @@ export async function patientListAnswer(q: ListQuestion, lookups: Lookups): Prom
   };
 }
 
+const pounds = new Intl.NumberFormat('en-GB', {
+  style: 'currency',
+  currency: 'GBP',
+});
+
 export async function statAnswer(q: StatQuestion, lookups: Lookups): Promise<Answer> {
   const { from, days } = resolvePeriod(q.period, lookups.today);
-  const value = await lookups.count(q.metric, from, days);
+  const value =
+    q.metric === 'revenue'
+      ? pounds.format((await lookups.revenuePence(from, days)) / 100)
+      : (await lookups.count(q.metric, from, days)).toLocaleString('en-GB');
   return {
     kind: 'stat',
     title: METRICS[q.metric],
-    value: value.toLocaleString('en-GB'),
+    value,
     detail: rangeLabel(from, days, lookups.today, addDays(from, days - 1)),
+    note:
+      q.metric === 'revenue'
+        ? 'Based on completed appointments at treatment list prices. This figure does not show payments received.'
+        : undefined,
     link: { href: '/dashboard', label: 'Open the Overview' },
   };
 }

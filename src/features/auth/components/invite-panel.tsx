@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import Link from 'next/link';
 
 import { Button } from '@/shared/components/ui/button';
@@ -22,7 +23,7 @@ export function InvitePanel({ token, view }: Props) {
         <div className="flex flex-col gap-6">
           <InviteAccountForm token={token} email={view.email} />
           <p className="text-sm text-muted-foreground">
-            Already have a Dentora account with this email?{' '}
+            Already have an {PRODUCT_NAME} account with this email?{' '}
             <Link href={signIn} className={LINK}>
               Sign in to join
             </Link>

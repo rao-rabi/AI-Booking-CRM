@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import type { Email } from '@/shared/lib/email/send-email';
 import { ROLE_LABELS, type MemberRole } from '@/shared/lib/security/permissions';
 
@@ -13,18 +14,18 @@ export function inviteEmail(invite: {
 }): Email {
   return {
     to: invite.to,
-    subject: `Join ${invite.practiceName} on Dentora`,
+    subject: `Join ${invite.practiceName} on ${PRODUCT_NAME}`,
     text: [
       'Hello,',
       '',
-      `${invite.inviter} has invited you to join ${invite.practiceName} on Dentora as ${ROLE_LABELS[invite.role].toLowerCase()}.`,
+      `${invite.inviter} has invited you to join ${invite.practiceName} on ${PRODUCT_NAME} as ${ROLE_LABELS[invite.role].toLowerCase()}.`,
       '',
       `Open this link within ${INVITE_DAYS} days to sign in or create your account:`,
       invite.link,
       '',
       "If you weren't expecting this, you can ignore this email.",
       '',
-      'The Dentora team',
+      `The ${PRODUCT_NAME} team`,
     ].join('\n'),
   };
 }

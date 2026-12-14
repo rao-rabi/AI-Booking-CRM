@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 
 import { SignUpForm } from '@/features/auth';
 import { demoCredentials, TryDemoButton } from '@/features/demo';
-import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
+import { Logo } from '@/shared/components/brand/logo';
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { getSessionUser } from '@/shared/lib/security/require-member';
 import { turnstileSiteKey } from '@/shared/lib/security/turnstile';
 

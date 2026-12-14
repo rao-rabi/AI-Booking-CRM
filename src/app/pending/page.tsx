@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 
 import { DemoInvite, demoCredentials } from '@/features/demo';
 import { getAccessStatus, NoRequest, signOutAction, WaitingRoom } from '@/features/auth';
-import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
+import { Logo } from '@/shared/components/brand/logo';
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { Button } from '@/shared/components/ui/button';
 
 export const metadata: Metadata = { title: `Your request · ${PRODUCT_NAME}` };

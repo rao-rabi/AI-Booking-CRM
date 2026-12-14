@@ -37,7 +37,7 @@ export type SignUpResult =
   { ok: true; next: 'pending' | 'check-email' } | { ok: false; reason: 'bot' | 'limited' | 'weak' };
 
 /**
- * Creates the account and its request for a practice, which waits for Dentora to approve it.
+ * Creates the account and its request for a practice, which waits for Adnexium Dental CRM to approve it.
  * An email already in use gets the same answer as a new one, so the form can't be used
  * to find out who has an account.
  */

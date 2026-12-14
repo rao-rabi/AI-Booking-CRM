@@ -34,7 +34,7 @@ describe('sendEmail', () => {
   });
 
   it('posts to Resend and reports a failure without throwing', async () => {
-    vi.stubEnv('EMAIL_FROM', 'Dentora <onboarding@resend.dev>');
+    vi.stubEnv('EMAIL_FROM', 'Adnexium Dental CRM <onboarding@resend.dev>');
     vi.stubEnv('EMAIL_SANDBOX_TO', 'owner@example.com');
     const fetchMock = vi
       .fn()

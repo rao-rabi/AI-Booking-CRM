@@ -1,5 +1,6 @@
 'use client';
 
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { CalendarDays, MessagesSquare, UserRound } from 'lucide-react';
 import { useState } from 'react';
 
@@ -48,7 +49,11 @@ export function WhileYouWait() {
   const stop = TOUR.find((item) => item.id === current) ?? TOUR[0]!;
   return (
     <div className="grid gap-5 md:grid-cols-[14rem_1fr] md:items-center">
-      <div role="group" aria-label="Dentora at a glance" className="flex gap-2 md:flex-col">
+      <div
+        role="group"
+        aria-label={`${PRODUCT_NAME} at a glance`}
+        className="flex gap-2 md:flex-col"
+      >
         {TOUR.map((item) => (
           <button
             key={item.id}

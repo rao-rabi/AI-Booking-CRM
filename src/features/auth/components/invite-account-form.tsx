@@ -9,7 +9,7 @@ import { Label } from '@/shared/components/ui/label';
 
 import { joinWithNewAccountAction, type JoinState } from '../api/invite-actions';
 
-/** New to Dentora: name and password, and the invite does the rest. */
+/** New to Adnexium Dental CRM: name and password, and the invite does the rest. */
 export function InviteAccountForm({ token, email }: { token: string; email: string }) {
   const [state, action, pending] = useActionState(joinWithNewAccountAction, {} as JoinState);
   return (

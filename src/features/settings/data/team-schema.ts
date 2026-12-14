@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { MEMBER_ROLES } from '@/shared/lib/security/permissions';
 
-/** Owners are made by promotion inside Dentora, never by a link that could be forwarded. */
+/** Owners are made by promotion inside Adnexium Dental CRM, never by a link that could be forwarded. */
 export const INVITE_ROLES = ['clinician', 'nurse', 'receptionist'] as const;
 
 export const inviteSchema = z.object({

@@ -1,4 +1,5 @@
 export { getDashboard } from './api/get-dashboard';
+export { getRevenuePenceForMember } from './api/get-revenue';
 export { getSetupSteps } from './api/get-setup';
 export { BookingLinkPanel } from './components/booking-link-panel';
 export { InboxSnapshot } from './components/inbox-snapshot';

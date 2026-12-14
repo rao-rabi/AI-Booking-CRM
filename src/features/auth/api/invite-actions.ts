@@ -1,5 +1,6 @@
 'use server';
 
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -28,7 +29,7 @@ const MESSAGES = {
   wrong_email: 'This invite is for a different email address.',
   already_member: 'Your account already belongs to a practice.',
   limited: 'Too many accounts made from here. Please try again later.',
-  exists: 'You already have a Dentora account. Sign in to accept the invite.',
+  exists: `You already have an ${PRODUCT_NAME} account. Sign in to accept the invite.`,
   weak: 'That password is too easy to guess. Please choose another.',
   unavailable: 'Joining by invite isn’t set up yet. Ask the practice owner.',
 } as const;
@@ -57,7 +58,7 @@ const newAccountSchema = z.object({
   password: newPasswordSchema,
 });
 
-/** New to Dentora: make the account from the invite, join, and sign in. */
+/** New to the platform: make the account from the invite, join, and sign in. */
 export async function joinWithNewAccountAction(_: JoinState, form: FormData): Promise<JoinState> {
   const parsed = newAccountSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };

@@ -1,6 +1,6 @@
 # Security
 
-Dentora holds UK patient records, which count as special category data under UK GDPR.
+Adnexium Dental CRM holds UK patient records, which count as special category data under UK GDPR.
 For each threat below: the defence in place, and the test that proves it works.
 Tests marked *(db)* run with `pnpm test:db` against a real Postgres database. Every other
 test runs with `pnpm test`.

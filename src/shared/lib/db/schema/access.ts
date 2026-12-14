@@ -12,7 +12,7 @@ export const accessRequestStatus = pgEnum('access_request_status', [
   'rejected',
 ]);
 
-/** Someone who signed up and is waiting for Dentora to approve their practice. */
+/** Someone who signed up and is waiting for Adnexium Dental CRM to approve their practice. */
 export const accessRequests = pgTable(
   'access_requests',
   {
@@ -36,7 +36,7 @@ export const accessRequests = pgTable(
   (t) => [index('access_requests_status_idx').on(t.status, t.createdAt)],
 );
 
-/** The people running Dentora itself, who approve new practices. Granted by command only. */
+/** The people running Adnexium Dental CRM itself, who approve new practices. Granted by command only. */
 export const platformAdmins = pgTable('platform_admins', {
   userId: uuid('user_id')
     .primaryKey()

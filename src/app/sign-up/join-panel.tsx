@@ -1,7 +1,8 @@
 import { Building2, CalendarCheck, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 
-import { Logo, PRODUCT_NAME } from '@/shared/components/brand/logo';
+import { Logo } from '@/shared/components/brand/logo';
+import { PRODUCT_NAME } from '@/shared/lib/brand';
 import { Molly } from '@/shared/components/molly/molly';
 
 const STEPS = [

@@ -9,7 +9,7 @@ type PatientQuestion = Extract<Question, { kind: 'patient' }>;
 
 const NOT_UNDERSTOOD: Answer = {
   kind: 'text',
-  text: "I can't answer that one yet. Try one of the suggestions, or ask about free times, the diary, a patient, recalls or this month's numbers.",
+  text: "I can't answer that one yet. Try one of the suggestions, or ask about free times, the diary, a patient, recalls, revenue or this month's appointments.",
 };
 
 async function findPatient(q: PatientQuestion, lookups: Lookups, currentPatientId?: string) {

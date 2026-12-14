@@ -1,4 +1,4 @@
-import type { Metric } from './question';
+import type { CountMetric } from './question';
 import type { WeeklyHours } from '@/shared/lib/db/schema/columns';
 
 export type Link = { href: string; label: string };
@@ -14,7 +14,7 @@ export type Fact = { label: string; value: string };
 export type Answer =
   | { kind: 'text'; text: string }
   | { kind: 'rows'; title: string; rows: Row[]; empty: string; link?: Link }
-  | { kind: 'stat'; title: string; value: string; detail: string; link?: Link }
+  | { kind: 'stat'; title: string; value: string; detail: string; note?: string; link?: Link }
   | {
       kind: 'patient';
       title: string;
@@ -37,7 +37,8 @@ export type Lookups = {
     total: number;
     rows: { id: string; name: string; lastVisit: Date | null; nextVisit: Date | null }[];
   }>;
-  count: (metric: Metric, from: string, days: number) => Promise<number>;
+  count: (metric: CountMetric, from: string, days: number) => Promise<number>;
+  revenuePence: (from: string, days: number) => Promise<number>;
   waitlist: () => Promise<{
     waiting: number;
     gaps: { startsAt: Date; clinician: string; fits: number }[];

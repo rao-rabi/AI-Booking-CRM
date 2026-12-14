@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import type { Diary, Lookups, PatientFile } from '../data/answer';
 import { answerQuestion } from './answer-question';
+import { matchRevenueQuestion } from './match-revenue-question';
 
 const HOURS = { wed: [{ opens: '09:00', closes: '11:00' }] };
 const diary: Diary = {
@@ -46,6 +47,7 @@ const lookups = (overrides: Partial<Lookups> = {}): Lookups => ({
   patient: async () => sarah,
   patientList: async () => ({ total: 0, rows: [] }),
   count: async () => 0,
+  revenuePence: async () => 0,
   waitlist: async () => ({ waiting: 0, gaps: [] }),
   ...overrides,
 });
@@ -88,6 +90,31 @@ describe('answerQuestion', () => {
       alerts: ['Penicillin (severe)'],
       note: 'Only the clinical team can see medical history.',
     });
+  });
+
+  test('answers the reported earnings question using month-to-date practice revenue', async () => {
+    const question = matchRevenueQuestion('how much we have earned till now?');
+    const answer = await answerQuestion(
+      question,
+      lookups({
+        revenuePence: async (from, days) => (from === '2026-12-01' && days === 16 ? 128050 : 0),
+      }),
+    );
+    expect(answer).toMatchObject({
+      kind: 'stat',
+      title: 'Estimated revenue',
+      value: '£1,280.50',
+      detail: 'Tue 1 Dec to Wed 16 Dec',
+      note: expect.stringContaining('completed appointments'),
+    });
+  });
+
+  test('shows zero revenue for an empty period', async () => {
+    const answer = await answerQuestion(
+      { kind: 'stat', metric: 'revenue', period: 'last_month' },
+      lookups(),
+    );
+    expect(answer).toMatchObject({ kind: 'stat', value: '£0.00' });
   });
 
   test('says so when it did not understand', async () => {
