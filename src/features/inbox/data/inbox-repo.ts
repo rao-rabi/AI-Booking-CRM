@@ -54,27 +54,35 @@ export async function loadPracticeContext(tx: Tx, workspaceId: string) {
   return { practice: practice[0]?.name ?? '', services: serviceList, clinicians: team };
 }
 
-/** Takes the message out of the Inbox and, when there is one, records the reply sent. */
+/**
+ * Takes the message out of the Inbox and, when there is one, queues the reply.
+ * Returns the queued reply's id when it still has to be emailed.
+ */
 export async function closeMessage(
   tx: Tx,
   workspaceId: string,
   message: InboxMessage,
   reply: string | null,
-) {
+): Promise<string | null> {
   await tx
     .update(messages)
     .set({ status: 'handled' })
     .where(and(inbound(workspaceId), eq(messages.id, message.id)));
-  if (!reply || !message.customerId) return;
-  await tx.insert(messages).values({
-    workspaceId,
-    customerId: message.customerId,
-    direction: 'outbound',
-    channel: message.channel,
-    body: reply,
-    // WhatsApp is simulated in the demo; email waits for the email service to be set up.
-    status: message.channel === 'whatsapp' ? 'sent' : 'approved',
-  });
+  if (!reply || !message.customerId) return null;
+  // WhatsApp is simulated in the demo; email and website replies are sent by email.
+  const simulated = message.channel === 'whatsapp';
+  const [queued] = await tx
+    .insert(messages)
+    .values({
+      workspaceId,
+      customerId: message.customerId,
+      direction: 'outbound',
+      channel: message.channel,
+      body: reply,
+      status: simulated ? 'sent' : 'approved',
+    })
+    .returning({ id: messages.id });
+  return simulated ? null : (queued?.id ?? null);
 }
 
 /** Attaches an unmatched message to the patient a person chose. */

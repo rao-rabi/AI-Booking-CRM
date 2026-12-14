@@ -1,16 +1,21 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { z } from 'zod';
 
 import { createBookingAction } from '@/features/bookings';
 import { getDb } from '@/shared/lib/db/db';
 import { withRls } from '@/shared/lib/db/rls';
+import { sendEmail } from '@/shared/lib/email/send-email';
+import type { SignedInMember } from '@/shared/lib/security/membership';
 import { requireMember } from '@/shared/lib/security/require-member';
 
 import { findPendingProposal, recordDecision } from '../data/ai-event-repo';
 import { closeMessage, loadMessage } from '../data/inbox-repo';
 import { proposalSchema } from '../data/proposal-schema';
+import { loadQueuedReply, markReply } from '../data/reply-repo';
+import { deliverReply } from '../use-cases/deliver-reply';
 
 type Result = { ok: true } | { ok: false; message: string };
 
@@ -29,6 +34,19 @@ async function loadDecision(userId: string, workspaceId: string, raw: unknown) {
     if (!message || event?.id !== ids.data.eventId || !proposal.success) return null;
     return { message, eventId: event.id, proposal: proposal.data };
   });
+}
+
+/** Emails an approved reply once the response has gone, so staff never wait on it. */
+function deliverLater(member: SignedInMember, replyId: string) {
+  after(() =>
+    withRls(getDb(), member.userId, (tx) =>
+      deliverReply({
+        load: () => loadQueuedReply(tx, member.workspaceId, replyId),
+        send: sendEmail,
+        mark: (status) => markReply(tx, member.workspaceId, replyId, status),
+      }),
+    ),
+  );
 }
 
 /** A person accepts: only now is the booking made, through the normal booking rules. */
@@ -51,10 +69,11 @@ export async function acceptProposalAction(raw: unknown): Promise<Result> {
     });
     if (!booked.ok) return booked;
   }
-  await withRls(getDb(), member.userId, async (tx) => {
+  const replyId = await withRls(getDb(), member.userId, async (tx) => {
     await recordDecision(tx, member.workspaceId, eventId, 'accepted');
-    await closeMessage(tx, member.workspaceId, message, proposal.reply);
+    return closeMessage(tx, member.workspaceId, message, proposal.reply);
   });
+  if (replyId) deliverLater(member, replyId);
   revalidatePath('/inbox');
   return { ok: true };
 }
