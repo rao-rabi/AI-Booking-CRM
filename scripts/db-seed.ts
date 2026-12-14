@@ -1,11 +1,11 @@
 // Creates the demo sign-in if needed, then rebuilds the demo practice.
 // Used by `pnpm db:seed` locally and by the nightly demo reset.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
-import { resetDemo } from '@/features/demo';
+import { resetDemo, STAFF_PHOTO_FILES } from '@/features/demo';
 import { createDb } from '@/shared/lib/db/client';
 
 if (existsSync('.env.local')) process.loadEnvFile('.env.local');
@@ -47,7 +47,11 @@ async function demoUserId(): Promise<string> {
 
 const db = createDb(env.DATABASE_URL);
 try {
-  const result = await resetDemo(db, await demoUserId(), new Date());
+  const photos = STAFF_PHOTO_FILES.map(({ staffId, file }) => ({
+    staffId,
+    bytes: readFileSync(`public/images/team/${file}`),
+  }));
+  const result = await resetDemo(db, await demoUserId(), new Date(), photos);
   process.stdout.write(`Demo practice rebuilt with ${result.bookings} bookings.\n`);
 } finally {
   await db.$client.end();

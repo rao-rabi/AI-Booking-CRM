@@ -5,7 +5,8 @@ import { customers } from './customers';
 import { workspaces } from './workspaces';
 
 export const messageDirection = pgEnum('message_direction', ['inbound', 'outbound']);
-export const messageChannel = pgEnum('message_channel', ['email', 'whatsapp']);
+// 'web' = the "Message the practice" form on the public booking page; replies go by email.
+export const messageChannel = pgEnum('message_channel', ['email', 'whatsapp', 'web']);
 export const messageStatus = pgEnum('message_status', [
   'received',
   'draft',

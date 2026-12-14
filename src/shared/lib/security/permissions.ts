@@ -1,6 +1,13 @@
 import type { memberRole } from '../db/schema';
 
-export type MemberRole = (typeof memberRole.enumValues)[number];
+// Spelled out so client components can use it without bundling the database schema.
+export const MEMBER_ROLES = [
+  'owner',
+  'clinician',
+  'nurse',
+  'receptionist',
+] as const satisfies readonly (typeof memberRole.enumValues)[number][];
+export type MemberRole = (typeof MEMBER_ROLES)[number];
 
 export type Permission = 'clinical.read' | 'clinical.write' | 'practice.manage';
 

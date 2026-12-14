@@ -51,6 +51,7 @@ export function Hero({ practice }: { practice: PublicPractice }) {
                   <ClinicianPhoto
                     key={clinician.id}
                     name={clinician.name}
+                    photo={clinician.photo}
                     className="size-10 rounded-full ring-2 ring-sidebar"
                   />
                 ))}

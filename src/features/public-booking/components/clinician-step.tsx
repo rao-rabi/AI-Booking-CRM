@@ -43,6 +43,7 @@ export function ClinicianStep({ clinicians, selectedId, onSelect }: Props) {
         >
           <ClinicianPhoto
             name={clinician.name}
+            photo={clinician.photo}
             className="aspect-[4/5] w-full transition-transform duration-500 group-hover:scale-[1.03]"
           />
           <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-sidebar via-sidebar/80 to-transparent p-4 pt-12 text-white">

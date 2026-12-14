@@ -25,6 +25,7 @@ const VISIT_KINDS: Record<Visit['status'], HistoryKind> = {
 const CHANNELS: Record<MessageEntry['channel'], string> = {
   email: 'Email',
   whatsapp: 'WhatsApp (simulated)',
+  web: 'Website form',
 };
 
 /** Appointments, treatments and messages as one story, newest first, future ones on top. */

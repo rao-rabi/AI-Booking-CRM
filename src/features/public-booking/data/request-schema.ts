@@ -10,12 +10,9 @@ export const freeTimesSchema = z.object({
   date: z.iso.date(),
 });
 
-export const bookingRequestSchema = z.object({
+/** Who is asking, shared by the booking form and the message form. */
+export const contactFields = {
   slug: z.string().max(60),
-  serviceId: z.uuid(),
-  staffId: z.uuid(),
-  date: z.iso.date(),
-  time,
   name: z.string().trim().min(2).max(80),
   phone: z
     .string()
@@ -31,6 +28,14 @@ export const bookingRequestSchema = z.object({
   // A field people never see. Bots fill it in.
   website: z.string().max(200),
   turnstileToken: z.string().max(2048),
+};
+
+export const bookingRequestSchema = z.object({
+  ...contactFields,
+  serviceId: z.uuid(),
+  staffId: z.uuid(),
+  date: z.iso.date(),
+  time,
   idempotencyKey: z.uuid(),
 });
 export type BookingRequest = z.infer<typeof bookingRequestSchema>;

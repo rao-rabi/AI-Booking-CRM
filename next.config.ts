@@ -1,6 +1,8 @@
 import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 
+import { PHOTO_MAX_BYTES } from './src/shared/lib/images/limits';
+
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   { key: 'X-Frame-Options', value: 'DENY' },
@@ -18,7 +20,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     serverActions: { bodySizeLimit: '16kb' },
-    proxyClientMaxBodySize: '16kb',
+    // Bodies past this are dropped silently. The proxy itself refuses anything over 16 KB
+    // except a clinician photo upload (request-guards.ts), so this only lets that one through.
+    proxyClientMaxBodySize: PHOTO_MAX_BYTES,
   },
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 };

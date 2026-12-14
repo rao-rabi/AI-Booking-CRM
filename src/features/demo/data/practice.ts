@@ -57,6 +57,13 @@ export const STAFF = [
   },
 ];
 
+/** Portraits under public/images/team, uploaded for the demo clinicians as an owner would. */
+export const STAFF_PHOTO_FILES = [
+  { staffId: id(101), file: 'hughes.webp' },
+  { staffId: id(102), file: 'patel.webp' },
+  { staffId: id(103), file: 'chloe.webp' },
+];
+
 export const SERVICES = [
   { id: id(201), name: 'Check-up', durationMin: 30, bufferMin: 0, pricePence: 4500 },
   { id: id(202), name: 'Scale and polish', durationMin: 45, bufferMin: 15, pricePence: 7500 },

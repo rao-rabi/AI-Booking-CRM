@@ -12,7 +12,7 @@ import { addTreatmentAction } from '../api/patient-actions';
 import type { Clinician, Treatment } from '../data/chart-repo';
 import { useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
-import { SELECT_CLASS } from './select-class';
+import { SELECT_CLASS } from '@/shared/components/select-class';
 
 type Props = { patientId: string; treatments: Treatment[]; clinicians: Clinician[]; today: string };
 

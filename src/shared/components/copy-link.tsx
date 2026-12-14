@@ -7,10 +7,10 @@ import { cn } from 'cn';
 
 import { Button } from './ui/button';
 
-type Props = { url: string; className?: string };
+type Props = { url: string; label: string; className?: string };
 
-/** The practice's public booking address, ready to copy or open. */
-export function BookingLink({ url, className }: Props) {
+/** An address to share, ready to copy or open. */
+export function CopyLink({ url, label, className }: Props) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   const copy = async () => {
@@ -27,7 +27,7 @@ export function BookingLink({ url, className }: Props) {
     <div className={cn('flex flex-col gap-1.5', className)}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <output
-          aria-label="Booking link"
+          aria-label={label}
           className="min-w-0 flex-1 truncate rounded-md border bg-background px-3 py-2.5 font-mono text-sm select-all"
         >
           {url}

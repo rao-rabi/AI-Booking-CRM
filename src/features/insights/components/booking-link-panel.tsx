@@ -1,6 +1,6 @@
 import { CalendarCheck } from 'lucide-react';
 
-import { BookingLink } from '@/shared/components/booking-link';
+import { CopyLink } from '@/shared/components/copy-link';
 import { Card } from '@/shared/components/ui/card';
 
 /** Puts the practice's booking address where the team sees it every day. */
@@ -18,7 +18,7 @@ export function BookingLinkPanel({ url }: { url: string }) {
           </p>
         </div>
       </div>
-      <BookingLink url={url} />
+      <CopyLink url={url} label="Booking link" />
     </Card>
   );
 }

@@ -12,7 +12,7 @@ import { addAllergyAction, removeAllergyAction } from '../api/patient-actions';
 import type { Allergy, Severity } from '../data/medical-repo';
 import { useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
-import { SELECT_CLASS } from './select-class';
+import { SELECT_CLASS } from '@/shared/components/select-class';
 
 const SEVERITY: Record<Severity, 'muted' | 'warning' | 'danger'> = {
   mild: 'muted',

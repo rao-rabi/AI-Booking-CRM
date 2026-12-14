@@ -4,13 +4,6 @@
  */
 export const HERO_IMAGE: string | null = '/images/book/hero.webp';
 
-/** Demo clinicians' portraits (4:5), by name. A practice's own photos come later. */
-export const CLINICIAN_PHOTOS: Record<string, string | null> = {
-  'Dr Hughes': '/images/team/hughes.webp',
-  'Dr Patel': '/images/team/patel.webp',
-  'Hygienist Chloe': '/images/team/chloe.webp',
-};
-
 export type TreatmentArt =
   'check-up' | 'hygiene' | 'filling' | 'whitening' | 'emergency' | 'root-canal';
 
