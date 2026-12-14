@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react';
 
+import { onFormSubmit } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
@@ -43,7 +44,7 @@ export function DetailsStep({ request, siteKey, summary, onDone }: Props) {
   }
 
   return (
-    <form action={submit} className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+    <form onSubmit={onFormSubmit(submit)} className="grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div className="flex flex-col gap-4">
         <Field id="name" label="Full name" autoComplete="name" />
         <Field

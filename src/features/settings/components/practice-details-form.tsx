@@ -3,7 +3,7 @@
 import { Field } from '@/shared/components/field';
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { formatUkPhone } from '@/shared/lib/validation/uk-phone';
 
 import { savePracticeDetailsAction } from '../api/practice-settings-actions';
@@ -20,7 +20,7 @@ export function PracticeDetailsForm({ practice, bookingUrl, canEdit }: Props) {
   const value = (v: string | null) => v ?? '';
 
   return (
-    <form action={submit} className="flex flex-col gap-6">
+    <form onSubmit={onFormSubmit(submit)} className="flex flex-col gap-6">
       <fieldset disabled={!canEdit} className="grid gap-4 sm:grid-cols-2">
         <legend className="sr-only">Practice details</legend>
         <Field

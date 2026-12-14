@@ -6,7 +6,7 @@ import { Textarea } from '@/shared/components/ui/textarea';
 
 import { saveMedicalHistoryAction } from '../api/patient-actions';
 import type { MedicalProfile } from '../data/medical-repo';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 
 const FIELDS = [
@@ -35,7 +35,7 @@ export function MedicalHistoryForm({
     save(() => saveMedicalHistoryAction({ patientId, ...Object.fromEntries(form) }));
 
   return (
-    <form action={submit} className="flex flex-col gap-4">
+    <form onSubmit={onFormSubmit(submit)} className="flex flex-col gap-4">
       {FIELDS.map((field) => (
         <div key={field.name} className="flex flex-col gap-1.5">
           <Label htmlFor={field.name}>{field.label}</Label>

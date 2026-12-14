@@ -3,6 +3,7 @@
 import { UserRoundPlus } from 'lucide-react';
 import { useState, useTransition } from 'react';
 
+import { onFormSubmit, SAVE_FAILED } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
@@ -23,12 +24,12 @@ export function AddSenderForm({ messageId, suggested }: Props) {
         name: form.get('name'),
         phone: form.get('phone'),
         email: '',
-      });
+      }).catch(() => ({ ok: false as const, message: SAVE_FAILED }));
       setError(result.ok ? null : result.message);
     });
   return (
     <form
-      action={submit}
+      onSubmit={onFormSubmit(submit)}
       className="flex flex-col gap-3 rounded-2xl border border-warning/40 bg-warning-soft/60 p-4"
     >
       <p className="flex items-start gap-2 text-sm">

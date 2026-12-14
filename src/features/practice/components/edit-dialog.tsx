@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 
 type Props = {
   title: string;
@@ -41,7 +41,7 @@ export function EditDialog({ title, description, trigger, submitLabel, action, c
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <form action={submit} className="flex flex-col gap-4">
+        <form onSubmit={onFormSubmit(submit)} className="flex flex-col gap-4">
           {children}
           <div className="flex items-center gap-3">
             <Button type="submit" disabled={pending} className="h-10">

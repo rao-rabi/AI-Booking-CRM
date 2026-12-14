@@ -7,7 +7,7 @@ import { Label } from '@/shared/components/ui/label';
 import { saveDetailsAction } from '../api/patient-actions';
 import type { PatientDetails } from '../data/patient-repo';
 import { formatNhsNumber } from '../data/nhs-number';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { PATIENT_TYPE_LABELS } from './patient-type-badge';
 import { SELECT_CLASS } from '@/shared/components/select-class';
@@ -19,7 +19,7 @@ export function DetailsForm({ patient }: { patient: PatientDetails }) {
     save(() => saveDetailsAction({ patientId: patient.id, ...Object.fromEntries(form) }));
 
   return (
-    <form action={submit} className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onFormSubmit(submit)} className="grid gap-4 sm:grid-cols-2">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="patientType">Patient type</Label>
         <select

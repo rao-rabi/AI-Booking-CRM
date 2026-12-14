@@ -17,7 +17,7 @@ import {
   needsTreatment,
   palmer,
 } from '../data/tooth-chart';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { SELECT_CLASS } from '@/shared/components/select-class';
 
@@ -77,7 +77,10 @@ export function ToothChart({ patientId, entries }: Props) {
           ' · ',
         )}
       </p>
-      <form action={submit} className="grid gap-3 sm:grid-cols-[auto_1fr_2fr_auto] sm:items-end">
+      <form
+        onSubmit={onFormSubmit(submit)}
+        className="grid gap-3 sm:grid-cols-[auto_1fr_2fr_auto] sm:items-end"
+      >
         <p className="flex h-10 items-center text-sm font-medium">
           {tooth ? `Tooth ${palmer(tooth)}` : 'Choose a tooth'}
         </p>

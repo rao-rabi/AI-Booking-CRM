@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { routeEmail, sendEmail } from './send-email';
 
@@ -6,7 +6,7 @@ const email = { to: 'patient@example.com', subject: 'Confirm your appointment', 
 
 describe('routeEmail', () => {
   it('leaves the email alone with no sandbox', () => {
-    expect(routeEmail(email, undefined)).toEqual(email);
+    expect(routeEmail(email, '')).toEqual(email);
   });
 
   it('sends everything to the sandbox and names the real recipient', () => {
@@ -19,13 +19,18 @@ describe('routeEmail', () => {
 });
 
 describe('sendEmail', () => {
+  // Never reach the real Resend, whatever keys the developer's env file holds.
+  beforeEach(() => {
+    vi.stubEnv('RESEND_API_KEY', '');
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('no network in tests')));
+  });
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
   });
 
   it('reports not configured without a key', async () => {
-    expect(await sendEmail(email, undefined)).toEqual({ sent: false, reason: 'not_configured' });
+    expect(await sendEmail(email)).toEqual({ sent: false, reason: 'not_configured' });
   });
 
   it('posts to Resend and reports a failure without throwing', async () => {

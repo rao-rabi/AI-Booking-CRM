@@ -2,7 +2,7 @@
 
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 
 import { saveNhsChargesAction } from '../api/practice-actions';
 import { poundsField } from '../data/money';
@@ -27,7 +27,7 @@ export function NhsChargesForm({
   const { pending, error, saved, save } = useSave();
   const submit = (form: FormData) => save(() => saveNhsChargesAction(Object.fromEntries(form)));
   return (
-    <form action={submit} className="flex flex-col gap-4">
+    <form onSubmit={onFormSubmit(submit)} className="flex flex-col gap-4">
       <fieldset disabled={!canEdit} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {BANDS.map((band) => (
           <Field
