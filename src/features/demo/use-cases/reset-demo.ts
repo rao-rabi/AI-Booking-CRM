@@ -10,6 +10,7 @@ import {
   messages,
   services,
   staff,
+  staffPhotos,
   toothChartEntries,
   treatmentRecords,
   waitlistEntries,
@@ -34,7 +35,14 @@ import { planHistory, planWeek } from './plan-week';
  * Rebuilds the demo practice from scratch in one transaction, so visitors never
  * see a half-reset demo. Runs with the server connection: it is a system job.
  */
-export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ bookings: number }> {
+export type DemoPhoto = { staffId: string; bytes: Buffer };
+
+export async function resetDemo(
+  db: Db,
+  ownerId: string,
+  now: Date,
+  photos: DemoPhoto[] = [],
+): Promise<{ bookings: number }> {
   const week = withCancellations(
     withMissed([...planLapsed(now), ...planHistory(now), ...planWeek(now)], now),
     now,
@@ -50,6 +58,11 @@ export async function resetDemo(db: Db, ownerId: string, now: Date): Promise<{ b
       rows.map((row) => ({ ...row, workspaceId }));
     await tx.insert(members).values({ workspaceId, userId: ownerId, role: 'owner' });
     await tx.insert(staff).values(inWorkspace(STAFF));
+    if (photos.length > 0) {
+      await tx
+        .insert(staffPhotos)
+        .values(photos.map((photo) => ({ ...photo, workspaceId, contentType: 'image/webp' })));
+    }
     await tx.insert(services).values(inWorkspace(SERVICES));
     await tx.insert(customers).values(
       inWorkspace(

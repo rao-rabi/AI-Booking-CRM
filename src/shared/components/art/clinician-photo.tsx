@@ -2,8 +2,6 @@ import Image from 'next/image';
 
 import { cn } from 'cn';
 
-import { CLINICIAN_PHOTOS } from '@/shared/lib/art/practice-art';
-
 const initials = (name: string) =>
   name
     .replace(/^(Dr|Hygienist|Therapist)\s+/i, '')
@@ -12,9 +10,10 @@ const initials = (name: string) =>
     .join('')
     .slice(0, 2);
 
+type Props = { name: string; photo: string | null; className?: string };
+
 /** A portrait, or a soft studio-style card with initials until the photo arrives. */
-export function ClinicianPhoto({ name, className }: { name: string; className?: string }) {
-  const photo = CLINICIAN_PHOTOS[name];
+export function ClinicianPhoto({ name, photo, className }: Props) {
   return (
     <span className={cn('relative block overflow-hidden bg-sidebar', className)}>
       {photo ? (
@@ -23,6 +22,8 @@ export function ClinicianPhoto({ name, className }: { name: string; className?: 
           alt=""
           fill
           sizes="(min-width: 768px) 240px, 45vw"
+          // Already shrunk to a small WebP on upload, and served with its own cache headers.
+          unoptimized
           className="object-cover"
         />
       ) : (

@@ -6,6 +6,7 @@ import { Button } from '@/shared/components/ui/button';
 import type { Clinician } from '../data/practice-repo';
 import { summariseHours, todayLine, type Weekday } from '@/shared/lib/time/weekly-hours';
 import { ClinicianDialog } from './clinician-dialog';
+import { PhotoControl } from './photo-control';
 import { ROLE_LABELS } from './role-labels';
 
 type Props = { clinician: Clinician; canEdit: boolean; today: Weekday };
@@ -17,7 +18,7 @@ export function ClinicianCard({ clinician: c, canEdit, today }: Props) {
   return (
     <li className="flex animate-rise gap-4 overflow-hidden rounded-2xl border bg-card p-4 md:p-5">
       <span className="relative shrink-0 self-start">
-        <ClinicianPhoto name={c.name} className="h-24 w-20 rounded-xl" />
+        <ClinicianPhoto name={c.name} photo={c.photo} className="h-24 w-20 rounded-xl" />
         <span
           aria-hidden="true"
           className="absolute -bottom-1 -left-1 size-4 rounded-full border-2 border-card"
@@ -60,6 +61,7 @@ export function ClinicianCard({ clinician: c, canEdit, today }: Props) {
           ))}
           {week.length === 0 ? <li>No working hours set</li> : null}
         </ul>
+        {canEdit ? <PhotoControl staffId={c.id} name={c.name} hasPhoto={c.photo !== null} /> : null}
       </div>
     </li>
   );

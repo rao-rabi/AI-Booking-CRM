@@ -1,7 +1,8 @@
 import { and, asc, eq } from 'drizzle-orm';
 
 import { getDb } from '@/shared/lib/db/db';
-import { services, staff, workspaces } from '@/shared/lib/db/schema';
+import { clinicianPhotoUrl } from '@/shared/lib/art/clinician-photo-url';
+import { services, staff, staffPhotos, workspaces } from '@/shared/lib/db/schema';
 
 /** What the public page may show: no patient data, nothing internal. */
 export async function loadPublicPractice(slug: string) {
@@ -24,11 +25,25 @@ export async function loadPublicPractice(slug: string) {
       .where(eq(services.workspaceId, practice.id))
       .orderBy(asc(services.name)),
     db
-      .select({ id: staff.id, name: staff.name, role: staff.role, gdcNumber: staff.gdcNumber })
+      .select({
+        id: staff.id,
+        name: staff.name,
+        role: staff.role,
+        gdcNumber: staff.gdcNumber,
+        photoAt: staffPhotos.updatedAt,
+      })
       .from(staff)
+      .leftJoin(staffPhotos, eq(staffPhotos.staffId, staff.id))
       .where(eq(staff.workspaceId, practice.id))
       .orderBy(asc(staff.name)),
   ]);
-  return { ...practice, treatments, clinicians };
+  return {
+    ...practice,
+    treatments,
+    clinicians: clinicians.map(({ photoAt, ...c }) => ({
+      ...c,
+      photo: clinicianPhotoUrl(c.id, photoAt),
+    })),
+  };
 }
 export type PublicPractice = NonNullable<Awaited<ReturnType<typeof loadPublicPractice>>>;

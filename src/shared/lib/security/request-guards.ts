@@ -1,3 +1,5 @@
+import { PHOTO_MAX_BYTES, PHOTO_UPLOAD_PATH } from '../images/limits';
+
 export const MAX_BODY_BYTES = 16 * 1024;
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
@@ -19,6 +21,9 @@ export function checkBodySize(request: Request): GuardFailure | null {
   if (SAFE_METHODS.has(request.method)) return null;
   const length = request.headers.get('content-length');
   if (length === null) return { status: 411, reason: 'missing content length' };
-  if (Number(length) > MAX_BODY_BYTES) return { status: 413, reason: 'body too large' };
+  const photo = request.method === 'PUT' && PHOTO_UPLOAD_PATH.test(new URL(request.url).pathname);
+  if (Number(length) > (photo ? PHOTO_MAX_BYTES : MAX_BODY_BYTES)) {
+    return { status: 413, reason: 'body too large' };
+  }
   return null;
 }

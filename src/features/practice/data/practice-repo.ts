@@ -1,7 +1,8 @@
 import { and, asc, eq } from 'drizzle-orm';
 
 import type { Tx } from '@/shared/lib/db/client';
-import { services, staff, workspaces, type NhsCharges } from '@/shared/lib/db/schema';
+import { clinicianPhotoUrl } from '@/shared/lib/art/clinician-photo-url';
+import { services, staff, staffPhotos, workspaces, type NhsCharges } from '@/shared/lib/db/schema';
 import type { WeeklyHours } from '@/shared/lib/db/schema/columns';
 
 export type ClinicianRole = 'dentist' | 'hygienist' | 'therapist';
@@ -12,6 +13,7 @@ export type Clinician = {
   role: ClinicianRole;
   gdcNumber: string | null;
   workingHours: WeeklyHours;
+  photo: string | null;
 };
 export type Service = {
   id: string;
@@ -23,7 +25,7 @@ export type Service = {
 export type { NhsCharges };
 
 export async function loadTeam(tx: Tx, workspaceId: string): Promise<Clinician[]> {
-  return tx
+  const rows = await tx
     .select({
       id: staff.id,
       name: staff.name,
@@ -31,10 +33,13 @@ export async function loadTeam(tx: Tx, workspaceId: string): Promise<Clinician[]
       role: staff.role,
       gdcNumber: staff.gdcNumber,
       workingHours: staff.workingHours,
+      photoAt: staffPhotos.updatedAt,
     })
     .from(staff)
+    .leftJoin(staffPhotos, eq(staffPhotos.staffId, staff.id))
     .where(eq(staff.workspaceId, workspaceId))
     .orderBy(asc(staff.createdAt), asc(staff.name));
+  return rows.map(({ photoAt, ...c }) => ({ ...c, photo: clinicianPhotoUrl(c.id, photoAt) }));
 }
 
 export async function loadServices(tx: Tx, workspaceId: string): Promise<Service[]> {
@@ -63,7 +68,7 @@ export async function loadNhsCharges(tx: Tx, workspaceId: string): Promise<NhsCh
 export async function saveClinician(
   tx: Tx,
   workspaceId: string,
-  clinician: Omit<Clinician, 'id'> & { id: string | null },
+  clinician: Omit<Clinician, 'id' | 'photo'> & { id: string | null },
 ) {
   const { id, ...fields } = clinician;
   if (!id) {

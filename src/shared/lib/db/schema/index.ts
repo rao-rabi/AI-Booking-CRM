@@ -1,6 +1,7 @@
 export * from './audit';
 export * from './bookings';
 export * from './catalogue';
+export * from './staff-photos';
 export * from './customers';
 export * from './idempotency';
 export * from './messages';
