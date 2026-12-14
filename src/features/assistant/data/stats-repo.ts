@@ -3,7 +3,7 @@ import { and, count, eq, gte, lt, ne } from 'drizzle-orm';
 import type { Tx } from '@/shared/lib/db/client';
 import { bookings, customers } from '@/shared/lib/db/schema';
 
-import type { Metric } from './question';
+import type { CountMetric } from './question';
 
 type Range = { from: Date; to: Date };
 
@@ -14,7 +14,7 @@ const STATUS = {
 };
 
 /** One headline figure for a period; plain counts, so nothing is estimated. */
-export async function countMetric(tx: Tx, workspaceId: string, metric: Metric, range: Range) {
+export async function countMetric(tx: Tx, workspaceId: string, metric: CountMetric, range: Range) {
   const [row] =
     metric === 'new_patients'
       ? await tx

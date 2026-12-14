@@ -1,4 +1,5 @@
 import { getDiaryForMember, searchPatientsForMember } from '@/features/bookings';
+import { getRevenuePenceForMember } from '@/features/insights';
 import { getPatientRecord, getPatients } from '@/features/patients';
 import { getWaitlist } from '@/features/waitlist';
 import { getDb } from '@/shared/lib/db/db';
@@ -38,6 +39,12 @@ export function memberLookups(member: SignedInMember, timeZone: string, today: s
           to: day(addDays(from, days)),
         }),
       ),
+    revenuePence: (from, days) =>
+      getRevenuePenceForMember(member, {
+        from: day(from),
+        to: day(addDays(from, days)),
+        timeZone,
+      }),
     waitlist: async () => {
       const { entries, matches } = await getWaitlist(undefined, timeZone);
       return {

@@ -11,6 +11,10 @@ export const PRACTICE_SUGGESTIONS: Suggestion[] = [
   },
   { label: 'Due a check-up', question: { kind: 'patient_list', list: 'recall' } },
   { label: 'Failed to attend', question: { kind: 'patient_list', list: 'missed' } },
+  {
+    label: 'Revenue this month',
+    question: { kind: 'stat', metric: 'revenue', period: 'this_month' },
+  },
   { label: 'Waiting list', question: { kind: 'waiting_list' } },
   {
     label: 'Appointments this month',

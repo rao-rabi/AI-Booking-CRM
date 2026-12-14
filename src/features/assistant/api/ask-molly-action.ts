@@ -17,6 +17,7 @@ import { logQuestion } from '../data/ai-log-repo';
 import type { Answer } from '../data/answer';
 import { type Question, questionSchema } from '../data/question';
 import { answerQuestion } from '../use-cases/answer-question';
+import { matchRevenueQuestion } from '../use-cases/match-revenue-question';
 import { readQuestion } from '../use-cases/read-question';
 import { memberLookups } from './lookups';
 
@@ -60,6 +61,16 @@ async function read(
   }
 }
 
+async function readTypedQuestion(
+  member: SignedInMember,
+  text: string,
+  today: string,
+  timeZone: string,
+): Promise<Read> {
+  const question = matchRevenueQuestion(text);
+  return question ? { question } : read(member, text, today, timeZone);
+}
+
 /** Answers a staff question from live data. Read-only: Molly never changes a record. */
 export async function askMollyAction(raw: unknown): Promise<Answer> {
   const member = await requireMember();
@@ -72,7 +83,7 @@ export async function askMollyAction(raw: unknown): Promise<Answer> {
   const result =
     'question' in input
       ? { question: input.question }
-      : await read(member, input.text, today, timeZone);
+      : await readTypedQuestion(member, input.text, today, timeZone);
   if ('answer' in result) return result.answer;
   return answerQuestion(result.question, memberLookups(member, timeZone, today), input.patientId);
 }

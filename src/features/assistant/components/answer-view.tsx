@@ -65,6 +65,7 @@ export function AnswerView({ answer }: { answer: Answer }) {
           {answer.title}, {answer.detail}
         </p>
         <p className="text-3xl font-semibold tabular-nums">{answer.value}</p>
+        {answer.note ? <p className="text-xs text-muted-foreground">{answer.note}</p> : null}
         <More link={answer.link} />
       </div>
     );
