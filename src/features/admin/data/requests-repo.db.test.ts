@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 import { describe, expect, test } from 'vitest';
 
 import { accessRequests, members, platformAdmins, workspaces } from '@/shared/lib/db/schema';
@@ -49,6 +49,22 @@ describe('deciding practice requests', () => {
       expect(practice?.name).toBe('Harbour Dental');
       const owners = await tx.select().from(members).where(eq(members.workspaceId, practice!.id));
       expect(owners).toMatchObject([{ userId: amira.userId, role: 'owner' }]);
+    });
+  });
+
+  test('each approved practice gets its own booking address', async () => {
+    await inRollback(async (tx) => {
+      const first = await createPractice(tx, 'Quayside Smile Studio', await user(tx, 'a@x.test'));
+      const second = await createPractice(tx, 'Quayside Smile Studio', await user(tx, 'b@x.test'));
+
+      const slugs = await tx
+        .select({ id: workspaces.id, slug: workspaces.slug })
+        .from(workspaces)
+        .where(inArray(workspaces.id, [first, second]));
+      expect(slugs.map((row) => row.slug).sort()).toEqual([
+        'quayside-smile-studio',
+        'quayside-smile-studio-2',
+      ]);
     });
   });
 
