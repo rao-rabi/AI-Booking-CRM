@@ -2,7 +2,7 @@
 
 import { confirmPublicBooking } from '@/features/bookings';
 
-import { confirmTokenPattern, hashConfirmToken } from '../data/confirm-token';
+import { hashLinkToken, linkTokenPattern } from '@/shared/lib/security/link-token';
 
 export type ConfirmState = 'waiting' | 'confirmed' | 'expired';
 
@@ -12,6 +12,6 @@ export type ConfirmState = 'waiting' | 'confirmed' | 'expired';
  */
 export async function confirmBookingAction(_: ConfirmState, form: FormData): Promise<ConfirmState> {
   const token = form.get('token');
-  if (typeof token !== 'string' || !confirmTokenPattern.test(token)) return 'expired';
-  return (await confirmPublicBooking(hashConfirmToken(token))) ? 'confirmed' : 'expired';
+  if (typeof token !== 'string' || !linkTokenPattern.test(token)) return 'expired';
+  return (await confirmPublicBooking(hashLinkToken(token))) ? 'confirmed' : 'expired';
 }

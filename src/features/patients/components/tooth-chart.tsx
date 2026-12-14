@@ -19,7 +19,7 @@ import {
 } from '../data/tooth-chart';
 import { useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
-import { SELECT_CLASS } from './select-class';
+import { SELECT_CLASS } from '@/shared/components/select-class';
 
 type Props = { patientId: string; entries: ChartEntry[] };
 

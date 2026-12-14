@@ -10,7 +10,7 @@ import { formatNhsNumber } from '../data/nhs-number';
 import { useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { PATIENT_TYPE_LABELS } from './patient-type-badge';
-import { SELECT_CLASS } from './select-class';
+import { SELECT_CLASS } from '@/shared/components/select-class';
 import { RECALL_CHOICES, recallLabel } from '../data/recall-choices';
 
 export function DetailsForm({ patient }: { patient: PatientDetails }) {

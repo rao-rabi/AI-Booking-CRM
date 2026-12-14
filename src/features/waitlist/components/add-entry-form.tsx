@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
+import { SELECT_CLASS } from '@/shared/components/select-class';
 import { Label } from '@/shared/components/ui/label';
 import { useSave } from '@/shared/hooks/use-save';
 
@@ -13,9 +14,6 @@ import type { Option } from '../data/choices-repo';
 import { PART_OF_DAY_LABELS } from './slot-label';
 
 type Props = { patient: Option; treatments: Option[]; clinicians: Option[] };
-
-const SELECT =
-  'h-10 w-full rounded-md border bg-card px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 /** Puts one patient on the list for the treatment they want. */
 export function AddEntryForm({ patient, treatments, clinicians }: Props) {
@@ -36,7 +34,7 @@ export function AddEntryForm({ patient, treatments, clinicians }: Props) {
       </h2>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="serviceId">Treatment</Label>
-        <select id="serviceId" name="serviceId" required className={SELECT}>
+        <select id="serviceId" name="serviceId" required className={SELECT_CLASS}>
           {treatments.map((t) => (
             <option key={t.id} value={t.id}>
               {t.name}
@@ -46,7 +44,7 @@ export function AddEntryForm({ patient, treatments, clinicians }: Props) {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="staffId">Clinician</Label>
-        <select id="staffId" name="staffId" className={SELECT}>
+        <select id="staffId" name="staffId" className={SELECT_CLASS}>
           <option value="">Any clinician</option>
           {clinicians.map((c) => (
             <option key={c.id} value={c.id}>
@@ -57,7 +55,7 @@ export function AddEntryForm({ patient, treatments, clinicians }: Props) {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="partOfDay">Best time</Label>
-        <select id="partOfDay" name="partOfDay" className={SELECT}>
+        <select id="partOfDay" name="partOfDay" className={SELECT_CLASS}>
           {Object.entries(PART_OF_DAY_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
               {label}

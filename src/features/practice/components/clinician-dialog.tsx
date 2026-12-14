@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 
+import { SELECT_CLASS } from '@/shared/components/select-class';
 import { Label } from '@/shared/components/ui/label';
 import { WeeklyHoursFields } from '@/shared/components/weekly-hours-fields';
 
@@ -10,9 +11,6 @@ import type { Clinician } from '../data/practice-repo';
 import { EditDialog } from './edit-dialog';
 import { Field } from '@/shared/components/field';
 import { ROLE_LABELS } from './role-labels';
-
-const SELECT =
-  'h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 /** Add a clinician, or edit one: name, role, GDC number and weekly hours. */
 export function ClinicianDialog({
@@ -46,7 +44,7 @@ export function ClinicianDialog({
             id="role"
             name="role"
             defaultValue={clinician?.role ?? 'dentist'}
-            className={SELECT}
+            className={SELECT_CLASS}
           >
             {Object.entries(ROLE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>

@@ -1,4 +1,4 @@
-import { BookingLink } from '@/shared/components/booking-link';
+import { CopyLink } from '@/shared/components/copy-link';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 
@@ -47,7 +47,7 @@ export function BookingFields({ slug, enabled, url, disabled }: Props) {
       {url ? (
         <div className="flex flex-col gap-1.5">
           <p className="text-sm font-medium">Your booking link</p>
-          <BookingLink url={url} />
+          <CopyLink url={url} label="Booking link" />
           <p className="text-xs text-muted-foreground">
             Share it on your website, Google profile, social media and email signature.
           </p>

@@ -9,10 +9,10 @@ import { getAttemptCounter } from '@/shared/lib/security/attempt-counter';
 import { getClientIp } from '@/shared/lib/security/client-ip';
 import { hashIdentifier } from '@/shared/lib/security/hash';
 import { logSecurityEvent } from '@/shared/lib/security/security-events';
+import { newLinkToken } from '@/shared/lib/security/link-token';
 import { verifyTurnstile } from '@/shared/lib/security/turnstile';
 import { addMinutes } from '@/shared/lib/time/zoned';
 
-import { newConfirmToken } from '../data/confirm-token';
 import { confirmationEmail } from '../data/confirmation-email';
 import { countPendingHolds, findOrCreatePatient } from '../data/public-patient-repo';
 import { loadPublicPractice } from '../data/public-practice-repo';
@@ -62,7 +62,7 @@ export async function requestBookingAction(raw: unknown): Promise<RequestOutcome
         confirmTokenHash,
         timeZone: practice.timeZone,
       }),
-    newToken: newConfirmToken,
+    newToken: newLinkToken,
     sendConfirmation: (token) => sendEmail(confirmationEmail(practice, request, token)),
     logBlocked: (reason) =>
       logSecurityEvent({
