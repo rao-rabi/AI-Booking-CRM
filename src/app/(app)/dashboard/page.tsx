@@ -50,7 +50,7 @@ export default async function DashboardPage({ searchParams }: Props) {
         <BookingLinkPanel url={bookingPageUrl(workspace.bookingSlug)} />
       ) : null}
       <InsightsOverview dashboard={view.dashboard} days={days} />
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2 xl:grid-cols-3">
         <div className="lg:col-span-2 xl:col-span-1">
           <DayOverview summary={summariseDay(schedule.bookings, new Date())} schedule={schedule} />
         </div>
