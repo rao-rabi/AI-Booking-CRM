@@ -4,6 +4,7 @@ export * from './catalogue';
 export * from './staff-photos';
 export * from './customers';
 export * from './idempotency';
+export * from './invites';
 export * from './messages';
 export * from './workspaces';
 export * from './medical';

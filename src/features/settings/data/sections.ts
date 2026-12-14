@@ -13,6 +13,11 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
     description: 'Your practice’s name, address and contact details, and online booking.',
   },
   {
+    href: '/settings/team',
+    label: 'Team & access',
+    description: 'Who can sign in to your practice, and what each person can do.',
+  },
+  {
     href: '/settings/hours',
     label: 'Opening hours',
     description: 'When the practice is open. Free times and online booking follow these hours.',

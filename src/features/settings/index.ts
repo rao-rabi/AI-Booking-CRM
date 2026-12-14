@@ -9,3 +9,5 @@ export { ProfileForm } from './components/profile-form';
 export { SettingsNav } from './components/settings-nav';
 export { SettingsPage } from './components/settings-page';
 export { SETTINGS_SECTIONS } from './data/sections';
+export { getTeamAccess } from './api/get-team-access';
+export { TeamAccess } from './components/team-access';

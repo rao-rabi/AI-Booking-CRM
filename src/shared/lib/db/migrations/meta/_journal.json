@@ -169,6 +169,13 @@
       "when": 1797231742806,
       "tag": "0023_staff_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797232458650,
+      "tag": "0024_invites",
+      "breakpoints": true
     }
   ]
 }
