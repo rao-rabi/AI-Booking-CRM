@@ -1,7 +1,5 @@
 'use client';
 
-import { useRef } from 'react';
-
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
@@ -10,7 +8,7 @@ import { ukDate } from '@/shared/lib/time/format';
 
 import { addTreatmentAction } from '../api/patient-actions';
 import type { Clinician, Treatment } from '../data/chart-repo';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { SELECT_CLASS } from '@/shared/components/select-class';
 
@@ -19,17 +17,16 @@ type Props = { patientId: string; treatments: Treatment[]; clinicians: Clinician
 /** What was done and by whom, newest first. Notes are added, never edited. */
 export function TreatmentNotes({ patientId, treatments, clinicians, today }: Props) {
   const { pending, error, saved, save } = useSave();
-  const form = useRef<HTMLFormElement>(null);
   const name = (id: string | null) => clinicians.find((c) => c.id === id)?.name;
-  const submit = (data: FormData) =>
+  const submit = (data: FormData, form: HTMLFormElement) =>
     save(
       () => addTreatmentAction({ patientId, ...Object.fromEntries(data) }),
-      () => form.current?.reset(),
+      () => form.reset(),
     );
 
   return (
     <div className="flex flex-col gap-4">
-      <form ref={form} action={submit} className="grid gap-3 sm:grid-cols-2">
+      <form onSubmit={onFormSubmit(submit)} className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="treatedOn">Date</Label>
           <Input

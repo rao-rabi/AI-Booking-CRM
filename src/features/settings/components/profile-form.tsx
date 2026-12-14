@@ -3,7 +3,7 @@
 import { Field } from '@/shared/components/field';
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { type MemberRole, ROLE_LABELS } from '@/shared/lib/security/permissions';
 
 import { saveProfileAction } from '../api/profile-actions';
@@ -16,7 +16,7 @@ export function ProfileForm({ profile, email, role }: Props) {
   const { pending, error, saved, save } = useSave();
   const submit = (form: FormData) => save(() => saveProfileAction(Object.fromEntries(form)));
   return (
-    <form action={submit} className="flex flex-col gap-4">
+    <form onSubmit={onFormSubmit(submit)} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Your name"

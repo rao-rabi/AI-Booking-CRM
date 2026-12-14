@@ -1,12 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
-
 import { PasswordInput } from '@/shared/components/password-input';
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
 import { Label } from '@/shared/components/ui/label';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 
 import { changePasswordAction } from '../api/profile-actions';
 
@@ -22,15 +20,14 @@ const FIELDS = [
 
 /** Change your password; your current one is checked first. */
 export function PasswordForm() {
-  const form = useRef<HTMLFormElement>(null);
   const { pending, error, saved, save } = useSave();
-  const submit = (data: FormData) =>
+  const submit = (data: FormData, form: HTMLFormElement) =>
     save(
       () => changePasswordAction(Object.fromEntries(data)),
-      () => form.current?.reset(),
+      () => form.reset(),
     );
   return (
-    <form ref={form} action={submit} className="flex max-w-sm flex-col gap-4">
+    <form onSubmit={onFormSubmit(submit)} className="flex max-w-sm flex-col gap-4">
       {FIELDS.map((field) => (
         <div key={field.name} className="flex flex-col gap-1.5">
           <Label htmlFor={field.name}>{field.label}</Label>

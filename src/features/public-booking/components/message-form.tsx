@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react';
 
+import { onFormSubmit } from '@/shared/hooks/use-save';
 import { Field } from '@/shared/components/field';
 import { FormStatus } from '@/shared/components/form-status';
 import { TurnstileWidget } from '@/shared/components/turnstile-widget';
@@ -38,7 +39,7 @@ export function MessageForm({ slug, siteKey, onSent }: Props) {
   }
 
   return (
-    <form action={submit} className="flex flex-col gap-4">
+    <form onSubmit={onFormSubmit(submit)} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="msg-name" name="name" label="Full name" autoComplete="name" required />
         <Field

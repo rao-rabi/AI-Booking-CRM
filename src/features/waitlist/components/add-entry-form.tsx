@@ -7,7 +7,7 @@ import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { SELECT_CLASS } from '@/shared/components/select-class';
 import { Label } from '@/shared/components/ui/label';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 
 import { addToWaitlistAction } from '../api/waitlist-actions';
 import type { Option } from '../data/choices-repo';
@@ -26,7 +26,7 @@ export function AddEntryForm({ patient, treatments, clinicians }: Props) {
     );
   return (
     <form
-      action={submit}
+      onSubmit={onFormSubmit(submit)}
       className="grid animate-rise gap-4 rounded-2xl border-2 border-primary/30 bg-card p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4"
     >
       <h2 className="font-semibold sm:col-span-2 lg:col-span-4">

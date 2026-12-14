@@ -3,7 +3,7 @@
 import { FormStatus } from '@/shared/components/form-status';
 import { Button } from '@/shared/components/ui/button';
 import { WeeklyHoursFields } from '@/shared/components/weekly-hours-fields';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import type { WeeklyHours } from '@/shared/lib/db/schema/columns';
 
 import { saveOpeningHoursAction } from '../api/practice-settings-actions';
@@ -13,7 +13,7 @@ export function OpeningHoursForm({ hours, canEdit }: { hours: WeeklyHours; canEd
   const { pending, error, saved, save } = useSave();
   const submit = (form: FormData) => save(() => saveOpeningHoursAction(Object.fromEntries(form)));
   return (
-    <form action={submit} className="flex max-w-lg flex-col gap-4">
+    <form onSubmit={onFormSubmit(submit)} className="flex max-w-lg flex-col gap-4">
       <WeeklyHoursFields
         legend="Leave a day blank when the practice is closed."
         hours={hours}

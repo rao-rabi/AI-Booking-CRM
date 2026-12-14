@@ -1,8 +1,6 @@
 'use client';
 
 import { Trash2 } from 'lucide-react';
-import { useRef } from 'react';
-
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
@@ -10,7 +8,7 @@ import { Label } from '@/shared/components/ui/label';
 
 import { addAllergyAction, removeAllergyAction } from '../api/patient-actions';
 import type { Allergy, Severity } from '../data/medical-repo';
-import { useSave } from '@/shared/hooks/use-save';
+import { onFormSubmit, useSave } from '@/shared/hooks/use-save';
 import { FormStatus } from '@/shared/components/form-status';
 import { SELECT_CLASS } from '@/shared/components/select-class';
 
@@ -30,11 +28,10 @@ export function AllergiesCard({
   canEdit: boolean;
 }) {
   const { pending, error, saved, save } = useSave();
-  const form = useRef<HTMLFormElement>(null);
-  const add = (data: FormData) =>
+  const add = (data: FormData, form: HTMLFormElement) =>
     save(
       () => addAllergyAction({ patientId, ...Object.fromEntries(data) }),
-      () => form.current?.reset(),
+      () => form.reset(),
     );
 
   return (
@@ -71,8 +68,7 @@ export function AllergiesCard({
       )}
       {canEdit ? (
         <form
-          ref={form}
-          action={add}
+          onSubmit={onFormSubmit(add)}
           className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
         >
           <div className="flex flex-col gap-1.5">
