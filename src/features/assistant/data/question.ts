@@ -27,8 +27,7 @@ export const PERIODS = ['today', 'this_week', 'this_month', 'last_month'] as con
 export const PARTS = ['any', 'morning', 'afternoon'] as const;
 
 export type Day = (typeof DAYS)[number];
-export type Metric = (typeof METRICS)[number];
-export type CountMetric = Exclude<Metric, 'revenue'>;
+export type CountMetric = Exclude<(typeof METRICS)[number], 'revenue'>;
 export type Period = (typeof PERIODS)[number];
 
 const ref = z.string().max(40).nullish();
